@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>HatoRadio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root, .theme-vintage {--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none;}
+.theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border);}
+.theme-futurism{--bg-main:#09090b;--bg-pattern:linear-gradient(rgba(6,182,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.05) 1px,transparent 1px);--bg-pattern-size:30px 30px;--panel-bg:#18181b;--panel-hover:#27272a;--panel-border:#3f3f46;--accent:#d946ef;--accent-hover:#e879f9;--text-main:#e0f2fe;--text-muted:#71717a;--gold:#06b6d4;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(6,182,212,.4);}
+.theme-space{--bg-main:#050814;--bg-pattern:radial-gradient(circle at 15% 50%,rgba(99,102,241,.15),transparent 25%),radial-gradient(circle at 85% 30%,rgba(236,72,153,.15),transparent 25%);--panel-bg:rgba(17,24,39,.8);--panel-hover:rgba(31,41,55,.9);--panel-border:rgba(99,102,241,.3);--accent:#6366f1;--accent-hover:#818cf8;--text-main:#f8fafc;--text-muted:#94a3b8;--gold:#fbbf24;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 20px rgba(99,102,241,.2);}
+.theme-light{--bg-main:#f1f5f9;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#f8fafc;--panel-border:#e2e8f0;--accent:#3b82f6;--accent-hover:#2563eb;--text-main:#0f172a;--text-muted:#64748b;--gold:#f59e0b;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:16px;--glow:0 4px 6px -1px rgba(0,0,0,.1);}
+.theme-steampunk{--bg-main:#2b1d14;--bg-pattern:radial-gradient(circle at 20% 30%,rgba(184,115,51,.2) 0,transparent 40%),radial-gradient(circle at 80% 70%,rgba(139,69,19,.3) 0,transparent 40%);--panel-bg:#3e2723;--panel-hover:#5d4037;--panel-border:#b87333;--accent:#e65100;--accent-hover:#ff6d00;--text-main:#efebe9;--text-muted:#bcaaa4;--gold:#ffb300;--font-title:'Playfair Display',serif;--font-body:'Roboto Mono',monospace;--font-mono:'Courier New',monospace;--card-radius:4px;--glow:0 0 8px rgba(184,115,51,.4),inset 0 0 4px rgba(184,115,51,.2);}
+.theme-neon{--bg-main:#000;--bg-pattern:none;--panel-bg:#111;--panel-hover:#222;--panel-border:#ff00ff;--accent:#00ff00;--accent-hover:#00cc00;--text-main:#fff;--text-muted:#aaa;--gold:#00ffff;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 15px var(--panel-border),0 0 5px var(--accent);}
+.theme-nature{--bg-main:#1b2e1b;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0,rgba(0,0,0,.05) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2d4a2d,#1b2e1b);--panel-bg:#3e5a3e;--panel-hover:#4e6a4e;--panel-border:#6b8e6b;--accent:#8bc34a;--accent-hover:#9ccc65;--text-main:#e8f5e9;--text-muted:#c8e6c9;--gold:#ffd54f;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 10px rgba(139,195,74,.2);}
+.theme-monochrome{--bg-main:#111;--bg-pattern:linear-gradient(0deg,#111,#111);--panel-bg:#222;--panel-hover:#333;--panel-border:#555;--accent:#fff;--accent-hover:#ccc;--text-main:#fff;--text-muted:#888;--gold:#bbb;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:0;--glow:none;}
+.theme-retrowave{--bg-main:#0b0914;--bg-pattern:linear-gradient(180deg,#0b0914 0,#1a0b2e 100%);--panel-bg:#140f26;--panel-hover:#1d1536;--panel-border:#f90c8c;--accent:#00ffff;--accent-hover:#00cccc;--text-main:#fff;--text-muted:#b4a6cc;--gold:#ff007f;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 12px rgba(249,12,140,.5);}
+.theme-aqua{--bg-main:#01293b;--bg-pattern:radial-gradient(circle at 50% 0,#026389,#01293b);--panel-bg:rgba(2,57,82,.8);--panel-hover:rgba(4,80,115,.9);--panel-border:#04aed9;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#e0f7fa;--text-muted:#80deea;--gold:#80ffff;--font-title:'Playfair Display',serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:20px;--glow:0 0 15px rgba(0,229,255,.3);}
+.theme-sakura{--bg-main:#fff0f5;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#ffe4e1;--panel-border:#ffb6c1;--accent:#ff69b4;--accent-hover:#ff1493;--text-main:#4a2c35;--text-muted:#8b5a6b;--gold:#db7093;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 4px 10px rgba(255,105,180,.2);}
+.theme-cyberpunk{--bg-main:#0a0e17;--bg-pattern:linear-gradient(rgba(255,0,128,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,255,.05) 1px,transparent 1px);--bg-pattern-size:25px 25px;--panel-bg:#141a24;--panel-hover:#1f2838;--panel-border:#ff0080;--accent:#00ffff;--accent-hover:#00cccc;--text-main:#e0f7ff;--text-muted:#7a8ba0;--gold:#ffcc00;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 12px rgba(255,0,128,.4);}
+.theme-pastel{--bg-main:#fdf6f0;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#fef0e7;--panel-border:#e8d5c4;--accent:#e88d67;--accent-hover:#d97a50;--text-main:#4a3b32;--text-muted:#9a8a7e;--gold:#c9a882;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:16px;--glow:0 4px 12px rgba(200,150,120,.15);}
+.theme-arcade{--bg-main:#1a0b2e;--bg-pattern:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);--panel-bg:#2a1545;--panel-hover:#3d2060;--panel-border:#ffcc00;--accent:#ff3366;--accent-hover:#ff5588;--text-main:#fff;--text-muted:#b8a0d0;--gold:#ffcc00;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 10px rgba(255,204,0,.3);}
+.theme-terminal{--bg-main:#0c0c0c;--bg-pattern:none;--panel-bg:#1a1a1a;--panel-hover:#252525;--panel-border:#00aa00;--accent:#00ff00;--accent-hover:#33ff33;--text-main:#00ff00;--text-muted:#008800;--gold:#00cc00;--font-title:'Roboto Mono',monospace;--font-body:'Roboto Mono',monospace;--font-mono:'Roboto Mono',monospace;--card-radius:0;--glow:0 0 8px rgba(0,255,0,.4);}
+.theme-paper{--bg-main:#f5f2eb;--bg-pattern:repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 1px,transparent 1px 28px);--panel-bg:#fff;--panel-hover:#faf8f4;--panel-border:#d4cdc0;--accent:#5a4a3a;--accent-hover:#7a6a5a;--text-main:#3a3028;--text-muted:#8a8078;--gold:#a08060;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:2px;--glow:none;}
+.theme-volcano{--bg-main:#1a0505;--bg-pattern:radial-gradient(circle at 50% 120%,#ff4500 0,transparent 60%);--panel-bg:#2b0a0a;--panel-hover:#3d1010;--panel-border:#ff4500;--accent:#ff6600;--accent-hover:#ff8833;--text-main:#ffe0d0;--text-muted:#b08070;--gold:#ffaa00;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 15px rgba(255,69,0,.4);}
+.theme-forest{--bg-main:#0d1f0d;--bg-pattern:radial-gradient(circle at 30% 70%,rgba(34,139,34,.1) 0,transparent 50%);--panel-bg:#163016;--panel-hover:#1e401e;--panel-border:#2e7d32;--accent:#66bb6a;--accent-hover:#81c784;--text-main:#e8f5e9;--text-muted:#a5d6a7;--gold:#aed581;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 10px rgba(102,187,106,.2);}
+.theme-gold{--bg-main:#0f0f0f;--bg-pattern:linear-gradient(135deg,rgba(212,175,55,.05),transparent);--panel-bg:#1a1a1a;--panel-hover:#252525;--panel-border:#d4af37;--accent:#ffd700;--accent-hover:#ffed4a;--text-main:#f5f5dc;--text-muted:#b8a870;--gold:#d4af37;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 10px rgba(212,175,55,.3);}
+.theme-arctic{--bg-main:#e8f0f8;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#f0f8ff;--panel-border:#b0c4de;--accent:#00bfff;--accent-hover:#33ccff;--text-main:#1a2a3a;--text-muted:#6a8aaa;--gold:#5f9ea0;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 4px 10px rgba(0,191,255,.15);}
+.theme-desert{--bg-main:#f4e4c8;--bg-pattern:none;--panel-bg:#fff8e7;--panel-hover:#fef0d0;--panel-border:#d2b48c;--accent:#c97b3a;--accent-hover:#d98b4a;--text-main:#4a3520;--text-muted:#9a8050;--gold:#b8860b;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 4px 8px rgba(200,150,100,.2);}
+.theme-mint{--bg-main:#e8f8f0;--bg-pattern:radial-gradient(circle at 20% 30%,rgba(64,224,208,.15) 0,transparent 45%),radial-gradient(circle at 80% 70%,rgba(152,251,152,.15) 0,transparent 45%);--panel-bg:#f0fff8;--panel-hover:#d4f5e6;--panel-border:#7dceb0;--accent:#20c997;--accent-hover:#17a87a;--text-main:#1e4a3a;--text-muted:#5a8a7a;--gold:#3cb371;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(32,201,151,.18);}
+.theme-lavender{--bg-main:#f3eef8;--bg-pattern:radial-gradient(circle at 70% 20%,rgba(186,104,200,.12) 0,transparent 50%),radial-gradient(circle at 30% 80%,rgba(138,43,226,.1) 0,transparent 50%);--panel-bg:#faf6ff;--panel-hover:#ebe0f8;--panel-border:#c9a7e8;--accent:#9b59b6;--accent-hover:#7d3c98;--text-main:#3a2350;--text-muted:#7a6a8a;--gold:#b06ab3;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(155,89,182,.18);}
+.theme-ocean{--bg-main:#e0f2f7;--bg-pattern:radial-gradient(circle at 30% 40%,rgba(0,119,182,.12) 0,transparent 55%),radial-gradient(circle at 70% 60%,rgba(72,202,228,.12) 0,transparent 55%);--panel-bg:#f0faff;--panel-hover:#d0eefa;--panel-border:#7ec8e3;--accent:#0077b6;--accent-hover:#005f8f;--text-main:#0a2e3d;--text-muted:#5a7a8a;--gold:#00a8cc;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(0,119,182,.18);}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background-color:var(--bg-main,#1f140e);min-height:100%;}
+body{font-family:var(--font-body);background-color:var(--bg-main);background-image:var(--bg-pattern);background-size:var(--bg-pattern-size,100% 100%);color:var(--text-main);min-height:100vh;padding:20px 20px 280px 20px;font-size:17px;transition:background .3s,color .3s;}
+body.standalone-mode{padding-bottom:20px;}
+body.standalone-mode .hide-in-standalone{display:none !important;}
+.close-standalone-btn{display:none !important;}
+body.standalone-mode .close-standalone-btn{display:flex !important;background:var(--accent);color:#fff;border-color:var(--accent);}
+
+header{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto 20px auto;flex-wrap:wrap;gap:20px;border-bottom:2px solid var(--panel-border);padding-bottom:25px;position:relative;}
+header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.logo{display:flex;align-items:center;gap:15px;font-family:var(--font-title);font-size:40px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,var(--text-main) 0,var(--gold) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transition:.3s;}
+.logo svg{width:50px;height:50px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3));}
+.logo svg circle,.logo svg path{stroke:var(--gold);}
+.logo svg circle:last-child{fill:var(--gold);}
+
+.header-controls{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;}
+.search-box{background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:10px 15px;color:var(--text-main);font-family:var(--font-body);font-size:16px;width:100%;max-width:180px;outline:none;box-shadow:var(--glow);transition:.2s;}
+.search-box:focus{border-color:var(--accent);}
+.icon-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--gold);width:44px;height:44px;flex-shrink:0;border-radius:var(--card-radius);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:.2s;box-shadow:var(--glow);position:relative;text-decoration:none;}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05);}
+.icon-btn.hidden{display:none !important;}
+.icon-btn.shield-visible{display:flex !important;border-color:#e74c3c;color:#e74c3c;animation:shieldGlow 1.2s ease-in-out infinite alternate;}
+@keyframes shieldGlow{from{box-shadow:0 0 4px #e74c3c;}to{box-shadow:0 0 16px #e74c3c,0 0 8px #e74c3c;}}
+.lang-wrap{position:relative;display:flex;align-items:center;}
+.lang-menu{display:none;position:absolute;top:110%;right:0;background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:5px;z-index:3000;box-shadow:var(--glow);min-width:140px;flex-direction:column;}
+.lang-menu.active{display:flex;}
+.lang-menu div{padding:8px 12px;cursor:pointer;border-radius:4px;font-family:var(--font-body);font-size:15px;color:var(--text-main);transition:.2s;display:flex;align-items:center;gap:8px;}
+.lang-menu div:hover{background:var(--panel-hover);color:var(--accent);}
+
+.user-badge{display:flex;align-items:center;gap:8px;background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:4px 10px 4px 4px;cursor:pointer;transition:.2s;box-shadow:var(--glow);}
+.user-badge:hover{border-color:var(--accent);}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;overflow:hidden;flex-shrink:0;}
+.user-avatar img{width:100%;height:100%;object-fit:cover;}
+.user-name{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--text-main);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+.nav-tabs{display:flex;gap:12px;max-width:1400px;margin:0 auto 20px auto;flex-wrap:wrap;}
+.tab-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-muted);padding:10px 22px;border-radius:var(--card-radius);font-family:var(--font-title);font-size:15px;font-weight:600;cursor:pointer;transition:.2s;box-shadow:var(--glow);}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent);}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.theme-monochrome .tab-btn.active{color:#000;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;max-width:1400px;margin:0 auto;}
+.card{background:var(--panel-bg);border-radius:var(--card-radius);padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;border:2px solid var(--panel-border);aspect-ratio:1/1;text-align:center;position:relative;box-shadow:var(--glow);backdrop-filter:blur(10px);}
+.card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.card.active{background:var(--panel-hover);border-color:var(--accent);box-shadow:0 0 15px var(--accent);}
+.card-icon-wrap{font-size:36px;margin-bottom:15px;transition:.2s;pointer-events:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;position:relative;}
+.card-icon-wrap img{width:52px;height:52px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));}
+.card-icon-wrap .emoji{font-size:36px;line-height:1;}
+.card.active .card-icon-wrap{transform:scale(1.1);}
+.name{font-size:15px;font-weight:600;line-height:1.3;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;font-family:var(--font-body);}
+.card.active .name{color:var(--text-main);}
+.empty-message{grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;font-size:18px;font-style:italic;}
+
+.fav-btn{position:absolute;top:8px;left:8px;background:none;border:none;font-size:18px;cursor:pointer;opacity:.5;transition:.2s;padding:4px;z-index:10;line-height:1;}
+.card:hover .fav-btn{opacity:1;}
+.fav-btn.active{opacity:1;filter:drop-shadow(0 0 5px var(--accent));}
+
+.bottom-player{position:fixed;bottom:0;left:0;width:100%;background:var(--panel-bg);border-top:2px solid var(--panel-border);padding:15px 30px;display:flex;align-items:center;gap:20px;z-index:1000;box-shadow:0 -10px 30px rgba(0,0,0,.1);backdrop-filter:blur(15px);transition:transform .3s ease;padding-bottom:calc(15px + env(safe-area-inset-bottom, 16px));}
+.bottom-player.hidden{transform:translateY(100%);}
+.bp-info{flex:0 0 220px;min-width:180px;}
+.bp-station{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-family:var(--font-mono);display:flex;align-items:center;}
+.bp-station::before{content:'●';color:var(--accent);margin-right:6px;opacity:.35;transition:.2s;}
+.bp-station.playing::before{opacity:1;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.8);}}
+.bp-name{font-size:20px;font-weight:700;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-title);}
+.bp-controls{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.bp-ctrl-btn{width:44px;height:44px;border-radius:50%;background:var(--panel-hover);border:2px solid var(--panel-border);color:var(--text-main);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;position:relative;flex-shrink:0;}
+.bp-ctrl-btn:hover{border-color:var(--accent);color:var(--accent);}
+.bp-ctrl-btn.sleep-active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px var(--accent);}
+.sleep-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:9px;padding:1px 4px;border-radius:8px;font-family:var(--font-mono);font-weight:700;min-width:14px;text-align:center;}
+.bp-play-btn{width:58px;height:58px;border-radius:50%;background:var(--accent);border:2px solid var(--gold);color:#fff;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:var(--glow);flex-shrink:0;}
+.bp-play-btn:hover{transform:scale(1.05);background:var(--accent-hover);}
+.theme-monochrome .bp-play-btn{color:#000;}
+.sleep-wrap{position:relative;display:flex;align-items:center;}
+.sleep-menu{display:none;position:absolute;bottom:calc(100% + 10px);right:0;background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:5px;z-index:3000;box-shadow:var(--glow);min-width:130px;flex-direction:column;}
+.sleep-menu.active{display:flex;}
+.sleep-menu div{padding:8px 12px;cursor:pointer;border-radius:4px;font-family:var(--font-body);font-size:15px;color:var(--text-main);transition:.2s;}
+.sleep-menu div:hover{background:var(--panel-hover);color:var(--accent);}
+.bp-volume{display:flex;align-items:center;gap:12px;flex:1;min-width:150px;}
+.bp-volume i{color:var(--gold);cursor:pointer;font-size:22px;flex-shrink:0;}
+.bp-volume input[type="range"]{-webkit-appearance:none;width:100%;height:8px;background:var(--panel-border);border-radius:4px;outline:none;cursor:pointer;}
+.bp-volume input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:var(--glow);}
+#inlineAudio{display:none;}
+
+/* ==== НОВОЕ: онлайн-индикатор и «сейчас слушает» ==== */
+.online-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;margin-right:6px;vertical-align:middle;animation:onlinePulse 2s ease-in-out infinite;}
+@keyframes onlinePulse{0%,100%{box-shadow:0 0 4px #22c55e;opacity:1;}50%{box-shadow:0 0 14px #22c55e;opacity:.7;}}
+.online-dot.offline{background:#6b7280;box-shadow:none;animation:none;opacity:.45;}
+.now-playing-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg-main);border:1px solid var(--accent);border-radius:14px;padding:4px 12px;font-size:12px;color:var(--accent);margin-top:8px;font-family:var(--font-mono);max-width:100%;overflow:hidden;}
+.now-playing-badge .np-icon{font-size:15px;line-height:1;flex-shrink:0;}
+.now-playing-badge .np-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
+.now-playing-badge .np-eq{display:inline-flex;align-items:flex-end;gap:1.5px;height:12px;margin-left:2px;flex-shrink:0;}
+.now-playing-badge .np-eq span{width:2px;background:var(--accent);animation:npEq 1s infinite ease-in-out;border-radius:1px;}
+.now-playing-badge .np-eq span:nth-child(1){height:4px;animation-delay:0s;}
+.now-playing-badge .np-eq span:nth-child(2){height:9px;animation-delay:.2s;}
+.now-playing-badge .np-eq span:nth-child(3){height:6px;animation-delay:.4s;}
+@keyframes npEq{0%,100%{transform:scaleY(.5);}50%{transform:scaleY(1.2);}}
+.lb-name .online-dot{width:8px;height:8px;margin-right:5px;}
+</style>
+</head>
+<body class="theme-space">
+
+<header>
+  <div class="logo hide-in-standalone">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke-width="4"/><circle cx="50" cy="50" r="35" fill="none" stroke-width="2" stroke-dasharray="5 5"/><path d="M 20 50 Q 35 20, 50 50 T 80 50" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="8"/></svg>
+    HATORADIO
+  </div>
+  <div class="header-controls">
+    <input type="search" id="searchInput" class="search-box" placeholder="Поиск..." autocomplete="off">
+    <div class="lang-wrap">
+      <button class="icon-btn" id="langBtn" title="Язык">🇷🇺</button>
+      <div class="lang-menu" id="langMenu">
+        <div onclick="setLang('ru',event)">🇷🇺 Русский</div>
+        <div onclick="setLang('en',event)">🇬🇧 English</div>
+        <div onclick="setLang('hy',event)">🇦🇲 Հայերեն</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="shareBtn" title="Поделиться"><i class="fas fa-share-alt"></i></button>
+    <button class="icon-btn" id="leaderboardBtn" title="Рейтинг"><i class="fas fa-trophy"></i></button>
+    <button class="icon-btn" id="statsBtn" title="Статистика"><i class="fas fa-chart-bar"></i></button>
+    <button class="icon-btn hidden" id="adminBtn" title="Админка"><i class="fas fa-shield-halved"></i></button>
+    <button class="icon-btn" id="settingsBtn" title="Настройки"><i class="fas fa-sliders-h"></i></button>
+    <button class="icon-btn hide-in-standalone" id="fullscreenBtn" title="На весь экран" onclick="openInBlankWindow()"><i class="fas fa-expand"></i></button>
+    <button class="icon-btn close-standalone-btn" onclick="window.close()" title="Закрыть"><i class="fas fa-times"></i></button>
+    <div class="user-badge hidden" id="userBadge" onclick="openMyProfile()">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-name" id="userName">Гость</div>
+    </div>
+    <button class="icon-btn hidden" id="logoutBtnHeader" title="Выйти"><i class="fas fa-sign-out-alt"></i></button>
+    <button class="icon-btn" id="authBtn" title="Войти / Регистрация"><i class="fas fa-user"></i></button>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button id="tab-all" class="tab-btn active" onclick="switchTab('all')">Все станции</button>
+  <button id="tab-fav" class="tab-btn" onclick="switchTab('favorites')">Избранное</button>
+</div>
+
+<div class="grid" id="stationsGrid"></div>
+
+<div class="bottom-player hidden" id="bottomPlayer">
+  <div class="bp-info">
+    <div class="bp-station" id="bpStationLabel">Сейчас играет</div>
+    <div class="bp-name" id="bpStationName">—</div>
+  </div>
+  <div class="bp-controls">
+    <button class="bp-ctrl-btn" id="bpPrevBtn" onclick="playPrev()"><i class="fas fa-step-backward"></i></button>
+    <button class="bp-play-btn" id="bpPlayBtn" onclick="togglePlayPause()"><i class="fas fa-play"></i></button>
+    <button class="bp-ctrl-btn" id="bpNextBtn" onclick="playNext()"><i class="fas fa-step-forward"></i></button>
+    <div class="sleep-wrap">
+      <button class="bp-ctrl-btn" id="sleepBtn"><i class="fas fa-moon"></i></button>
+      <div class="sleep-menu" id="sleepMenu"></div>
+    </div>
+  </div>
+  <div class="bp-volume">
+    <i class="fas fa-volume-down" id="bpMute" onclick="toggleMute()"></i>
+    <input type="range" id="bpVolumeSlider" min="0" max="100" value="15" oninput="handleVolumeChange(this.value)">
+  </div>
+  <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
+</div>
+
+<div class="settings-modal" id="authModal">
+  <div class="settings-content" style="max-width:460px;">
+    <button class="close-icon" onclick="closeModal('authModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user-circle"></i> <span id="authModalTitle">Вход</span></h2>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button>
+      <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Регистрация</button>
+    </div>
+    <form onsubmit="event.preventDefault(); submitAuth();">
+      <input type="text" id="authLogin" class="input-field" placeholder="Логин или Email" autocomplete="username" name="login">
+      <input type="password" id="authPassword" class="input-field" placeholder="Пароль (минимум 4 символа)" autocomplete="current-password" name="password">
+      <input type="password" id="authPassword2" class="input-field" placeholder="Повторите пароль" style="display:none;" autocomplete="new-password" name="password2">
+      <button type="submit" class="btn-primary" id="authSubmitBtn">Войти</button>
+    </form>
+    <button type="button" class="btn-secondary" id="forgotPasswordBtn" onclick="resetPassword()">Забыли пароль?</button>
+    <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-muted);"><div id="authError" style="color:#ff6b6b;min-height:18px;"></div></div>
+  </div>
+</div>
+
+<div class="settings-modal" id="profileModal">
+  <div class="settings-content" style="max-width:700px;">
+    <button class="close-icon" onclick="closeModal('profileModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user-circle"></i> Мой профиль</h2>
+    <div id="myProfileContent"></div>
+  </div>
+</div>
+
+<div class="settings-modal" id="editProfileModal">
+  <div class="settings-content" style="max-width:640px;">
+    <button class="close-icon" onclick="closeModal('editProfileModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-pen"></i> Редактировать профиль</h2>
+    <h3>Аватар (эмодзи)</h3>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;">
+      <div class="profile-avatar" id="editAvatarPreview">🦊</div>
+      <div style="flex:1;font-size:13px;color:var(--text-muted);">Выбери эмодзи — он сразу обновится в профиле.</div>
+    </div>
+    <div id="emojiPicker" class="emoji-picker"></div>
+    <h3>Профиль</h3>
+    <input type="text" id="editNickname" class="input-field" placeholder="Никнейм" maxlength="20">
+    <textarea id="editBio" class="input-field" placeholder="Контактная информация" rows="3" maxlength="300" style="resize:vertical;"></textarea>
+    <button class="btn-primary" onclick="saveProfileChanges()">Сохранить</button>
+    <h3 style="margin-top:24px;">Сменить пароль</h3>
+    <input type="password" id="newPassword" class="input-field" placeholder="Новый пароль (от 4 символов)" autocomplete="new-password">
+    <button class="btn-secondary" onclick="changePassword()">Обновить пароль</button>
+    <h3 style="margin-top:24px;">Выход</h3>
+    <button class="btn-danger" id="logoutBtn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти из аккаунта</button>
+  </div>
+</div>
+
+<div class="settings-modal" id="publicProfileModal">
+  <div class="settings-content" style="max-width:750px;">
+    <button class="close-icon" onclick="closeModal('publicProfileModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user"></i> Профиль</h2>
+    <div id="publicProfileContent"></div>
+  </div>
+</div>
+
+<div class="settings-modal" id="leaderboardModal">
+  <div class="settings-content" style="max-width:900px;">
+    <button class="close-icon" onclick="closeModal('leaderboardModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-trophy"></i> Рейтинг слушателей</h2>
+    <div id="leaderboardContent" class="loading">Загрузка...</div>
+  </div>
+</div>
+
+<div class="settings-modal" id="statsModal">
+  <div class="settings-content" style="max-width:900px;">
+    <button class="close-icon" onclick="closeModal('statsModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+    <div id="statsContent"></div>
+  </div>
+</div>
+
+<div class="settings-modal" id="adminModal">
+  <div class="settings-content" style="max-width:1200px;">
+    <button class="close-icon" onclick="closeModal('adminModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-shield-halved"></i> Админ-панель</h2>
+    <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="text" id="adminSearch" class="input-field" placeholder="Поиск по нику / логину / email" style="flex:1;margin:0;" oninput="renderAdminTable()">
+      <button class="btn-secondary" style="width:auto;margin:0;padding:10px 16px;" onclick="loadAdminUsers()"><i class="fas fa-refresh"></i> Обновить</button>
+    </div>
+    <div id="adminContent" class="loading">Загрузка...</div>
+  </div>
+</div>
+
+<div class="settings-modal" id="settingsModal">
+  <div class="settings-content" style="max-width:900px;">
+    <button class="close-icon" onclick="closeModal('settingsModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-magic"></i> Настройки</h2>
+    <h3>Стиль</h3>
+    <div class="theme-grid" id="themeGrid"></div>
+    <h3>Эквалайзер</h3>
+    <div class="eq-presets">
+      <button class="eq-preset-btn active" data-preset="flat">Flat</button>
+      <button class="eq-preset-btn" data-preset="bass">Bass</button>
+      <button class="eq-preset-btn" data-preset="vocal">Vocal</button>
+      <button class="eq-preset-btn" data-preset="rock">Rock</button>
+      <button class="eq-preset-btn" data-preset="club">Club</button>
+      <button class="eq-preset-btn" data-preset="pop">Pop</button>
+    </div>
+    <div class="eq-sliders">
+      <div class="eq-slider-row"><label>Low</label><input type="range" id="eqLow" min="-12" max="12" step="1" value="0"><span class="eq-slider-val" id="eqLowVal">0 dB</span></div>
+      <div class="eq-slider-row"><label>Mid</label><input type="range" id="eqMid" min="-12" max="12" step="1" value="0"><span class="eq-slider-val" id="eqMidVal">0 dB</span></div>
+      <div class="eq-slider-row"><label>High</label><input type="range" id="eqHigh" min="-12" max="12" step="1" value="0"><span class="eq-slider-val" id="eqHighVal">0 dB</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="settings-modal" id="shareModal">
+  <div class="settings-content" style="max-width:500px;">
+    <button class="close-icon" onclick="closeModal('shareModal')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-share-alt"></i> Поделиться</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:14px;font-size:14px;">Отправь ссылку друзьям:</p>
+    <input type="text" id="shareUrlInput" class="input-field" readonly style="font-family:var(--font-mono);font-size:12px;">
+    <button class="btn-primary" onclick="copyShareUrl()"><i class="fas fa-copy"></i> Скопировать</button>
+  </div>
+</div>
+
+<div id="toastContainer"></div>
+<script>
+/* ============================================================
+   HatoRadio — Standalone / Fullscreen via about:blank
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function markStandaloneIfNeeded() {
+    try {
+      var isStandalone =
+        window.name === 'hato_standalone' ||
+        (window.opener && window.opener !== window) ||
+        /about:blank/i.test(location.href);
+      if (isStandalone) {
+        document.body.classList.add('standalone-mode');
+        document.body.setAttribute('data-standalone', '1');
+        document.documentElement.setAttribute('data-standalone', '1');
+        console.log('[HatoRadio] Standalone mode active');
+      }
+    } catch (e) {}
+  }
+
+  function buildStandaloneHTML() {
+    var clone = document.documentElement.cloneNode(true);
+    var fsBtn = clone.querySelector('#fullscreenBtn');
+    if (fsBtn) fsBtn.remove();
+    var bodyEl = clone.querySelector('body');
+    if (bodyEl) {
+      bodyEl.classList.add('standalone-mode');
+      bodyEl.setAttribute('data-standalone', '1');
+    }
+    return '<!DOCTYPE html>' + clone.outerHTML;
+  }
+
+  window.openInBlankWindow = function () {
+    if (document.body.classList.contains('standalone-mode')) {
+      try {
+        if (window.moveTo && window.resizeTo && window.screen) {
+          window.moveTo(0, 0);
+          window.resizeTo(window.screen.availWidth, window.screen.availHeight);
+        }
+        window.focus();
+      } catch (e) {}
+      return;
+    }
+    var html = buildStandaloneHTML();
+    var win = null;
+    try {
+      win = window.open('about:blank', 'hato_standalone', 'width=' + screen.availWidth + ',height=' + screen.availHeight + ',menubar=no,toolbar=no,location=no,status=no');
+    } catch (e) { console.warn('[HatoRadio] window.open threw:', e); }
+    if (win && win.document) {
+      try {
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        setTimeout(function () {
+          try { win.moveTo(0, 0); win.resizeTo(screen.availWidth, screen.availHeight); win.focus(); } catch (e) {}
+        }, 300);
+        return;
+      } catch (e) {
+        console.error('[HatoRadio] document.write failed:', e);
+        try { win.close(); } catch (_) {}
+      }
+    }
+    try {
+      var el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen().then(function () {
+          document.body.classList.add('standalone-mode');
+          document.body.setAttribute('data-standalone', '1');
+          var fsBtn = document.getElementById('fullscreenBtn');
+          if (fsBtn) fsBtn.style.display = 'none';
+        }).catch(function (err) {
+          alert('Не удалось открыть полноэкранный режим.\nРазрешите всплывающие окна для этого сайта.\n\n' + err.message);
+        });
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+        document.body.classList.add('standalone-mode');
+      } else {
+        alert('Ваш браузер не поддерживает полноэкранный режим. Разрешите всплывающие окна для этого сайта.');
+      }
+    } catch (e) {
+      alert('Не удалось открыть полноэкранный режим: ' + e.message);
+    }
+  };
+
+  function onFullscreenChange() {
+    var isFs = document.fullscreenElement || document.webkitFullscreenElement;
+    var fsBtn = document.getElementById('fullscreenBtn');
+    if (!isFs) {
+      document.body.classList.remove('standalone-mode');
+      document.body.removeAttribute('data-standalone');
+      if (fsBtn) fsBtn.style.display = '';
+    }
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', markStandaloneIfNeeded);
+  } else {
+    markStandaloneIfNeeded();
+  }
+
+  window.HATO_ADMIN_EMAILS = ['evildenzlo@gmail.com'];
+
+  window.applyAdminShield = function (email) {
+    try {
+      var btn = document.getElementById('adminBtn');
+      if (!btn) return;
+      var e = (email || '').toLowerCase();
+      var isAdmin = window.HATO_ADMIN_EMAILS.map(function (x) { return x.toLowerCase(); }).indexOf(e) !== -1;
+      if (isAdmin) {
+        btn.classList.remove('hidden');
+        btn.classList.add('shield-visible');
+        btn.style.display = 'flex';
+        btn.title = 'Админка (ADMIN: ' + email + ')';
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('shield-visible');
+        btn.style.display = '';
+      }
+    } catch (err) { console.error('[HatoRadio] applyAdminShield error', err); }
+  };
+})();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updatePassword, updateProfile, sendPasswordResetEmail, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set, get, update, remove, onValue, query, orderByChild, limitToLast, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDeAWlU2Xg3ktgUoUIFHBdjPwJHMb1QfXQ",
+  authDomain: "hato-radio-leaderboard.firebaseapp.com",
+  databaseURL: "https://hato-radio-leaderboard-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "hato-radio-leaderboard",
+  storageBucket: "hato-radio-leaderboard.firebasestorage.app",
+  messagingSenderId: "228158215755",
+  appId: "1:228158215755:web:c6c4e6ed472aec38f29fce",
+  measurementId: "G-ML79PW83NN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+setPersistence(auth, browserLocalPersistence).catch(e => console.warn('Persistence:', e));
+
+window.fbAuth = auth; window.fbDb = db;
+window.fbRef = ref; window.fbSet = set; window.fbGet = get; window.fbUpdate = update; window.fbRemove = remove;
+window.fbOnValue = onValue; window.fbQuery = query; window.fbOrderByChild = orderByChild; window.fbLimitToLast = limitToLast;
+window.fbIncrement = increment;
+window.fbUpdatePassword = updatePassword; window.fbUpdateProfile = updateProfile; window.fbSendPasswordResetEmail = sendPasswordResetEmail;
+window.fbSignOut = signOut; window.fbCreateUser = createUserWithEmailAndPassword; window.fbSignIn = signInWithEmailAndPassword;
+
+onAuthStateChanged(auth, (user) => {
+  window.currentUser = user || null;
+  if (typeof window.applyAdminShield === 'function') {
+    window.applyAdminShield(user ? user.email : '');
+  }
+  window.dispatchEvent(new CustomEvent('auth-changed', { detail: user }));
+});
+</script>
+
+<script>
+const ADMIN_EMAILS = ['evildenzlo@gmail.com'];
+const LOGIN_DOMAIN = '@hatoradio.local';
+
+const LOGO_TEMPLATE = 'https://cdn.radiorecord.ru/stations/{slug}/256.png';
+const NON_RR = ['novoe_radio','dfm','europa_plus','retro_fm','radio_dacha','radio_shanson','russkoe_radio'];
+const SHARE_URL = 'https://sites.google.com/view/kamal-r/радио';
+
+const AVATAR_EMOJIS = ['🦊','🐱','🐶','🐺','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🦅','🦉','🦄','🐝','🦋','🐢','🐍','🦀','🐙','🐬','🐳','🦈','🐊','🦒','🐘','🦘','🐎','🦌','🐕','🐈','🦔','🎵','🎶','🎧','🎤','🎸','🎹','🥁','🎺','🎷','🎻','📻','🎮','🎯','🎲','🎨','🎭','💯','🔥','⚡','💎','👑','🏆','🥇','🥈','🥉','🎪','💀','👽','👾','🤖','🎃','😎','🤩','🦸','🧙','🧚','🧛'];
+
+const THEME_DEFS = [
+  {id:'theme-vintage',key:'vintage',colors:['#1f140e','#d4a373','#c0392b']},{id:'theme-80s',key:'80s',colors:['#1a1a1a','#ff0055','#00e5ff']},
+  {id:'theme-futurism',key:'futurism',colors:['#09090b','#06b6d4','#d946ef']},{id:'theme-space',key:'space',colors:['#050814','#6366f1','#fbbf24']},
+  {id:'theme-light',key:'light',colors:['#f1f5f9','#3b82f6','#ef4444']},{id:'theme-steampunk',key:'steampunk',colors:['#2b1d14','#b87333','#e65100']},
+  {id:'theme-neon',key:'neon',colors:['#000','#ff00ff','#00ff00']},{id:'theme-nature',key:'nature',colors:['#1b2e1b','#8bc34a','#ffd54f']},
+  {id:'theme-monochrome',key:'monochrome',colors:['#111','#fff','#888']},{id:'theme-retrowave',key:'retrowave',colors:['#0b0914','#f90c8c','#00ffff']},
+  {id:'theme-aqua',key:'aqua',colors:['#01293b','#04aed9','#00e5ff']},{id:'theme-sakura',key:'sakura',colors:['#fff0f5','#ff69b4','#db7093']},
+  {id:'theme-cyberpunk',key:'cyberpunk',colors:['#0a0e17','#ff0080','#00ffff']},{id:'theme-pastel',key:'pastel',colors:['#fdf6f0','#e88d67','#c9a882']},
+  {id:'theme-arcade',key:'arcade',colors:['#1a0b2e','#ff3366','#ffcc00']},{id:'theme-terminal',key:'terminal',colors:['#0c0c0c','#00ff00','#00aa00']},
+  {id:'theme-paper',key:'paper',colors:['#f5f2eb','#5a4a3a','#a08060']},{id:'theme-volcano',key:'volcano',colors:['#1a0505','#ff4500','#ffaa00']},
+  {id:'theme-forest',key:'forest',colors:['#0d1f0d','#66bb6a','#aed581']},{id:'theme-gold',key:'gold',colors:['#0f0f0f','#d4af37','#ffd700']},
+  {id:'theme-arctic',key:'arctic',colors:['#e8f0f8','#00bfff','#5f9ea0']},{id:'theme-desert',key:'desert',colors:['#f4e4c8','#c97b3a','#b8860b']},
+  {id:'theme-mint',key:'mint',colors:['#e8f8f0','#20c997','#3cb371']},{id:'theme-lavender',key:'lavender',colors:['#f3eef8','#9b59b6','#b06ab3']},
+  {id:'theme-ocean',key:'ocean',colors:['#e0f2f7','#0077b6','#00a8cc']}
+];
+const THEME_NAMES = {vintage:["Винтаж","Дерево"],"80s":["80-е","Неон"],futurism:["Футуризм","Киберпанк"],space:["Космос","Sci-Fi"],light:["Минимализм","Светлый"],steampunk:["Стимпанк","Пар"],neon:["Неон","Яркий"],nature:["Природа","Зелень"],monochrome:["Монохром","Ч/Б"],retrowave:["Ретро","Синтвейв"],aqua:["Аква","Океан"],sakura:["Сакура","Нежность"],cyberpunk:["Киберпанк","Неон"],pastel:["Пастель","Мягкий"],arcade:["Аркада","Пиксели"],terminal:["Терминал","Зелёный"],paper:["Бумага","Книга"],volcano:["Вулкан","Лава"],forest:["Лес","Мох"],gold:["Золото","Роскошь"],arctic:["Арктика","Снег"],desert:["Пустыня","Песок"],mint:["Мята","Свежесть"],lavender:["Лаванда","Нежность"],ocean:["Океан","Глубина"]};
+const ACH_NAMES = {first_play:["Первое включение","Запустить станцию"],first_theme:["Первый стиль","Сменить тему"],first_favorite:["Первый фаворит","В избранное"],ten_stations:["Меломан","10 станций"],stylish:["Стилист","5 тем"],sound_engineer:["Звукоинженер","Эквалайзер"],eq_gourmet:["Гурман звука","3 пресета"],shared:["Поделиться","Ссылка"],sleep_master:["Снотворец","Таймер сна"],search_master:["Мастер поиска","Поиск"],fifty_stations:["Коллекционер","50 станций"],favorites_10:["Фаворит-коллекционер","10 избранных"],hour_1:["Первый час","1 час прослушивания"],hour_2:["Два часа","2 часа прослушивания"],hour_3:["Три часа","3 часа прослушивания"],hour_5:["Пять часов","5 часов прослушивания"],hour_10:["Марафонец","10 часов"],hour_20:["Двадцать часов","20 часов"],hour_50:["Полтинник","50 часов"],hour_100:["Сотка","100 часов"],hour_250:["Четверть тысячи","250 часов"],hour_500:["Пятьсот","500 часов"],hour_666:["Дьявольские часы","666 часов"],hour_1000:["Тысячник","1000 часов"],theme_collector:["Коллекционер тем","10 тем"],polyglot:["Полиглот","3 языка"],station_hopper:["Непоседа","20 переключений"],all_eq:["Все пресеты","6 EQ"],generous:["Щедрый","3 шара"],days_7:["Неделя с радио","7 дней"],sleep_legend:["Легенда сна","10 таймеров"],share_legend:["Народный","10 шаров"],favorites_25:["Радио-гурман","25 избранных"],theme_master:["Мастер стиля","22 темы"],achievement_hunter:["Охотник","15 ачивок"],days_30:["Месяц с радио","30 дней"],all_stations:["Вселенная","Все станции"],achievement_master:["Мастер","30 ачивок"],completionist:["Легенда","Собрать все достижения"],first_run:["Первый запуск","Открыть радио"],station_master:["Мастер станций","100 станций"],social_butterfly:["Душа компании","5 шаров"],explorer:["Исследователь","Все станции по разу"],dedicated:["Преданный","7 дней подряд"]};
+
+const STATIONS_RAW = [
+  {slug:'novoe_radio',icon:'📻',ru:'Новое Радио'},{slug:'rr_main',icon:'🎵',ru:'Рекорд'},{slug:'rus',icon:'🇷🇺',ru:'Русские Миксы'},{slug:'naft',icon:'📼',ru:'Нафталин FM'},{slug:'alltimers',icon:'⏳',ru:'Хиты Всех Времен'},{slug:'sd90',icon:'🕺',ru:'Супердискотека 90-х'},{slug:'russianhits',icon:'🔥',ru:'Русские Хиты'},{slug:'deep',icon:'🌊',ru:'Дип Хаус'},{slug:'chil',icon:'❄️',ru:'Чилл-Аут'},{slug:'mix',icon:'🔀',ru:'Мегамикс'},{slug:'rock',icon:'🎸',ru:'Рок'},{slug:'rmx',icon:'🔄',ru:'Ремиксы'},{slug:'gop',icon:'💃',ru:'Гоп FM'},{slug:'bighits',icon:'💥',ru:'Биг Хитс'},{slug:'chillhouse',icon:'🏠',ru:'Чилл Хаус'},{slug:'melodic',icon:'🎹',ru:'Мелодик Техно'},{slug:'1980',icon:'🕹️',ru:'Рекорд 80-х'},{slug:'summerparty',icon:'☀️',ru:'Летние Танцы'},{slug:'tm',icon:'🚀',ru:'Трансмиссия'},{slug:'russiangold',icon:'🏆',ru:'Русское Золото'},{slug:'ps',icon:'🏴‍☠️',ru:'Пиратская Станция'},{slug:'mashup',icon:'🎛️',ru:'Мэшап'},{slug:'ibiza',icon:'👼',ru:'Ибица'},{slug:'mdl',icon:'💏',ru:'Медляк FM'},{slug:'party',icon:'🥳',ru:'Пати 24/7'},{slug:'phonk',icon:'🚗',ru:'Фонк'},{slug:'gold',icon:'🥇',ru:'Рекорд Голд'},{slug:'rv',icon:'🙌',ru:'Руки Вверх!'},{slug:'hype',icon:'📈',ru:'На Хайпе'},{slug:'rap',icon:'🎤',ru:'Рэп Хиты'},{slug:'rapclassics',icon:'📻',ru:'Рэп Классика'},{slug:'trancehits',icon:'🌌',ru:'Транс Классика'},{slug:'drumhits',icon:'🥁',ru:'Драм-н-Бейс'},{slug:'armin',icon:'🎧',ru:'Армин ван Бюрен'},{slug:'summerlounge64',icon:'🍹',ru:'Летний Лаундж'},{slug:'organic',icon:'🌱',ru:'Органик'},{slug:'vip',icon:'💎',ru:'Вип Хаус'},{slug:'brks',icon:'💔',ru:'Брейкс'},{slug:'liquidfunk',icon:'💧',ru:'Ликвид Фанк'},{slug:'workout',icon:'🏋️',ru:'Воркаут'},{slug:'club',icon:'⚡',ru:'ЕДМ'},{slug:'jackin',icon:'🔊',ru:'Бейс Хаус'},{slug:'goa',icon:'🍄',ru:'Гоа/Псай'},{slug:'2010',icon:'📱',ru:'Танцы 10-х'},{slug:'trancehouse',icon:'🏠',ru:'Трансхаус'},{slug:'yo',icon:'🌑',ru:'Блэк Рэп'},{slug:'techno',icon:'🤖',ru:'Техно'},{slug:'trop',icon:'🌴',ru:'Тропикал'},{slug:'lofi',icon:'☕',ru:'Лоу-Фай'},{slug:'techouse',icon:'⚙️',ru:'Тех Хаус'},{slug:'trap',icon:'🪤',ru:'Трэп'},{slug:'technopop',icon:'🎹',ru:'Технопоп'},{slug:'1970',icon:'🕺',ru:'Танцы 70-х'},{slug:'dream',icon:'💭',ru:'Дрим Дэнс'},{slug:'neurofunk',icon:'🧠',ru:'Нейрофанк'},{slug:'ambient',icon:'🌿',ru:'Эмбиент'},{slug:'eurodance',icon:'🇪🇺',ru:'Евродэнс'},{slug:'lofihouse',icon:'🏡',ru:'Лоу-Фай Хаус'},{slug:'househits',icon:'🏆',ru:'Хаус Хиты'},{slug:'uplift',icon:'☁️',ru:'Аплифтинг'},{slug:'tiesto',icon:'🎧',ru:'Тиесто'},{slug:'asot',icon:'✨',ru:'A State of Trance'},{slug:'deti',icon:'🌼',ru:'Веснушка FM'},{slug:'symph',icon:'🎻',ru:'Симфония FM'},{slug:'mini',icon:'➖',ru:'Минимал/Тех'},{slug:'top100edm',icon:'💯',ru:'ТОП 100 ЕДМ'},{slug:'dreampop',icon:'💭',ru:'Дрим Поп'},{slug:'houseclss',icon:'📻',ru:'Хаус Классика'},{slug:'guetta',icon:'🎧',ru:'Дэвид Гетта'},{slug:'discofunk',icon:'🕺',ru:'Диско/Фанк'},{slug:'hbass',icon:'💢',ru:'Хард Бейс'},{slug:'afro',icon:'🥁',ru:'Афро Хаус'},{slug:'rave',icon:'🎉',ru:'Рейв FM'},{slug:'nudance',icon:'💃',ru:'Ню Дэнс'},{slug:'cadillac',icon:'🎷',ru:'Танцы 60-х'},{slug:'dc',icon:'🤘',ru:'Дэнскор'},{slug:'fut',icon:'🚀',ru:'Фьюче Хаус'},{slug:'darkside',icon:'🌑',ru:'Дарксайд'},{slug:'futurerave',icon:'🔮',ru:'Фьюче Рейв'},{slug:'reggae',icon:'🌴',ru:'Регги'},{slug:'elect',icon:'⚡',ru:'Электро'},{slug:'teo',icon:'🥊',ru:'Хардстайл'},{slug:'dub',icon:'🎛️',ru:'Дабстеп'},{slug:'progr',icon:'📈',ru:'Прогрессив'},{slug:'synth',icon:'🌆',ru:'Синтвейв'},{slug:'latina',icon:'💃',ru:'Латина'},{slug:'edmhits',icon:'📻',ru:'ЕДМ Классика'},{slug:'tecktonik',icon:'👟',ru:'Тектоник'},{slug:'jungle',icon:'🌿',ru:'Джангл'},{slug:'hypno',icon:'🌀',ru:'Гипнотик'},{slug:'ukgarage',icon:'🇬🇧',ru:'ЮК Гараж'},{slug:'gast',icon:'🚧',ru:'Гастарбайтер FM'},{slug:'mt',icon:'⏱️',ru:'Мидтемпо'},{slug:'fbass',icon:'🎸',ru:'Фьюче Бейс'},{slug:'garrix',icon:'🎧',ru:'Мартин Гаррикс'},{slug:'mmbt',icon:'🐌',ru:'Мумбатон'},{slug:'2step',icon:'👟',ru:'Ту-степ'},{slug:'complextro',icon:'🧩',ru:'Комплекстро'},{slug:'groovetribal',icon:'🥁',ru:'Грув/Трайбл'},{slug:'christmaschill',icon:'🎄',ru:'Рожд. Чилл'},{slug:'christmas',icon:'🎅',ru:'Рождество'},{slug:'ruszima',icon:'❄️',ru:'Русская Зима'},{slug:'dfm',icon:'🎧',ru:'DFM'},{slug:'europa_plus',icon:'🌍',ru:'Европа Плюс'},{slug:'retro_fm',icon:'🕰️',ru:'Ретро FM'},{slug:'radio_dacha',icon:'🏡',ru:'Радио Дача'},{slug:'radio_shanson',icon:'🎸',ru:'Радио Шансон'},{slug:'russkoe_radio',icon:'🇷🇺',ru:'Русское Радио'}
+];
+
+const STATIONS = STATIONS_RAW.map(function(s) {
+  var url = 'https://radiorecord.hostingradio.ru/' + s.slug + '96.aacp';
+  if (s.slug === 'novoe_radio') url = 'https://stream.newradio.ru/novoe96.aacp';
+  if (s.slug === 'dfm') url = 'https://dfm.hostingradio.ru/dfm96.aacp';
+  if (s.slug === 'europa_plus') url = 'https://ep256.hostingradio.ru:8052/europaplus256.mp3';
+  if (s.slug === 'retro_fm') url = 'https://retro.hostingradio.ru:8043/retro256.mp3';
+  if (s.slug === 'radio_dacha') url = 'http://s0.radioheart.ru:8000/RH73961';
+  if (s.slug === 'radio_shanson') url = 'https://chanson.hostingradio.ru:8041/chanson128.mp3';
+  if (s.slug === 'russkoe_radio') url = 'https://rusradio.hostingradio.ru/rusradio96.aacp';
+  var logo = NON_RR.indexOf(s.slug) === -1 ? LOGO_TEMPLATE.replace('{slug}', s.slug) : null;
+  return { id: s.slug, slug: s.slug, icon: s.icon, ru: s.ru, en: s.ru, hy: s.ru, stream: url, logo: logo };
+});
+
+/* ============ ГЛОБАЛЬНОЕ СОСТОЯНИЕ ============ */
+let currentUser = null; let userProfile = null; let isAdmin = false; let isModerator = false;
+let currentLang = 'ru'; let currentTheme = 'theme-space'; let currentSearch = ''; let currentTab = 'all';
+let favorites = []; let activeStationId = null; let sessionSwitches = 0; let searchedThisSession = false;
+let audioCtx, audioSource, gainNode, eqFilters=[]; let currentVolume = 0.15; let isMuted = false; let webAudioDisabled = false;
+let sleepTimerEnd = null; let sleepInterval = null; let leaderboardUnsubscribe = null; let adminUsersCache = {};
+
+/* ==== НОВОЕ: модель сессии прослушивания (исправляет баг с подсчётом времени) ==== */
+let listenSessionStart = null;   // timestamp начала текущей сессии прослушивания
+let listenStationId = null;      // id станции, которая играет в текущей сессии
+let heartbeatInterval = null;    // интервал heartbeat для онлайн-статуса
+let lastNowPlayingKey = null;    // для избежания лишних записей
+
+const EQ_PRESETS = { flat:[0,0,0],bass:[10,0,-2],vocal:[-3,5,2],rock:[5,-1,6],club:[6,2,4],pop:[-2,4,2] };
+let currentEqPreset = 'flat';
+
+try {
+  const t = localStorage.getItem('hato_theme');
+  if(t){ currentTheme=t; document.body.className=t; document.documentElement.className=t; }
+  const l = localStorage.getItem('hato_lang'); if(l) currentLang=l;
+  const f = JSON.parse(localStorage.getItem('hato_favorites')||'[]'); if(Array.isArray(f)) favorites=f;
+  const savedVol = localStorage.getItem('hato_volume');
+  if (savedVol !== null) {
+    const v = parseFloat(savedVol);
+    if (!isNaN(v) && v >= 0 && v <= 1) { currentVolume = v; }
+  }
+  const savedMute = localStorage.getItem('hato_muted');
+  if (savedMute === 'true') isMuted = true;
+  const savedEqPreset = localStorage.getItem('hato_eq_preset');
+  if (savedEqPreset) currentEqPreset = savedEqPreset;
+} catch(e){}
+
+/* ============ УТИЛИТЫ ============ */
+function avatarHTML(p) {
+  const av = p.photoURL;
+  const initial = (p.nickname||'?').charAt(0).toUpperCase();
+  if (av && av.startsWith('http')) return '<img src="'+av+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+initial+'\'">';
+  if (av) return av;
+  return initial;
+}
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+function formatTime(sec){ sec = Math.floor(sec||0); const h = Math.floor(sec/3600); const m = Math.floor((sec%3600)/60); if(h>0) return h+'ч '+m+'м'; return m+'м '+(sec%60)+'с'; }
+function isEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+function loginToEmail(login){ return isEmail(login) ? login : (login.toLowerCase().replace(/[^a-z0-9_.-]/g,'') + LOGIN_DOMAIN); }
+function emailToLogin(email){ if(!email) return ''; return email.endsWith(LOGIN_DOMAIN) ? email.slice(0, -LOGIN_DOMAIN.length) : email; }
+
+/* ============ ОНЛАЙН-СТАТУС ============ */
+function isUserOnline(p) {
+  if (!p) return false;
+  if (p.online === false) return false;
+  if (!p.lastSeen) return false;
+  return (Date.now() - p.lastSeen) < 60000;
+}
+
+function buildPresencePayload() {
+  const data = { online: true, lastSeen: Date.now() };
+  if (activeStationId) {
+    const s = STATIONS.find(x => x.id === activeStationId);
+    if (s) data.nowPlaying = { stationId: s.id, name: s[currentLang] || s.ru || s.id, icon: s.icon };
+  } else {
+    data.nowPlaying = null;
+  }
+  return data;
+}
+
+function forceHeartbeat() {
+  if (!currentUser) return;
+  const data = buildPresencePayload();
+  const key = activeStationId ? activeStationId + '|' + currentLang : 'none';
+  lastNowPlayingKey = key;
+  try { window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), data); } catch(e){}
+}
+
+function startHeartbeat() {
+  if (heartbeatInterval) return;
+  forceHeartbeat();
+  heartbeatInterval = setInterval(() => {
+    if (!currentUser) return;
+    const data = buildPresencePayload();
+    const key = activeStationId ? activeStationId + '|' + currentLang : 'none';
+    if (key === lastNowPlayingKey && data.online) {
+      // всё равно обновляем lastSeen чтобы поддерживать онлайн
+      data.nowPlaying = undefined;
+    } else {
+      lastNowPlayingKey = key;
+    }
+    try { window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), data); } catch(e){}
+  }, 20000);
+}
+
+function stopHeartbeat() {
+  if (heartbeatInterval) clearInterval(heartbeatInterval);
+  heartbeatInterval = null;
+}
+
+function setOffline() {
+  if (!currentUser) return;
+  try {
+    window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), {
+      online: false, lastSeen: Date.now(), nowPlaying: null
+    });
+  } catch(e){}
+}
+
+/* ============ МОДЕЛЬ СЕССИИ ПРОСЛУШИВАНИЯ (исправляет баг) ============ */
+function startListenSession(stationId) {
+  if (!stationId) return;
+  // Если уже была активная сессия - сначала зафиксируем её
+  if (listenSessionStart !== null && listenStationId && listenStationId !== stationId) {
+    flushListenSession();
+  }
+  listenStationId = stationId;
+  listenSessionStart = Date.now();
+}
+
+function flushListenSession() {
+  if (listenSessionStart === null || !listenStationId) return 0;
+  if (!currentUser || !userProfile) {
+    listenSessionStart = null; listenStationId = null; return 0;
+  }
+  const now = Date.now();
+  const elapsed = Math.floor((now - listenSessionStart) / 1000);
+  listenSessionStart = now;
+  if (elapsed <= 0) return 0;
+
+  const sid = listenStationId;
+  // Локально
+  userProfile.totalSeconds = (userProfile.totalSeconds || 0) + elapsed;
+  if (!userProfile.perStationTime) userProfile.perStationTime = {};
+  userProfile.perStationTime[sid] = (userProfile.perStationTime[sid] || 0) + elapsed;
+  const h = new Date().getHours();
+  let nightDelta = 0;
+  if (h >= 0 && h < 5) { nightDelta = elapsed; userProfile.nightSeconds = (userProfile.nightSeconds || 0) + elapsed; }
+  if (h >= 5 && h < 8) userProfile.dawnListened = true;
+  const today = new Date().toISOString().split('T')[0];
+  if (!userProfile._days) userProfile._days = {};
+  let dayDelta = 0;
+  if (!userProfile._days[today]) { userProfile._days[today] = true; userProfile.activeDaysCount = (userProfile.activeDaysCount || 0) + 1; dayDelta = 1; }
+
+  // На сервер - атомарно через increment, чтобы ничего не затиралось
+  try {
+    const updates = {};
+    updates['totalSeconds'] = window.fbIncrement(elapsed);
+    updates['perStationTime/' + sid] = window.fbIncrement(elapsed);
+    if (nightDelta > 0) updates['nightSeconds'] = window.fbIncrement(nightDelta);
+    if (dayDelta > 0) {
+      updates['activeDaysCount'] = window.fbIncrement(1);
+      updates['_days/' + today] = true;
+    }
+    updates['lastUpdated'] = Date.now();
+    window.fbUpdate(window.fbRef(window.fbDb, 'players/' + currentUser.uid), updates);
+  } catch (e) { console.warn('flush increment error', e); }
+
+  checkAchievements();
+  return elapsed;
+}
+
+function stopListenSession() {
+  flushListenSession();
+  listenSessionStart = null;
+  listenStationId = null;
+}
+
+/* ============ ЗАГРУЗКА / СОЗДАНИЕ ПРОФИЛЯ ============ */
+function getLocalStats(){
+  try {
+    const s = JSON.parse(localStorage.getItem('hato_stats')||'{}');
+    return { totalSeconds:s.totalSeconds||0, perStation:s.perStation||{}, perStationTime:s.perStationTime||{}, uniqueStations:s.uniqueStations||[], themesUsed:s.themesUsed||[], langsUsed:s.langsUsed||[], totalPlays:s.totalPlays||0, unlocked:s.unlocked||[], eqUsed:s.eqUsed||false, eqPresetsUsed:s.eqPresetsUsed||[], hasShared:s.hasShared||false, shareCount:s.shareCount||0, sleepUsed:s.sleepUsed||false, sleepCount:s.sleepCount||0, nightSeconds:s.nightSeconds||0, dawnListened:s.dawnListened||false, longSession:s.longSession||false, searchedThisSession:s.searchedThisSession||false, activeDays:s.activeDays||[] };
+  } catch(e){ return {totalSeconds:0,perStation:{},perStationTime:{},uniqueStations:[],themesUsed:[],langsUsed:[],totalPlays:0,unlocked:[],eqUsed:false,eqPresetsUsed:[],hasShared:false,shareCount:0,sleepUsed:false,sleepCount:0,nightSeconds:0,dawnListened:false,longSession:false,searchedThisSession:false,activeDays:[]}; }
+}
+
+async function loadProfile(uid){ try { const snap = await window.fbGet(window.fbRef(window.fbDb, 'players/'+uid)); return snap.val() || null; } catch(e){ console.warn('loadProfile error:', e.message); return null; } }
+
+async function createProfile(user, localStats, realLogin){
+  const profile = {
+    email: user.email || '',
+    login: realLogin || emailToLogin(user.email || ''),
+    nickname: realLogin || (user.email ? user.email.split('@')[0].substring(0,20) : 'Слушатель'),
+    bio: '', photoURL: '🦊', theme: currentTheme,
+    favorites: favorites.slice(), registeredAt: Date.now(), isBanned: false,
+    role: ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((user.email||'').toLowerCase()) ? 'admin' : 'user',
+    totalSeconds: localStats.totalSeconds||0, achievementsCount: (localStats.unlocked||[]).length,
+    totalPlays: localStats.totalPlays||0, uniqueStationsCount: (localStats.uniqueStations||[]).length,
+    favoritesCount: favorites.length, activeDaysCount: (localStats.activeDays||[]).length,
+    unlocked: localStats.unlocked||[], perStation: localStats.perStation||{},
+    perStationTime: localStats.perStationTime||{}, lastUpdated: Date.now(),
+    online: true, lastSeen: Date.now(), nowPlaying: null
+  };
+  try { await window.fbSet(window.fbRef(window.fbDb, 'players/'+user.uid), profile); }
+  catch(e){ console.error('createProfile error:', e.message, e); }
+  return profile;
+}
+async function saveProfileField(uid, field, value){ try { await window.fbUpdate(window.fbRef(window.fbDb, 'players/'+uid), { [field]: value }); } catch(e){ console.warn('saveProfileField', field, e.message); } }
+
+/* ============ AUTH ============ */
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+  document.getElementById('tabRegister').classList.toggle('active', tab==='register');
+  document.getElementById('authModalTitle').textContent = tab==='login'?'Вход':'Регистрация';
+  document.getElementById('authSubmitBtn').textContent = tab==='login'?'Войти':'Зарегистрироваться';
+  document.getElementById('authPassword2').style.display = tab==='register'?'block':'none';
+  document.getElementById('forgotPasswordBtn').style.display = tab==='login'?'block':'none';
+  document.getElementById('authError').textContent = '';
+  window._authMode = tab;
+}
+
+async function submitAuth(){
+  const raw = document.getElementById('authLogin').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const password2 = document.getElementById('authPassword2').value;
+  const errEl = document.getElementById('authError');
+  const btn = document.getElementById('authSubmitBtn');
+  errEl.textContent = '';
+  if(!raw){ errEl.textContent = 'Введите логин или email'; return; }
+  if(password.length < 4){ errEl.textContent = 'Пароль минимум 4 символа'; return; }
+  if(window._authMode === 'register' && password !== password2){ errEl.textContent = 'Пароли не совпадают'; return; }
+  const emailForAuth = loginToEmail(raw);
+  if(!isEmail(emailForAuth)){ errEl.textContent = 'Некорректный логин'; return; }
+  btn.disabled = true; btn.textContent = 'Подождите...';
+  try {
+    if(window._authMode === 'register'){
+      const cred = await window.fbCreateUser(window.fbAuth, emailForAuth, password);
+      const local = getLocalStats();
+      await createProfile(cred.user, local, isEmail(raw) ? raw.split('@')[0] : raw);
+    } else {
+      await window.fbSignIn(window.fbAuth, emailForAuth, password);
+    }
+    document.getElementById('authLogin').value = '';
+    document.getElementById('authPassword').value = '';
+    document.getElementById('authPassword2').value = '';
+    closeModal('authModal');
+  } catch(err){
+    const msgs = {
+      'auth/email-already-in-use':'Этот логин уже занят',
+      'auth/user-not-found':'Пользователь не найден',
+      'auth/wrong-password':'Неверный пароль',
+      'auth/invalid-email':'Некорректный логин/email',
+      'auth/weak-password':'Слабый пароль (от 4 символов)',
+      'auth/too-many-requests':'Слишком много попыток'
+    };
+    errEl.textContent = msgs[err.code] || err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = window._authMode==='register'?'Зарегистрироваться':'Войти';
+  }
+}
+
+async function resetPassword(){
+  const raw = document.getElementById('authLogin').value.trim();
+  if(!raw){ document.getElementById('authError').textContent = 'Введите email'; return; }
+  if(!isEmail(raw)){ document.getElementById('authError').textContent = 'Сброс пароля доступен только для email'; return; }
+  try { await window.fbSendPasswordResetEmail(window.fbAuth, raw); showToast('📧 Письмо отправлено'); }
+  catch(err){ document.getElementById('authError').textContent = err.message; }
+}
+
+async function logout(){
+  const btn = document.getElementById('logoutBtn');
+  if(btn){ btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Выходим...'; }
+  try {
+    stopListenSession();
+    setOffline();
+    stopHeartbeat();
+    await window.fbSignOut(window.fbAuth);
+    closeModal('editProfileModal');
+    closeModal('profileModal');
+    closeModal('adminModal');
+    showToast('👋 Вы вышли');
+  } catch(e){ showToast('❌ Ошибка выхода: ' + e.message); }
+  finally { if(btn){ btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Выйти из аккаунта'; } }
+}
+
+/* ============ AUTH CHANGED ============ */
+window.addEventListener('auth-changed', async (e) => {
+  const user = e.detail;
+  const authBtn = document.getElementById('authBtn');
+  const userBadge = document.getElementById('userBadge');
+  const logoutHeader = document.getElementById('logoutBtnHeader');
+
+  if(user){
+    try { window.applyAdminShield(user.email); } catch(_){}
+    try {
+      currentUser = user;
+      // ВАЖНО: грузим профиль ТОЛЬКО при логине (первый раз), дальше в памяти - источник истины
+      let profile = await loadProfile(user.uid);
+      if(!profile){
+        const local = getLocalStats();
+        profile = await createProfile(user, local, emailToLogin(user.email||''));
+      }
+      userProfile = profile;
+
+      const emailLower = (user.email||'').toLowerCase();
+      const isMainAdmin = ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(emailLower);
+      if(isMainAdmin && (profile.role||'').toLowerCase() !== 'admin'){
+        try { await saveProfileField(user.uid, 'role', 'admin'); profile.role = 'admin'; userProfile.role = 'admin'; } catch(_){}
+      }
+      isAdmin = isMainAdmin || (profile.role||'').toLowerCase() === 'admin';
+      isModerator = isAdmin || (profile.role||'').toLowerCase() === 'moderator';
+
+      if (profile.theme && profile.theme !== currentTheme) {
+        currentTheme = profile.theme;
+        document.body.className = profile.theme;
+        document.documentElement.className = profile.theme;
+        try { localStorage.setItem('hato_theme', profile.theme); } catch(e){}
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      }
+      if (Array.isArray(profile.favorites)) {
+        favorites = profile.favorites;
+        try { localStorage.setItem('hato_favorites', JSON.stringify(favorites)); } catch(e){}
+      } else if (favorites.length > 0) {
+        try { await saveProfileField(user.uid, 'favorites', favorites); } catch(e){}
+      }
+
+      authBtn.classList.add('hidden');
+      userBadge.classList.remove('hidden');
+      logoutHeader.classList.remove('hidden');
+      updateUserBadge();
+
+      if(isAdmin || isModerator){ window.applyAdminShield(user.email); }
+
+      // Стартуем heartbeat / онлайн
+      startHeartbeat();
+      if (!document.getElementById('inlineAudio').paused && activeStationId) {
+        startListenSession(activeStationId);
+      }
+
+      renderStations(); doSync();
+      setTimeout(() => { checkAchievements(); }, 500);
+    } catch(err) {
+      console.error("Auth error:", err);
+      if(ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((user.email||'').toLowerCase())){
+        window.applyAdminShield(user.email);
+        showToast('🛡 Админ (профиль не создан — проверьте правила Firebase)');
+      } else {
+        showToast("⚠️ Ошибка профиля.");
+        await window.fbSignOut(window.fbAuth);
+      }
+    }
+  } else {
+    currentUser = null; userProfile = null; isAdmin = false; isModerator = false;
+    listenSessionStart = null; listenStationId = null;
+    stopHeartbeat();
+    authBtn.classList.remove('hidden');
+    userBadge.classList.add('hidden');
+    logoutHeader.classList.add('hidden');
+    window.applyAdminShield('');
+    renderStations();
+  }
+});
+
+function updateUserBadge(){
+  const av = document.getElementById('userAvatar'); const nm = document.getElementById('userName'); if(!userProfile) return;
+  nm.textContent = userProfile.nickname || userProfile.login || 'Профиль';
+  av.innerHTML = avatarHTML(userProfile);
+}
+
+function getStats(){
+  if(currentUser && userProfile){
+    const local = getLocalStats();
+    return {
+      totalSeconds: userProfile.totalSeconds||0,
+      achievementsCount: userProfile.achievementsCount||0,
+      perStation: userProfile.perStation||{},
+      perStationTime: userProfile.perStationTime||{},
+      uniqueStations: Object.keys(userProfile.perStation||{}),
+      totalPlays: userProfile.totalPlays||0,
+      unlocked: userProfile.unlocked||[],
+      activeDays: userProfile.activeDaysCount||0,
+      favoritesCount: favorites.length,
+      nightSeconds: userProfile.nightSeconds||0,
+      dawnListened: userProfile.dawnListened||false,
+      themesUsed: userProfile.themesUsed || local.themesUsed || [],
+      langsUsed: userProfile.langsUsed || local.langsUsed || [],
+      eqUsed: userProfile.eqUsed || local.eqUsed || false,
+      eqPresetsUsed: userProfile.eqPresetsUsed || local.eqPresetsUsed || [],
+      hasShared: userProfile.hasShared || local.hasShared || false,
+      shareCount: userProfile.shareCount || local.shareCount || 0,
+      sleepUsed: userProfile.sleepUsed || local.sleepUsed || false,
+      sleepCount: userProfile.sleepCount || local.sleepCount || 0
+    };
+  }
+  return getLocalStats();
+}
+
+/* ============ ДОСТИЖЕНИЯ ============ */
+const ACHIEVEMENTS = [
+  {id:'first_play',icon:'🎵',check:s=>s.totalPlays>=1},
+  {id:'first_theme',icon:'🎨',check:s=>true},
+  {id:'first_favorite',icon:'💖',check:()=>favorites.length>=1},
+  {id:'first_run',icon:'🚀',check:s=>true},
+  {id:'ten_stations',icon:'🎧',check:s=>(s.uniqueStations||[]).length>=10},
+  {id:'fifty_stations',icon:'📻',check:s=>(s.uniqueStations||[]).length>=50},
+  {id:'station_master',icon:'📻',check:s=>(s.uniqueStations||[]).length>=100},
+  {id:'explorer',icon:'🧭',check:s=>(s.uniqueStations||[]).length>=STATIONS.length-5},
+  {id:'all_stations',icon:'🌐',check:s=>(s.uniqueStations||[]).length>=STATIONS.length},
+  {id:'stylish',icon:'🎨',check:s=>(s.themesUsed||[]).length>=5},
+  {id:'theme_collector',icon:'🖌️',check:s=>(s.themesUsed||[]).length>=10},
+  {id:'theme_master',icon:'🌈',check:s=>(s.themesUsed||[]).length>=22},
+  {id:'sound_engineer',icon:'🎚️',check:s=>s.eqUsed||false},
+  {id:'eq_gourmet',icon:'🎛️',check:s=>(s.eqPresetsUsed||[]).length>=3},
+  {id:'all_eq',icon:'🎚️',check:s=>(s.eqPresetsUsed||[]).length>=6},
+  {id:'shared',icon:'🔗',check:s=>s.hasShared||false},
+  {id:'generous',icon:'🎁',check:s=>(s.shareCount||0)>=3},
+  {id:'social_butterfly',icon:'🦋',check:s=>(s.shareCount||0)>=5},
+  {id:'share_legend',icon:'📣',check:s=>(s.shareCount||0)>=10},
+  {id:'sleep_master',icon:'😴',check:s=>s.sleepUsed||false},
+  {id:'sleep_legend',icon:'💤',check:s=>(s.sleepCount||0)>=10},
+  {id:'search_master',icon:'🔍',check:()=>searchedThisSession},
+  {id:'favorites_10',icon:'💝',check:()=>favorites.length>=10},
+  {id:'favorites_25',icon:'💘',check:()=>favorites.length>=25},
+  {id:'station_hopper',icon:'🦘',check:()=>sessionSwitches>=20},
+  {id:'days_7',icon:'📅',check:s=>(s.activeDays||0)>=7},
+  {id:'days_30',icon:'🗓️',check:s=>(s.activeDays||0)>=30},
+  {id:'dedicated',icon:'🔥',check:s=>(s.activeDays||0)>=7},
+  {id:'polyglot',icon:'🌍',check:s=>(s.langsUsed||[]).length>=3},
+  {id:'hour_1',icon:'⏰',check:s=>s.totalSeconds>=3600},
+  {id:'hour_2',icon:'🕑',check:s=>s.totalSeconds>=7200},
+  {id:'hour_3',icon:'🕒',check:s=>s.totalSeconds>=10800},
+  {id:'hour_5',icon:'🕔',check:s=>s.totalSeconds>=18000},
+  {id:'hour_10',icon:'⏳',check:s=>s.totalSeconds>=36000},
+  {id:'hour_20',icon:'🕐',check:s=>s.totalSeconds>=72000},
+  {id:'hour_50',icon:'⏲️',check:s=>s.totalSeconds>=180000},
+  {id:'hour_100',icon:'💎',check:s=>s.totalSeconds>=360000},
+  {id:'hour_250',icon:'🏅',check:s=>s.totalSeconds>=900000},
+  {id:'hour_500',icon:'🥇',check:s=>s.totalSeconds>=1800000},
+  {id:'hour_666',icon:'😈',check:s=>s.totalSeconds>=2397600},
+  {id:'hour_1000',icon:'👑',check:s=>s.totalSeconds>=3600000},
+  {id:'achievement_hunter',icon:'🎯',check:s=>(s.unlocked||[]).length>=15},
+  {id:'achievement_master',icon:'🏅',check:s=>(s.unlocked||[]).length>=30},
+  {id:'completionist',icon:'👑',check:s=>(s.unlocked||[]).length>=ACHIEVEMENTS.length-1}
+];
+
+function checkAchievements(){
+  if(!currentUser || !userProfile) return;
+  const s = getStats();
+  s.themesUsed = userProfile.themesUsed || JSON.parse(localStorage.getItem('hato_themes_used')||'[]');
+  s.langsUsed = userProfile.langsUsed || JSON.parse(localStorage.getItem('hato_langs_used')||'[]');
+  s.eqPresetsUsed = userProfile.eqPresetsUsed || [];
+  s.eqUsed = userProfile.eqUsed || false;
+  s.hasShared = userProfile.hasShared || false;
+  s.shareCount = userProfile.shareCount || 0;
+  s.sleepUsed = userProfile.sleepUsed || false;
+  s.sleepCount = userProfile.sleepCount || 0;
+  s.activeDays = userProfile.activeDaysCount || 0;
+  s.uniqueStations = Object.keys(userProfile.perStation||{});
+  s.totalPlays = userProfile.totalPlays || 0;
+  s.totalSeconds = userProfile.totalSeconds || 0;
+
+  const unlocked = new Set(s.unlocked||[]);
+  let changed = false;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!unlocked.has(a.id) && a.check(s)){
+      unlocked.add(a.id);
+      changed = true;
+      const t = ACH_NAMES[a.id] || ['Достижение',''];
+      showAchievementAlert(a.icon, t[0], t[1]);
+    }
+  });
+  if(changed){
+    userProfile.unlocked = Array.from(unlocked);
+    userProfile.achievementsCount = unlocked.size;
+    doSync();
+  }
+}
+
+function showAchievementAlert(icon, name, desc){
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderColor = 'var(--gold)';
+  el.style.background = 'linear-gradient(135deg, var(--panel-bg), var(--panel-hover))';
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:12px;">'
+    + '<div style="font-size:32px;">'+icon+'</div>'
+    + '<div><div style="font-weight:800;color:var(--gold);font-size:14px;">🏆 ДОСТИЖЕНИЕ!</div>'
+    + '<div style="font-weight:700;">'+name+'</div>'
+    + '<div style="font-size:11px;color:var(--text-muted);">'+desc+'</div></div></div>';
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>el.classList.add('show'),10);
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300);},5000);
+}
+
+/* ============ ЗАПИСЬ ПЛЕЯ / СИНК ============ */
+function recordPlay(id){
+  if(!currentUser || !userProfile) return;
+  userProfile.totalPlays = (userProfile.totalPlays||0) + 1;
+  if(!userProfile.perStation) userProfile.perStation = {};
+  userProfile.perStation[id] = (userProfile.perStation[id]||0) + 1;
+  userProfile.uniqueStationsCount = Object.keys(userProfile.perStation).length;
+  // Атомарный increment на сервере
+  try {
+    const updates = {};
+    updates['totalPlays'] = window.fbIncrement(1);
+    updates['perStation/' + id] = window.fbIncrement(1);
+    window.fbUpdate(window.fbRef(window.fbDb, 'players/' + currentUser.uid), updates);
+  } catch(e){}
+  checkAchievements(); doSync();
+}
+
+let syncScheduled = false;
+function doSync(){
+  if(!currentUser || !userProfile || syncScheduled) return; syncScheduled = true;
+  setTimeout(async ()=>{
+    syncScheduled = false; if(!currentUser || !userProfile) return;
+    try {
+      // ВАЖНО: НЕ пушим totalSeconds / perStationTime / perStation / totalPlays / nightSeconds — они идут через increment
+      const data = {
+        achievementsCount: userProfile.achievementsCount||0,
+        uniqueStationsCount: userProfile.uniqueStationsCount||0,
+        favoritesCount: favorites.length,
+        activeDaysCount: userProfile.activeDaysCount||0,
+        unlocked: userProfile.unlocked||[],
+        favorites: favorites,
+        _days: userProfile._days||{},
+        dawnListened: userProfile.dawnListened||false,
+        themesUsed: userProfile.themesUsed||[],
+        langsUsed: userProfile.langsUsed||[],
+        eqUsed: userProfile.eqUsed||false,
+        eqPresetsUsed: userProfile.eqPresetsUsed||[],
+        hasShared: userProfile.hasShared||false,
+        shareCount: userProfile.shareCount||0,
+        sleepUsed: userProfile.sleepUsed||false,
+        sleepCount: userProfile.sleepCount||0,
+        lastUpdated: Date.now()
+      };
+      await window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), data);
+    } catch(e){ console.warn('Sync error', e); }
+  }, 3000);
+}
+
+/* ============ ПЕРИОДИЧЕСКИЙ ФЛАШ ВРЕМЕНИ ============ */
+// Раз в 5 сек фиксируем прослушанное. Т.к. считаем по Date.now(), фон. троттлинг не важен.
+setInterval(()=>{
+  if (!document.getElementById('inlineAudio').paused && activeStationId && currentUser) {
+    flushListenSession();
+  }
+}, 5000);
+
+/* ============ ИЗБРАННОЕ / ТАБЫ / ТОСТЫ / МОДАЛКИ ============ */
+function toggleFavorite(id, ev){
+  if(ev) ev.stopPropagation();
+  if(favorites.includes(id)) favorites = favorites.filter(x=>x!==id); else favorites.push(id);
+  try{ localStorage.setItem('hato_favorites', JSON.stringify(favorites)); }catch(e){}
+  if(currentUser && userProfile){ userProfile.favoritesCount = favorites.length; doSync(); checkAchievements(); }
+  renderStations();
+}
+
+function switchTab(tab){ currentTab = tab; document.getElementById('tab-all').classList.toggle('active', tab==='all'); document.getElementById('tab-fav').classList.toggle('active', tab==='favorites'); renderStations(); }
+
+function showToast(msg){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.getElementById('toastContainer').appendChild(el); setTimeout(()=>el.classList.add('show'),10); setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300);},3500); }
+
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+function openModal(id){ document.getElementById(id).classList.add('active'); }
+
+document.querySelectorAll('.settings-modal').forEach(modal=>{
+  modal.addEventListener('click', (e)=>{ if(e.target === modal){ modal.classList.remove('active'); } });
+});
+
+/* ============ РЕНДЕР СТАНЦИЙ ============ */
+function renderStations(){
+  const grid = document.getElementById('stationsGrid'); const q = currentSearch.toLowerCase().trim(); let list = STATIONS;
+  if(currentTab==='favorites') list = list.filter(s=>favorites.includes(s.id));
+  if(q) list = list.filter(s=>[s.ru,s.en,s.hy,s.id].join(' ').toLowerCase().includes(q));
+  if(list.length===0){ grid.innerHTML = '<div class="empty-message">'+(currentTab==='favorites'?'Нет избранных. Нажмите 🤍 на карточке.':'Станции не найдены.')+'</div>'; return; }
+  grid.innerHTML = '';
+  list.forEach(s=>{
+    const card = document.createElement('div'); card.className = 'card' + (activeStationId===s.id?' active':''); card.dataset.id = s.id;
+    const isFav = favorites.includes(s.id);
+    const iconHTML = s.logo ? '<div class="card-icon-wrap"><img src="'+s.logo+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=&quot;emoji&quot;>'+s.icon+'</span>\'"></div>' : '<div class="card-icon-wrap"><span class="emoji">'+s.icon+'</span></div>';
+    card.innerHTML = '<button class="fav-btn '+(isFav?'active':'')+'" onclick="toggleFavorite(\''+s.id+'\',event)">'+(isFav?'❤️':'🤍')+'</button>' + iconHTML + '<div class="name">'+(s[currentLang]||s.id)+'</div>';
+    card.addEventListener('click', ()=>selectStation(s)); grid.appendChild(card);
+  });
+}
+
+/* ============ АУДИО ============ */
+function ensureAudio(){
+  if(webAudioDisabled) return; if(audioCtx) { if(audioCtx.state==='suspended') audioCtx.resume(); return; }
+  try {
+    const audio = document.getElementById('inlineAudio'); audio.setAttribute('crossorigin','anonymous');
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume();
+    audioSource = audioCtx.createMediaElementSource(audio);
+    const low = audioCtx.createBiquadFilter(); low.type='lowshelf'; low.frequency.value=200; low.gain.value=0;
+    const mid = audioCtx.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=1000; mid.Q.value=1; mid.gain.value=0;
+    const high = audioCtx.createBiquadFilter(); high.type='highshelf'; high.frequency.value=5000; high.gain.value=0;
+    gainNode = audioCtx.createGain(); gainNode.gain.value=currentVolume;
+    audioSource.connect(low); low.connect(mid); mid.connect(high); high.connect(gainNode); gainNode.connect(audioCtx.destination);
+    eqFilters = [low,mid,high];
+    const savedLow = localStorage.getItem('hato_eq_low');
+    const savedMid = localStorage.getItem('hato_eq_mid');
+    const savedHigh = localStorage.getItem('hato_eq_high');
+    if (savedLow !== null) eqFilters[0].gain.value = +savedLow;
+    if (savedMid !== null) eqFilters[1].gain.value = +savedMid;
+    if (savedHigh !== null) eqFilters[2].gain.value = +savedHigh;
+  } catch(e){ webAudioDisabled = true; try{ document.getElementById('inlineAudio').removeAttribute('crossorigin'); }catch(_){} }
+}
+
+function setVolume(v){
+  currentVolume = v;
+  const effectiveVolume = v * v;
+  if(gainNode && audioCtx){ gainNode.gain.cancelScheduledValues(audioCtx.currentTime); gainNode.gain.setTargetAtTime(isMuted?0:effectiveVolume, audioCtx.currentTime, 0.05); }
+  else { document.getElementById('inlineAudio').volume = isMuted?0:effectiveVolume; }
+  try { localStorage.setItem('hato_volume', v.toString()); } catch(e){}
+}
+
+function playStation(s){
+  const audio = document.getElementById('inlineAudio'); audio.src = s.stream;
+  const effectiveVolume = currentVolume * currentVolume;
+  if(gainNode){ gainNode.gain.setValueAtTime(isMuted?0:effectiveVolume, audioCtx.currentTime); } else { audio.volume = isMuted?0:effectiveVolume; }
+  audio.play().catch(e=>console.warn('play failed',e));
+  if('mediaSession' in navigator){ try { navigator.mediaSession.metadata = new MediaMetadata({ title: s[currentLang]||s.id, artist:'HatoRadio', album:'HatoRadio', artwork: s.logo ? [{src:s.logo,sizes:'256x256',type:'image/png'}] : [] }); } catch(e){} }
+}
+
+function selectStation(s){
+  if(activeStationId === s.id){ const audio = document.getElementById('inlineAudio'); if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); return; }
+  // ВАЖНО: фиксируем время на текущей станции ПЕРЕД переключением
+  stopListenSession();
+  ensureAudio(); activeStationId = s.id; sessionSwitches++;
+  document.getElementById('bpStationName').textContent = s[currentLang]||s.id;
+  document.getElementById('bottomPlayer').classList.remove('hidden');
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active', c.dataset.id===s.id));
+  playStation(s); recordPlay(s.id);
+  // Сразу обновляем nowPlaying
+  forceHeartbeat();
+}
+
+/* ============ ПЛЕЕР ============ */
+window.togglePlayPause = function() {
+  const audio = document.getElementById('inlineAudio');
+  if (audio.paused) {
+    if (!activeStationId) { selectStation(STATIONS[0]); }
+    else { audio.play().catch(()=>{}); }
+  } else { audio.pause(); }
+};
+
+window.playNext = function() {
+  if (!activeStationId) return;
+  const idx = STATIONS.findIndex(s => s.id === activeStationId);
+  selectStation(STATIONS[(idx + 1) % STATIONS.length]);
+};
+
+window.playPrev = function() {
+  if (!activeStationId) return;
+  const idx = STATIONS.findIndex(s => s.id === activeStationId);
+  selectStation(STATIONS[(idx - 1 + STATIONS.length) % STATIONS.length]);
+};
+
+window.toggleMute = function() {
+  isMuted = !isMuted;
+  try { localStorage.setItem('hato_muted', isMuted.toString()); } catch(e){}
+  const effectiveVolume = currentVolume * currentVolume;
+  if (gainNode) { gainNode.gain.setTargetAtTime(isMuted ? 0 : effectiveVolume, audioCtx.currentTime, 0.05); }
+  else { document.getElementById('inlineAudio').volume = isMuted ? 0 : effectiveVolume; }
+  document.getElementById('bpMute').className = isMuted ? 'fas fa-volume-mute' : (currentVolume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up');
+};
+
+window.handleVolumeChange = function(value) {
+  setVolume(value / 100);
+  document.getElementById('bpMute').className = isMuted ? 'fas fa-volume-mute' : (currentVolume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up');
+};
+
+const bpAudio = document.getElementById('inlineAudio');
+
+bpAudio.addEventListener('play', ()=>{
+  document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-pause"></i>';
+  document.getElementById('bpStationLabel').classList.add('playing');
+  // Стартуем сессию прослушивания
+  if (activeStationId && currentUser) {
+    if (listenSessionStart === null || listenStationId !== activeStationId) {
+      startListenSession(activeStationId);
+    }
+  }
+  forceHeartbeat();
+});
+
+bpAudio.addEventListener('pause', ()=>{
+  document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.getElementById('bpStationLabel').classList.remove('playing');
+  // Фиксируем время
+  stopListenSession();
+  forceHeartbeat();
+});
+
+bpAudio.addEventListener('error', ()=>{
+  document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.getElementById('bpStationLabel').classList.remove('playing');
+  stopListenSession();
+});
+
+/* ============ SLEEP TIMER ============ */
+const sleepMenu = document.getElementById('sleepMenu'); const sleepBtn = document.getElementById('sleepBtn');
+const sleepOptions = [{label:'Выкл',min:0},{label:'15 минут',min:15},{label:'30 минут',min:30},{label:'1 час',min:60},{label:'2 часа',min:120}];
+sleepOptions.forEach(opt=>{ const d = document.createElement('div'); d.textContent = opt.label; d.addEventListener('click', ()=>setSleepTimer(opt.min)); sleepMenu.appendChild(d); });
+sleepBtn.addEventListener('click', (e)=>{ e.stopPropagation(); sleepMenu.classList.toggle('active'); });
+document.addEventListener('click', (e)=>{ if(!e.target.closest('.sleep-wrap')) sleepMenu.classList.remove('active'); });
+
+function setSleepTimer(minutes){
+  sleepMenu.classList.remove('active');
+  if(sleepInterval) clearInterval(sleepInterval);
+  if(minutes<=0){ sleepTimerEnd = null; sleepBtn.classList.remove('sleep-active'); sleepBtn.innerHTML = '<i class="fas fa-moon"></i>'; showToast('Таймер сна выключен'); return; }
+  sleepTimerEnd = Date.now() + minutes*60000;
+  if(userProfile){ userProfile.sleepUsed = true; userProfile.sleepCount = (userProfile.sleepCount||0)+1; doSync(); checkAchievements(); }
+  sleepBtn.classList.add('sleep-active');
+  const update = ()=>{ const left = sleepTimerEnd - Date.now(); if(left<=0){ document.getElementById('inlineAudio').pause(); setSleepTimer(0); showToast('😴 Таймер сна: радио выключено'); return; } const m = Math.floor(left/60000); const s = Math.floor((left%60000)/1000); sleepBtn.innerHTML = '<i class="fas fa-moon"></i><span class="sleep-badge">'+m+':'+(s<10?'0':'')+s+'</span>'; };
+  update(); sleepInterval = setInterval(update, 1000);
+  showToast('⏰ Таймер сна: '+minutes+' мин');
+}
+
+/* ============ ОНЛАЙН-БЕЙДЖИ ============ */
+function renderOnlineBadge(p, small) {
+  const online = isUserOnline(p);
+  return '<span class="online-dot' + (online ? '' : ' offline') + '" title="' + (online ? 'В сети' : 'Не в сети') + '"></span>';
+}
+
+function renderNowPlayingBadge(p) {
+  if (!isUserOnline(p) || !p.nowPlaying) return '';
+  const np = p.nowPlaying;
+  const icon = np.icon || '🎵';
+  const name = escapeHtml(np.name || np.stationId || '');
+  return '<div class="now-playing-badge"><span class="np-icon">' + icon + '</span><span class="np-text">' + name + '</span><span class="np-eq"><span></span><span></span><span></span></span></div>';
+}
+
+/* ============ РЕЙТИНГ ============ */
+function openLeaderboard(){
+  openModal('leaderboardModal'); const content = document.getElementById('leaderboardContent'); content.innerHTML = '<div class="loading">Загрузка...</div>';
+  if(leaderboardUnsubscribe) leaderboardUnsubscribe();
+  const playersRef = window.fbRef(window.fbDb, 'players');
+  const q = window.fbQuery(playersRef, window.fbOrderByChild('totalSeconds'), window.fbLimitToLast(50));
+  leaderboardUnsubscribe = window.fbOnValue(q, (snap)=>{
+    const players = []; snap.forEach(c=>{ const v = c.val(); if((v.email||v.login) && !v.isBanned) players.push({id:c.key, ...v}); });
+    players.reverse(); renderLeaderboard(players);
+  }, (err)=>{ content.innerHTML = '<div class="loading" style="color:#ff6b6b;">Ошибка: '+err.message+'</div>'; });
+}
+
+function renderLeaderboard(players){
+  const content = document.getElementById('leaderboardContent');
+  if(players.length===0){ content.innerHTML = '<div class="loading">Пока никого нет. Зарегистрируйтесь!</div>'; return; }
+  const myUid = currentUser ? currentUser.uid : null;
+  let onlineCount = 0;
+  players.forEach(p => { if (isUserOnline(p)) onlineCount++; });
+  let html = '<div style="margin-bottom:12px;font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:8px;"><span class="online-dot"></span> В сети: <b style="color:var(--accent);">'+onlineCount+'</b> / '+players.length+'</div>';
+  html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+  players.forEach((p,i)=>{
+    const rank = i+1;
+    const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank+'.';
+    const isMe = p.id===myUid;
+    const name = p.nickname || p.login || 'Аноним';
+    const online = isUserOnline(p);
+    const np = online && p.nowPlaying ? '<div style="font-size:10px;color:var(--accent);font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;margin-top:2px;">▶ '+(p.nowPlaying.icon||'🎵')+' '+escapeHtml(p.nowPlaying.name||'')+'</div>' : '';
+    html += '<div class="lb-row'+(isMe?' is-me':'')+'" onclick="openProfileFromLeaderboard(\''+p.id+'\')">'
+      + '<span class="lb-rank">'+medal+'</span>'
+      + '<div class="lb-avatar" style="'+(online?'box-shadow:0 0 0 2px #22c55e;':'')+'">'+avatarHTML(p)+'</div>'
+      + '<div style="flex:1;min-width:0;"><div class="lb-name">'+(online?'<span class="online-dot"></span>':'')+escapeHtml(name)+(isMe?' (ты)':'')+'</div>'+np+'</div>'
+      + '<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span>'
+      + '<span class="lb-ach">🏆 '+(p.achievementsCount||0)+'</span>'
+      + '</div>';
+  });
+  html += '</div>';
+  content.innerHTML = html;
+}
+
+function openProfileFromLeaderboard(uid) {
+  if (currentUser && currentUser.uid === uid) openMyProfile();
+  else openPublicProfile(uid);
+}
+
+/* ============ ТОП СТАНЦИЙ / ИЗБРАННОЕ В ПРОФИЛЕ ============ */
+function renderTopStations(perStationTime) {
+  const timeData = perStationTime || {};
+  const entries = Object.entries(timeData)
+    .map(([id, sec]) => ({ station: STATIONS.find(s => s.id === id), sec }))
+    .filter(e => e.station && e.sec > 0)
+    .sort((a, b) => b.sec - a.sec)
+    .slice(0, 5);
+  if (entries.length === 0) return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Пока не слушал(а) ни одной станции</div>';
+  let html = '<div class="top-stations">';
+  entries.forEach((e, i) => {
+    html += '<div class="top-station-row"><span class="rank">' + (i+1) + '</span><span class="name">' + escapeHtml(e.station[currentLang]||e.station.id) + '</span><span class="time">' + formatTime(e.sec) + '</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderFavoriteStats(favsArray) {
+  const list = favsArray || [];
+  const stations = list.map(id => STATIONS.find(s => s.id === id)).filter(Boolean);
+  if (stations.length === 0) return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Избранных нет</div>';
+  let html = '<div class="fav-mini-grid">';
+  stations.slice(0, 30).forEach(s => {
+    html += '<div class="fav-mini">';
+    if (s.logo) html += '<img src="'+s.logo+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">';
+    html += '<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span>';
+    html += '<span class="fav-mini-name">'+escapeHtml(s[currentLang]||s.id)+'</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+/* ============ МОЙ ПРОФИЛЬ ============ */
+async function openMyProfile(){
+  if(!currentUser){ openModal('authModal'); return; }
+  openModal('profileModal');
+  const content = document.getElementById('myProfileContent');
+  content.innerHTML = '<div class="loading">Загрузка...</div>';
+
+  // ВАЖНО: не перезатираем userProfile с сервера (иначе теряем несинхронизированные секунды).
+  // Загружаем свежую копию ТОЛЬКО для отображения, а рабочий объект не трогаем.
+  const displayProfile = await loadProfile(currentUser.uid);
+  if(!displayProfile){ content.innerHTML = '<div class="loading">Профиль не найден</div>'; return; }
+
+  // Обновляем счётчики достижений локально (могут быть новые)
+  checkAchievements();
+
+  // Используем свежие данные с сервера + локально актуальное из памяти
+  const merged = Object.assign({}, displayProfile, {
+    totalSeconds: userProfile.totalSeconds,
+    perStationTime: userProfile.perStationTime,
+    perStation: userProfile.perStation,
+    unlocked: userProfile.unlocked,
+    achievementsCount: userProfile.achievementsCount
+  });
+
+  const s = getStats();
+  const online = true; // я сам всегда онлайн в своём профиле
+  const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (s.unlocked||[]).includes(a.id); const t = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>'; }).join('');
+
+  let nowPlayingHtml = '';
+  if (activeStationId && !document.getElementById('inlineAudio').paused) {
+    const s2 = STATIONS.find(x => x.id === activeStationId);
+    if (s2) {
+      nowPlayingHtml = '<div class="now-playing-badge" style="margin-top:8px;"><span class="np-icon">'+s2.icon+'</span><span class="np-text">Сейчас слушаю: '+escapeHtml(s2[currentLang]||s2.id)+'</span><span class="np-eq"><span></span><span></span><span></span></span></div>';
+    }
+  }
+
+  content.innerHTML =
+    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(merged)+'</div><div class="profile-info"><h3><span class="online-dot"></span>'+escapeHtml(merged.nickname||merged.login||'Без ника')+'</h3><div class="profile-email">'+escapeHtml(merged.email||merged.login||'')+'</div>'+(merged.bio ? '<div class="profile-bio">'+escapeHtml(merged.bio)+'</div>' : '')+nowPlayingHtml+'</div></div>'+
+    '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(s.totalSeconds||0)+'</div><div class="profile-stat-label">Прослушано</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.totalPlays||0)+'</div><div class="profile-stat-label">Запусков</div></div><div class="profile-stat"><div class="profile-stat-value">'+favorites.length+'</div><div class="profile-stat-label">Избранных</div></div></div>'+
+    '<button class="btn-primary" onclick="openEditProfile()"><i class="fas fa-pen"></i> Редактировать профиль</button>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(merged.perStationTime) +
+    '<h3>Мои избранные</h3>'+ renderFavoriteStats(favorites) +
+    '<h3>Достижения</h3><div class="achievements-grid">'+achHtml+'</div>';
+}
+
+/* ============ ПУБЛИЧНЫЙ ПРОФИЛЬ ============ */
+async function openPublicProfile(uid){
+  if(!currentUser){ showToast('Войдите, чтобы смотреть профили'); openModal('authModal'); return; }
+  openModal('publicProfileModal');
+  const content = document.getElementById('publicProfileContent');
+  content.innerHTML = '<div class="loading">Загрузка...</div>';
+  const p = await loadProfile(uid);
+  if(!p){ content.innerHTML = '<div class="loading">Профиль не найден</div>'; return; }
+
+  const online = isUserOnline(p);
+  const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (p.unlocked||[]).includes(a.id); const t = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>'; }).join('');
+
+  let onlineText = online
+    ? '<div style="font-size:12px;color:#22c55e;margin-top:6px;display:flex;align-items:center;gap:6px;"><span class="online-dot"></span>В сети</div>'
+    : '<div style="font-size:12px;color:var(--text-muted);margin-top:6px;display:flex;align-items:center;gap:6px;"><span class="online-dot offline"></span>Был(а) '+(p.lastSeen?formatAgo(p.lastSeen):'давно')+'</div>';
+
+  const nowPlayingHtml = renderNowPlayingBadge(p);
+
+  content.innerHTML =
+    '<div class="profile-header"><div class="profile-avatar" style="'+(online?'box-shadow:0 0 0 3px #22c55e, var(--glow);':'')+'">'+avatarHTML(p)+'</div><div class="profile-info"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+(p.bio ? '<div class="profile-bio">'+escapeHtml(p.bio)+'</div>' : '')+onlineText+nowPlayingHtml+'</div></div>'+
+    '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(p.totalSeconds||0)+'</div><div class="profile-stat-label">Прослушано</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.totalPlays||0)+'</div><div class="profile-stat-label">Запусков</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.favoritesCount||0)+'</div><div class="profile-stat-label">Избранных</div></div></div>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(p.perStationTime) +
+    '<h3>Избранные станции</h3>'+ renderFavoriteStats(p.favorites) +
+    '<h3>Достижения</h3><div class="achievements-grid">'+achHtml+'</div>';
+}
+
+function formatAgo(ts) {
+  const diff = Math.floor((Date.now() - ts) / 1000);
+  if (diff < 60) return 'только что';
+  if (diff < 3600) return Math.floor(diff/60) + ' мин назад';
+  if (diff < 86400) return Math.floor(diff/3600) + ' ч назад';
+  return Math.floor(diff/86400) + ' дн назад';
+}
+
+/* ============ РЕДАКТИРОВАНИЕ ПРОФИЛЯ ============ */
+function renderEmojiPicker() {
+  const picker = document.getElementById('emojiPicker'); if (!picker) return; picker.innerHTML = '';
+  const current = userProfile && userProfile.photoURL && !userProfile.photoURL.startsWith('http') ? userProfile.photoURL : null;
+  AVATAR_EMOJIS.forEach(emoji => {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = emoji;
+    if (current === emoji) btn.classList.add('selected');
+    btn.addEventListener('click', () => selectEmoji(emoji)); picker.appendChild(btn);
+  });
+}
+
+async function selectEmoji(emoji) {
+  if (!currentUser || !userProfile) return;
+  try {
+    await saveProfileField(currentUser.uid, 'photoURL', emoji);
+    userProfile.photoURL = emoji;
+    document.getElementById('editAvatarPreview').textContent = emoji;
+    updateUserBadge(); renderEmojiPicker(); showToast('✅ Аватар: ' + emoji);
+  } catch(e) { showToast('❌ ' + e.message); }
+}
+
+function openEditProfile(){
+  closeModal('profileModal'); if(!currentUser || !userProfile) return;
+  document.getElementById('editNickname').value = userProfile.nickname||'';
+  document.getElementById('editBio').value = userProfile.bio||'';
+  document.getElementById('editAvatarPreview').textContent = userProfile.photoURL && !userProfile.photoURL.startsWith('http') ? userProfile.photoURL : '🦊';
+  renderEmojiPicker(); openModal('editProfileModal');
+}
+
+async function saveProfileChanges(){
+  const nick = document.getElementById('editNickname').value.trim(); const bio = document.getElementById('editBio').value.trim();
+  if(!nick){ showToast('⚠️ Никнейм пустой'); return; }
+  if(nick.length > 20){ showToast('⚠️ Никнейм до 20 символов'); return; }
+  try {
+    await window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), {nickname:nick, bio:bio});
+    userProfile.nickname = nick; userProfile.bio = bio;
+    try { await window.fbUpdateProfile(currentUser, {displayName:nick}); } catch(e){}
+    updateUserBadge(); showToast('✅ Профиль сохранён'); closeModal('editProfileModal');
+  } catch(e){ showToast('❌ '+e.message); }
+}
+
+async function changePassword(){
+  const np = document.getElementById('newPassword').value;
+  if(np.length < 4){ showToast('⚠️ Минимум 4 символа'); return; }
+  try { await window.fbUpdatePassword(currentUser, np); document.getElementById('newPassword').value = ''; showToast('✅ Пароль обновлён'); }
+  catch(e){ if(e.code==='auth/requires-recent-login') showToast('⚠️ Войдите заново и повторите'); else showToast('❌ '+e.message); }
+}
+
+/* ============ АДМИНКА ============ */
+async function openAdmin(){
+  if(!isModerator){ showToast('⛔ Нет доступа'); return; }
+  openModal('adminModal'); await loadAdminUsers();
+}
+
+async function loadAdminUsers(){
+  const content = document.getElementById('adminContent'); content.innerHTML = '<div class="loading">Загрузка...</div>';
+  try {
+    const snap = await window.fbGet(window.fbRef(window.fbDb, 'players'));
+    adminUsersCache = snap.val() || {};
+    renderAdminTable();
+  } catch(e){ content.innerHTML = '<div class="loading" style="color:#ff6b6b;">'+e.message+'</div>'; }
+}
+
+function roleBadge(role){
+  const r = (role||'user').toLowerCase();
+  if(r==='admin') return '<span class="role-badge admin">ADMIN</span>';
+  if(r==='moderator') return '<span class="role-badge moderator">MOD</span>';
+  return '<span class="role-badge user">USER</span>';
+}
+
+function renderAdminTable(){
+  const content = document.getElementById('adminContent');
+  const q = (document.getElementById('adminSearch').value||'').toLowerCase();
+  const all = Object.entries(adminUsersCache).filter(([uid, u])=>{
+    if(!(u.email||u.login)) return false;
+    if(!q) return true;
+    return (u.nickname||'').toLowerCase().includes(q) || (u.login||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q);
+  });
+  if(all.length === 0){ content.innerHTML = '<div class="loading">Нет пользователей</div>'; return; }
+  let html = '<div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Статус</th><th>Ник</th><th>Логин/Email</th><th>Роль</th><th>Часы</th><th>Ачивки</th><th>Сейчас</th><th>Действия</th></tr></thead><tbody>';
+  all.forEach(([uid, u])=>{
+    const isBanned = !!u.isBanned;
+    const role = u.role||'user';
+    const online = isUserOnline(u);
+    const canManageRoles = isAdmin;
+    const roleButtons = canManageRoles ? (
+      '<button class="admin-btn moder" onclick="adminSetRole(\''+uid+'\',\'moderator\')">MOD</button>' +
+      '<button class="admin-btn" onclick="adminSetRole(\''+uid+'\',\'admin\')">ADMIN</button>' +
+      '<button class="admin-btn danger" onclick="adminSetRole(\''+uid+'\',\'user\')">USER</button>'
+    ) : '';
+    const np = online && u.nowPlaying ? '<span style="color:var(--accent);font-size:11px;">▶ '+(u.nowPlaying.icon||'🎵')+' '+escapeHtml(u.nowPlaying.name||'')+'</span>' : '<span style="color:var(--text-muted);font-size:11px;">—</span>';
+    html += '<tr'+(isBanned?' style="opacity:.5;"':'')+'><td>'+(online?'<span class="online-dot" title="В сети"></span>':'<span class="online-dot offline" title="Не в сети"></span>')+'</td><td>'+escapeHtml(u.nickname||u.login||'—')+'</td><td>'+escapeHtml(u.email||u.login||'—')+'</td><td>'+roleBadge(role)+'</td><td>'+formatTime(u.totalSeconds||0)+'</td><td>'+(u.achievementsCount||0)+'</td><td>'+np+'</td><td>'+
+      '<button class="admin-btn success" onclick="adminToggleBan(\''+uid+'\','+!isBanned+')">'+(isBanned?'Разбанить':'Забанить')+'</button>'+
+      roleButtons+
+      '<button class="admin-btn danger" onclick="adminDeleteUser(\''+uid+'\')">Удалить</button></td></tr>';
+  });
+  html += '</tbody></table></div>'; content.innerHTML = html;
+}
+
+async function adminToggleBan(uid, ban){
+  try { await saveProfileField(uid, 'isBanned', ban); adminUsersCache[uid].isBanned = ban; renderAdminTable(); showToast(ban?'🚫 Забанен':'✅ Разбанен'); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+async function adminSetRole(uid, role){
+  if(!isAdmin){ showToast('⛔ Только админ'); return; }
+  try { await saveProfileField(uid, 'role', role); adminUsersCache[uid].role = role; renderAdminTable(); showToast('✅ Роль: '+role.toUpperCase()); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+async function adminDeleteUser(uid){
+  if(!isAdmin){ showToast('⛔ Только админ'); return; }
+  if(!confirm('Удалить профиль пользователя? Это не удалит аккаунт в Firebase Auth.')) return;
+  try { await window.fbRemove(window.fbRef(window.fbDb, 'players/'+uid)); delete adminUsersCache[uid]; renderAdminTable(); showToast('🗑 Удалён'); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+/* ============ НАСТРОЙКИ / ТЕМЫ / EQ ============ */
+function openSettings(){
+  openModal('settingsModal'); renderThemeGrid();
+  const low = localStorage.getItem('hato_eq_low');
+  const mid = localStorage.getItem('hato_eq_mid');
+  const high = localStorage.getItem('hato_eq_high');
+  document.getElementById('eqLow').value = low !== null ? low : 0;
+  document.getElementById('eqMid').value = mid !== null ? mid : 0;
+  document.getElementById('eqHigh').value = high !== null ? high : 0;
+  updateEqLabels();
+  const savedPreset = localStorage.getItem('hato_eq_preset') || 'flat';
+  document.querySelectorAll('.eq-preset-btn').forEach(b => { b.classList.toggle('active', b.dataset.preset === savedPreset); });
+}
+
+function renderThemeGrid(){
+  const grid = document.getElementById('themeGrid'); if(!grid) return; grid.innerHTML='';
+  THEME_DEFS.forEach(t=>{
+    const btn = document.createElement('button'); btn.className = 'theme-btn' + (currentTheme===t.id?' active':''); btn.type='button';
+    const names = THEME_NAMES[t.key]||['',''];
+    btn.innerHTML = '<div class="color-preview">'+t.colors.map(c=>'<span style="background:'+c+'"></span>').join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
+    btn.addEventListener('click', ()=>setTheme(t.id)); grid.appendChild(btn);
+  });
+}
+
+function setTheme(id){
+  currentTheme = id; document.body.className = id; document.documentElement.className = id;
+  try { localStorage.setItem('hato_theme', id); } catch(e){}
+  if(currentUser && userProfile){ userProfile.theme = id; saveProfileField(currentUser.uid, 'theme', id); }
+  let used = JSON.parse(localStorage.getItem('hato_themes_used')||'[]'); if(!used.includes(id)){ used.push(id); localStorage.setItem('hato_themes_used', JSON.stringify(used)); }
+  if(userProfile){ userProfile.themesUsed = used; }
+  renderThemeGrid(); checkAchievements();
+}
+
+document.querySelectorAll('.eq-preset-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.eq-preset-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    const p = EQ_PRESETS[btn.dataset.preset]; if(!p) return;
+    document.getElementById('eqLow').value = p[0]; document.getElementById('eqMid').value = p[1]; document.getElementById('eqHigh').value = p[2]; applyEq(p[0],p[1],p[2]);
+    currentEqPreset = btn.dataset.preset;
+    try { localStorage.setItem('hato_eq_preset', currentEqPreset); } catch(e){}
+  });
+});
+
+function applyEq(low,mid,high){
+  try {
+    localStorage.setItem('hato_eq_low', low); localStorage.setItem('hato_eq_mid', mid); localStorage.setItem('hato_eq_high', high);
+    if(eqFilters.length===3){ eqFilters[0].gain.value = +low; eqFilters[1].gain.value = +mid; eqFilters[2].gain.value = +high; }
+    updateEqLabels();
+    let used = JSON.parse(localStorage.getItem('hato_eq_presets_used')||'[]');
+    document.querySelectorAll('.eq-preset-btn').forEach(b=>{ if(b.classList.contains('active') && !used.includes(b.dataset.preset)) used.push(b.dataset.preset); });
+    localStorage.setItem('hato_eq_presets_used', JSON.stringify(used));
+    if(userProfile){ userProfile.eqUsed = true; userProfile.eqPresetsUsed = used; }
+    checkAchievements();
+  } catch(e){}
+}
+
+function updateEqLabels(){
+  const el = id => document.getElementById(id);
+  if(el('eqLowVal')) el('eqLowVal').textContent = el('eqLow').value + ' dB';
+  if(el('eqMidVal')) el('eqMidVal').textContent = el('eqMid').value + ' dB';
+  if(el('eqHighVal')) el('eqHighVal').textContent = el('eqHigh').value + ' dB';
+}
+
+['eqLow','eqMid','eqHigh'].forEach(id=>{
+  const el = document.getElementById(id); if(!el) return;
+  el.addEventListener('input', ()=>{ applyEq(+document.getElementById('eqLow').value, +document.getElementById('eqMid').value, +document.getElementById('eqHigh').value); });
+});
+
+/* ============ SHARE / STATS ============ */
+function copyShareUrl(){
+  const url = SHARE_URL;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => { showToast('📋 Ссылка скопирована'); }).catch(() => { fallbackCopy(url); });
+  } else { fallbackCopy(url); }
+  if(userProfile){ userProfile.hasShared = true; userProfile.shareCount = (userProfile.shareCount||0)+1; doSync(); checkAchievements(); }
+  else { let sc = parseInt(localStorage.getItem('hato_share_count')||'0'); localStorage.setItem('hato_share_count', sc+1); }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('📋 Ссылка скопирована'); }
+  catch(e) { showToast('❌ Не удалось скопировать'); }
+  document.body.removeChild(ta);
+}
+
+function openStats(){
+  openModal('statsModal');
+  const s = getStats();
+  const content = document.getElementById('statsContent');
+  content.innerHTML =
+    '<div class="stats-summary"><div class="stat-card"><div class="stat-value">'+formatTime(s.totalSeconds||0)+'</div><div class="stat-label">Всего времени</div></div><div class="stat-card"><div class="stat-value">'+(s.totalPlays||0)+'</div><div class="stat-label">Запусков</div></div><div class="stat-card"><div class="stat-value">'+(s.uniqueStations||[]).length+'</div><div class="stat-label">Станций</div></div><div class="stat-card"><div class="stat-value">'+favorites.length+'</div><div class="stat-label">Избранных</div></div><div class="stat-card"><div class="stat-value">'+(s.achievementsCount||0)+'</div><div class="stat-label">Достижений</div></div></div>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(s.perStationTime) +
+    '<h3>Избранные</h3>'+ renderFavoriteStats(favorites);
+}
+
+function openAuthModal(){ openModal('authModal'); switchAuthTab('login'); }
+
+/* ============ ЯЗЫК ============ */
+function setLang(lang, ev){
+  if(ev) ev.stopPropagation();
+  currentLang = lang;
+  try { localStorage.setItem('hato_lang', lang); } catch(e){}
+  let used = JSON.parse(localStorage.getItem('hato_langs_used')||'[]'); if(!used.includes(lang)){ used.push(lang); localStorage.setItem('hato_langs_used', JSON.stringify(used)); }
+  if(userProfile){ userProfile.langsUsed = used; }
+  document.getElementById('langMenu').classList.remove('active');
+  renderStations();
+  if(activeStationId){ const st = STATIONS.find(s=>s.id===activeStationId); if(st) document.getElementById('bpStationName').textContent = st[currentLang]||st.id; }
+  // обновим now-playing
+  forceHeartbeat();
+  checkAchievements();
+}
+window.setLang = setLang;
+
+/* ============ СОБЫТИЯ UI ============ */
+document.getElementById('searchInput').addEventListener('input', e=>{ currentSearch = e.target.value; if(currentSearch.length>0) searchedThisSession = true; renderStations(); });
+document.getElementById('authBtn').addEventListener('click', openAuthModal);
+document.getElementById('logoutBtnHeader').addEventListener('click', logout);
+document.getElementById('settingsBtn').addEventListener('click', openSettings);
+document.getElementById('leaderboardBtn').addEventListener('click', openLeaderboard);
+document.getElementById('statsBtn').addEventListener('click', openStats);
+document.getElementById('adminBtn').addEventListener('click', openAdmin);
+document.getElementById('shareBtn').addEventListener('click', copyShareUrl);
+
+document.getElementById('langBtn').addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('active'); });
+document.addEventListener('click', (e)=>{ if(!e.target.closest('.lang-wrap')) document.getElementById('langMenu').classList.remove('active'); });
+
+/* ============ ВИДИМОСТЬ / BEFOREUNLOAD (финализация сессии) ============ */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    // Ушли со вкладки — фиксируем прослушанное и ставим lastSeen
+    if (currentUser && userProfile) {
+      stopListenSession();
+      forceHeartbeat();
+    }
+  } else {
+    // Вернулись — если играет, продолжаем сессию
+    if (currentUser && !document.getElementById('inlineAudio').paused && activeStationId) {
+      startListenSession(activeStationId);
+      forceHeartbeat();
+    }
+  }
+});
+
+window.addEventListener('pagehide', () => {
+  if (currentUser) {
+    stopListenSession();
+    setOffline();
+  }
+});
+
+window.addEventListener('beforeunload', ()=>{
+  if(currentUser && userProfile){
+    // Сохраняем прослушанное через increment (не пушим весь объект!)
+    try {
+      const now = Date.now();
+      const elapsed = listenSessionStart !== null && listenStationId ? Math.floor((now - listenSessionStart)/1000) : 0;
+      const updates = { online: false, lastSeen: now, nowPlaying: null };
+      if (elapsed > 0) {
+        updates['totalSeconds'] = window.fbIncrement(elapsed);
+        updates['perStationTime/' + listenStationId] = window.fbIncrement(elapsed);
+      }
+      window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), updates);
+    } catch(e){}
+  }
+});
+
+/* ============ ИНИЦИАЛИЗАЦИЯ UI ============ */
+document.getElementById('bpVolumeSlider').value = Math.round(currentVolume * 100);
+document.getElementById('bpMute').className = isMuted ? 'fas fa-volume-mute' : (currentVolume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up');
+
+function initThemeGrid(){ if(!document.getElementById('themeGrid').children.length) renderThemeGrid(); }
+setTimeout(initThemeGrid, 100);
+
+if(!currentUser) {
+  document.getElementById('userBadge').classList.add('hidden');
+  document.getElementById('logoutBtnHeader').classList.add('hidden');
+}
+
+renderStations();
+
+// Экспорт в window для inline-обработчиков
+window.toggleFavorite = toggleFavorite;
+window.switchTab = switchTab;
+window.setLang = setLang;
+window.openMyProfile = openMyProfile;
+window.openProfileFromLeaderboard = openProfileFromLeaderboard;
+window.openEditProfile = openEditProfile;
+window.saveProfileChanges = saveProfileChanges;
+window.changePassword = changePassword;
+window.logout = logout;
+window.closeModal = closeModal;
+window.submitAuth = submitAuth;
+window.switchAuthTab = switchAuthTab;
+window.resetPassword = resetPassword;
+window.loadAdminUsers = loadAdminUsers;
+window.renderAdminTable = renderAdminTable;
+window.adminToggleBan = adminToggleBan;
+window.adminSetRole = adminSetRole;
+window.adminDeleteUser = adminDeleteUser;
+window.openPublicProfile = openPublicProfile;
+window.copyShareUrl = copyShareUrl;
+
+</script>
+</body>
+</html>
