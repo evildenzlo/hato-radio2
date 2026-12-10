@@ -1723,3 +1723,602 @@ window.copyShareUrl = copyShareUrl;
 </script>
 </body>
 </html>
+<script>
+/* ============================================================
+   AUDIO / EQ / PLAYER
+   ============================================================ */
+function ensureAudio(){
+  if(webAudioDisabled) return; if(audioCtx) { if(audioCtx.state==='suspended') audioCtx.resume(); return; }
+  try {
+    const audio = document.getElementById('inlineAudio'); audio.setAttribute('crossorigin','anonymous');
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume();
+    audioSource = audioCtx.createMediaElementSource(audio);
+    const low = audioCtx.createBiquadFilter(); low.type='lowshelf'; low.frequency.value=200; low.gain.value=0;
+    const mid = audioCtx.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=1000; mid.Q.value=1; mid.gain.value=0;
+    const high = audioCtx.createBiquadFilter(); high.type='highshelf'; high.frequency.value=5000; high.gain.value=0;
+    gainNode = audioCtx.createGain(); gainNode.gain.value=currentVolume;
+    audioSource.connect(low); low.connect(mid); mid.connect(high); high.connect(gainNode); gainNode.connect(audioCtx.destination);
+    eqFilters = [low,mid,high];
+    const savedLow = localStorage.getItem('hato_eq_low');
+    const savedMid = localStorage.getItem('hato_eq_mid');
+    const savedHigh = localStorage.getItem('hato_eq_high');
+    if (savedLow !== null) eqFilters[0].gain.value = +savedLow;
+    if (savedMid !== null) eqFilters[1].gain.value = +savedMid;
+    if (savedHigh !== null) eqFilters[2].gain.value = +savedHigh;
+  } catch(e){ webAudioDisabled = true; try{ document.getElementById('inlineAudio').removeAttribute('crossorigin'); }catch(_){} }
+}
+
+function setVolume(v){
+  currentVolume = v;
+  const effectiveVolume = v * v;
+  if(gainNode && audioCtx){ gainNode.gain.cancelScheduledValues(audioCtx.currentTime); gainNode.gain.setTargetAtTime(isMuted?0:effectiveVolume, audioCtx.currentTime, 0.05); }
+  else { document.getElementById('inlineAudio').volume = isMuted?0:effectiveVolume; }
+  try { localStorage.setItem('hato_volume', v.toString()); } catch(e){}
+}
+
+function playStation(s){
+  const audio = document.getElementById('inlineAudio'); audio.src = s.stream;
+  const effectiveVolume = currentVolume * currentVolume;
+  if(gainNode){ gainNode.gain.setValueAtTime(isMuted?0:effectiveVolume, audioCtx.currentTime); } else { audio.volume = isMuted?0:effectiveVolume; }
+  audio.play().catch(e=>console.warn('play failed',e));
+  if('mediaSession' in navigator){ try { navigator.mediaSession.metadata = new MediaMetadata({ title: s[currentLang]||s.id, artist:'HatoRadio', album:'HatoRadio', artwork: s.logo ? [{src:s.logo,sizes:'256x256',type:'image/png'}] : [] }); } catch(e){} }
+}
+
+function selectStation(s){
+  if(activeStationId === s.id){ const audio = document.getElementById('inlineAudio'); if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); return; }
+  ensureAudio(); activeStationId = s.id; sessionSwitches++;
+  document.getElementById('bpStationName').textContent = s[currentLang]||s.id;
+  document.getElementById('bottomPlayer').classList.remove('hidden');
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active', c.dataset.id===s.id));
+  playStation(s);
+  recordPlay(s.id);
+  updatePresenceStation(s.id);   // <-- обновляем статус «слушает станцию»
+  // Если открыт публичный профиль — обновим статус
+  if (typeof window.__renderPublicStatusNow === 'function') { try { window.__renderPublicStatusNow(); } catch(e){} }
+}
+
+/* Клик по блоку «сейчас играет» в нижнем плеере = запустить текущую станцию */
+window.playCurrentStation = function() {
+  if (!activeStationId) {
+    if (STATIONS.length) selectStation(STATIONS[0]);
+    return;
+  }
+  const s = STATIONS.find(x => x.id === activeStationId);
+  if (!s) return;
+  const audio = document.getElementById('inlineAudio');
+  ensureAudio();
+  if (audio.src !== s.stream) {
+    playStation(s);
+  } else if (audio.paused) {
+    audio.play().catch(()=>{});
+  } else {
+    // Уже играет — просто ничего не делаем (или можно переключить на pause; оставляем как «запуск»)
+  }
+  // Принудительно обновляем presence
+  updatePresenceStation(s.id);
+};
+
+/* ============================================================
+   LEADERBOARD (с онлайном и станцией)
+   ============================================================ */
+function openLeaderboard(){
+  openModal('leaderboardModal');
+  const content = document.getElementById('leaderboardContent');
+  content.innerHTML = '<div class="loading">Загрузка...</div>';
+  if(leaderboardUnsubscribe) leaderboardUnsubscribe();
+  const playersRef = window.fbRef(window.fbDb, 'players');
+  const q = window.fbQuery(playersRef, window.fbOrderByChild('totalSeconds'), window.fbLimitToLast(50));
+  leaderboardUnsubscribe = window.fbOnValue(q, (snap)=>{
+    const players = [];
+    snap.forEach(c=>{ const v = c.val(); if((v.email||v.login) && !v.isBanned) players.push({id:c.key, ...v}); });
+    players.reverse();
+    window.__leaderboardPlayers = players;
+    renderLeaderboard(players);
+  }, (err)=>{ content.innerHTML = '<div class="loading" style="color:#ff6b6b;">Ошибка: '+err.message+'</div>'; });
+}
+
+window.__renderLeaderboardNow = function() {
+  if (window.__leaderboardPlayers) renderLeaderboard(window.__leaderboardPlayers);
+};
+
+function renderLeaderboard(players){
+  const content = document.getElementById('leaderboardContent');
+  if(players.length===0){ content.innerHTML = '<div class="loading">Пока никого нет. Зарегистрируйтесь!</div>'; return; }
+  const myUid = currentUser ? currentUser.uid : null;
+  let html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+  players.forEach((p,i)=>{
+    const rank = i+1;
+    const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank+'.';
+    const isMe = p.id===myUid;
+    const name = p.nickname || p.login || 'Аноним';
+    const st = statusesCache[p.id] || {};
+    const online = isUserOnline(st);
+    const station = st.station ? STATIONS.find(x=>x.id===st.station) : null;
+    const stationName = station ? (station[currentLang] || station.ru || station.id) : '';
+    const npHtml = online && st.station
+      ? '<span class="now-playing-badge" style="display:inline-flex;">🎵 <span class="np-name">'+escapeHtml(stationName)+'</span></span>'
+      : '';
+    html += '<div class="lb-row'+(isMe?' is-me':'')+'" onclick="openProfileFromLeaderboard(\''+p.id+'\')">'
+      + '<span class="lb-rank">'+medal+'</span>'
+      + '<div class="lb-avatar">'+avatarHTML(p)+'</div>'
+      + '<span class="lb-name">'+escapeHtml(name)+(isMe?' (ты)':'')+'<span class="online-dot'+(online?' online':'')+'" title="'+(online?'В сети':'Не в сети')+'"></span>'+npHtml+'</span>'
+      + '<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span>'
+      + '<span class="lb-ach">🏆 '+(p.achievementsCount||0)+'</span>'
+      + '</div>';
+  });
+  html += '</div>';
+  content.innerHTML = html;
+}
+
+function openProfileFromLeaderboard(uid) {
+  if (currentUser && currentUser.uid === uid) openMyProfile();
+  else openPublicProfile(uid);
+}
+
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+
+function formatTime(sec){ sec = Math.floor(sec||0); const h = Math.floor(sec/3600); const m = Math.floor((sec%3600)/60); if(h>0) return h+'ч '+m+'м'; return m+'м '+(sec%60)+'с'; }
+
+/* ============================================================
+   TOP STATIONS / FAVORITE STATS
+   ============================================================ */
+function renderTopStations(perStationTime) {
+  const timeData = perStationTime || {};
+  const entries = Object.entries(timeData)
+    .map(([id, sec]) => ({ station: STATIONS.find(s => s.id === id), sec }))
+    .filter(e => e.station && e.sec > 0)
+    .sort((a, b) => b.sec - a.sec)
+    .slice(0, 5);
+  if (entries.length === 0) return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Пока не слушал(а) ни одной станции</div>';
+  let html = '<div class="top-stations">';
+  entries.forEach((e, i) => {
+    html += '<div class="top-station-row"><span class="rank">' + (i+1) + '</span><span class="name">' + escapeHtml(e.station[currentLang]||e.station.id) + '</span><span class="time">' + formatTime(e.sec) + '</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+/* Кликабельные избранные: клик по мини-карточке запускает станцию */
+function renderFavoriteStats(favsArray) {
+  const list = favsArray || [];
+  const stations = list.map(id => STATIONS.find(s => s.id === id)).filter(Boolean);
+  if (stations.length === 0) return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Избранных нет</div>';
+  let html = '<div class="fav-mini-grid">';
+  stations.slice(0, 30).forEach(s => {
+    html += '<div class="fav-mini" data-station-id="'+s.id+'" onclick="playStationFromFav(\''+s.id+'\',event)" title="Нажмите, чтобы включить">';
+    if (s.logo) html += '<img src="'+s.logo+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">';
+    html += '<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span>';
+    html += '<span class="fav-mini-name">'+escapeHtml(s[currentLang]||s.id)+'</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+/* Клик по избранной станции запускает её */
+window.playStationFromFav = function(stationId, ev) {
+  if (ev) { ev.stopPropagation(); }
+  const s = STATIONS.find(x => x.id === stationId);
+  if (!s) return;
+  selectStation(s);
+  const bp = document.getElementById('bottomPlayer');
+  if (bp) bp.classList.remove('hidden');
+  showToast('▶ ' + (s[currentLang]||s.id));
+};
+
+/* ============================================================
+   MY PROFILE / PUBLIC PROFILE
+   ============================================================ */
+async function openMyProfile(){
+  if(!currentUser){ openModal('authModal'); return; }
+  openModal('profileModal');
+  const content = document.getElementById('myProfileContent');
+  content.innerHTML = '<div class="loading">Загрузка...</div>';
+  userProfile = await loadProfile(currentUser.uid);
+  if(!userProfile){ content.innerHTML = '<div class="loading">Профиль не найден</div>'; return; }
+  checkAchievements();
+  const s = getStats();
+  const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (s.unlocked||[]).includes(a.id); const t = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>'; }).join('');
+  const myStatus = statusesCache[currentUser.uid] || {};
+  const myOnline = isUserOnline(myStatus);
+  const myStation = myStatus.station ? STATIONS.find(x=>x.id===myStatus.station) : null;
+  const statusHtml = '<div class="profile-online-status"><span class="online-dot'+(myOnline?' online':'')+'"></span>'+(myOnline?'<span>В сети</span>':'<span>Не в сети</span>')+(myStation?'<span>🎵 '+escapeHtml(myStation[currentLang]||myStation.id)+'</span>':'')+'</div>';
+  content.innerHTML =
+    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3><div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>'+(userProfile.bio ? '<div class="profile-bio">'+escapeHtml(userProfile.bio)+'</div>' : '')+statusHtml+'</div></div>'+
+    '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(s.totalSeconds||0)+'</div><div class="profile-stat-label">Прослушано</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.totalPlays||0)+'</div><div class="profile-stat-label">Запусков</div></div><div class="profile-stat"><div class="profile-stat-value">'+favorites.length+'</div><div class="profile-stat-label">Избранных</div></div></div>'+
+    '<button class="btn-primary" onclick="openEditProfile()"><i class="fas fa-pen"></i> Редактировать профиль</button>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(userProfile.perStationTime) +
+    '<h3>Мои избранные</h3>'+ renderFavoriteStats(favorites) +
+    '<h3>Достижения</h3><div class="achievements-grid">'+achHtml+'</div>';
+}
+
+async function openPublicProfile(uid){
+  if(!currentUser){ showToast('Войдите, чтобы смотреть профили'); openModal('authModal'); return; }
+  openModal('publicProfileModal');
+  const content = document.getElementById('publicProfileContent');
+  content.innerHTML = '<div class="loading">Загрузка...</div>';
+  window.__currentPublicProfileUid = uid;
+  const p = await loadProfile(uid);
+  if(!p){ content.innerHTML = '<div class="loading">Профиль не найден</div>'; return; }
+  window.__currentPublicProfile = p;
+  const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (p.unlocked||[]).includes(a.id); const t = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>'; }).join('');
+  content.innerHTML =
+    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+(p.bio ? '<div class="profile-bio">'+escapeHtml(p.bio)+'</div>' : '')+'<div class="profile-online-status" id="publicProfileStatus"></div></div></div>'+
+    '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(p.totalSeconds||0)+'</div><div class="profile-stat-label">Прослушано</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.totalPlays||0)+'</div><div class="profile-stat-label">Запусков</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.favoritesCount||0)+'</div><div class="profile-stat-label">Избранных</div></div></div>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(p.perStationTime) +
+    '<h3>Избранные станции</h3>'+ renderFavoriteStats(p.favorites) +
+    '<h3>Достижения</h3><div class="achievements-grid">'+achHtml+'</div>';
+  window.__renderPublicStatusNow();
+}
+
+window.__renderPublicStatusNow = function() {
+  const el = document.getElementById('publicProfileStatus');
+  if (!el) return;
+  const uid = window.__currentPublicProfileUid;
+  if (!uid) { el.innerHTML = ''; return; }
+  const st = statusesCache[uid] || {};
+  const online = isUserOnline(st);
+  const station = st.station ? STATIONS.find(x=>x.id===st.station) : null;
+  let html = '<span class="online-dot'+(online?' online':'')+'"></span>';
+  html += online ? '<span>В сети</span>' : '<span>Не в сети</span>';
+  if (online && station) {
+    html += '<span>🎵 '+escapeHtml(station[currentLang]||station.id)+'</span>';
+  }
+  el.innerHTML = html;
+};
+
+/* ============================================================
+   EMOJI PICKER / EDIT PROFILE
+   ============================================================ */
+function renderEmojiPicker() {
+  const picker = document.getElementById('emojiPicker'); if (!picker) return;
+  picker.innerHTML = '';
+  const current = userProfile && userProfile.photoURL && !userProfile.photoURL.startsWith('http') ? userProfile.photoURL : null;
+  AVATAR_EMOJIS.forEach(emoji => {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = emoji;
+    if (current === emoji) btn.classList.add('selected');
+    btn.addEventListener('click', () => selectEmoji(emoji));
+    picker.appendChild(btn);
+  });
+}
+
+async function selectEmoji(emoji) {
+  if (!currentUser || !userProfile) return;
+  try {
+    await saveProfileField(currentUser.uid, 'photoURL', emoji);
+    userProfile.photoURL = emoji;
+    document.getElementById('editAvatarPreview').textContent = emoji;
+    updateUserBadge(); renderEmojiPicker(); showToast('✅ Аватар: ' + emoji);
+  } catch(e) { showToast('❌ ' + e.message); }
+}
+
+function openEditProfile(){
+  closeModal('profileModal');
+  if(!currentUser || !userProfile) return;
+  document.getElementById('editNickname').value = userProfile.nickname||'';
+  document.getElementById('editBio').value = userProfile.bio||'';
+  document.getElementById('editAvatarPreview').textContent = userProfile.photoURL && !userProfile.photoURL.startsWith('http') ? userProfile.photoURL : '🦊';
+  renderEmojiPicker();
+  openModal('editProfileModal');
+}
+
+async function saveProfileChanges(){
+  const nick = document.getElementById('editNickname').value.trim();
+  const bio = document.getElementById('editBio').value.trim();
+  if(!nick){ showToast('⚠️ Никнейм пустой'); return; }
+  if(nick.length > 20){ showToast('⚠️ Никнейм до 20 символов'); return; }
+  try {
+    await window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), {nickname:nick, bio:bio});
+    userProfile.nickname = nick; userProfile.bio = bio;
+    try { await window.fbUpdateProfile(currentUser, {displayName:nick}); } catch(e){}
+    updateUserBadge(); showToast('✅ Профиль сохранён'); closeModal('editProfileModal');
+  } catch(e){ showToast('❌ '+e.message); }
+}
+
+async function changePassword(){
+  const np = document.getElementById('newPassword').value;
+  if(np.length < 4){ showToast('⚠️ Минимум 4 символа'); return; }
+  try { await window.fbUpdatePassword(currentUser, np); document.getElementById('newPassword').value = ''; showToast('✅ Пароль обновлён'); }
+  catch(e){ if(e.code==='auth/requires-recent-login') showToast('⚠️ Войдите заново и повторите'); else showToast('❌ '+e.message); }
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+async function openAdmin(){
+  if(!isModerator){ showToast('⛔ Нет доступа'); return; }
+  openModal('adminModal');
+  await loadAdminUsers();
+}
+
+async function loadAdminUsers(){
+  const content = document.getElementById('adminContent'); content.innerHTML = '<div class="loading">Загрузка...</div>';
+  try {
+    const snap = await window.fbGet(window.fbRef(window.fbDb, 'players'));
+    adminUsersCache = snap.val() || {};
+    renderAdminTable();
+  } catch(e){ content.innerHTML = '<div class="loading" style="color:#ff6b6b;">'+e.message+'</div>'; }
+}
+
+function roleBadge(role){
+  const r = (role||'user').toLowerCase();
+  if(r==='admin') return '<span class="role-badge admin">ADMIN</span>';
+  if(r==='moderator') return '<span class="role-badge moderator">MOD</span>';
+  return '<span class="role-badge user">USER</span>';
+}
+
+function renderAdminTable(){
+  const content = document.getElementById('adminContent');
+  const q = (document.getElementById('adminSearch').value||'').toLowerCase();
+  const all = Object.entries(adminUsersCache).filter(([uid, u])=>{
+    if(!(u.email||u.login)) return false;
+    if(!q) return true;
+    return (u.nickname||'').toLowerCase().includes(q) || (u.login||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q);
+  });
+  if(all.length === 0){ content.innerHTML = '<div class="loading">Нет пользователей</div>'; return; }
+  let html = '<div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Ник</th><th>Логин/Email</th><th>Роль</th><th>Часы</th><th>Ачивки</th><th>Статус</th><th>Действия</th></tr></thead><tbody>';
+  all.forEach(([uid, u])=>{
+    const isBanned = !!u.isBanned;
+    const role = u.role||'user';
+    const canManageRoles = isAdmin;
+    const roleButtons = canManageRoles ? (
+      '<button class="admin-btn moder" onclick="adminSetRole(\''+uid+'\',\'moderator\')">MOD</button>' +
+      '<button class="admin-btn" onclick="adminSetRole(\''+uid+'\',\'admin\')">ADMIN</button>' +
+      '<button class="admin-btn danger" onclick="adminSetRole(\''+uid+'\',\'user\')">USER</button>'
+    ) : '';
+    html += '<tr'+(isBanned?' style="opacity:.5;"':'')+'><td>'+escapeHtml(u.nickname||u.login||'—')+'</td><td>'+escapeHtml(u.email||u.login||'—')+'</td><td>'+roleBadge(role)+'</td><td>'+formatTime(u.totalSeconds||0)+'</td><td>'+(u.achievementsCount||0)+'</td><td>'+(isBanned?'🚫 Забанен':'✅ Активен')+'</td><td>'+
+      '<button class="admin-btn success" onclick="adminToggleBan(\''+uid+'\','+!isBanned+')">'+(isBanned?'Разбанить':'Забанить')+'</button>'+
+      roleButtons+
+      '<button class="admin-btn danger" onclick="adminDeleteUser(\''+uid+'\')">Удалить</button></td></tr>';
+  });
+  html += '</tbody></table></div>'; content.innerHTML = html;
+}
+
+async function adminToggleBan(uid, ban){
+  try { await saveProfileField(uid, 'isBanned', ban); adminUsersCache[uid].isBanned = ban; renderAdminTable(); showToast(ban?'🚫 Забанен':'✅ Разбанен'); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+async function adminSetRole(uid, role){
+  if(!isAdmin){ showToast('⛔ Только админ'); return; }
+  try { await saveProfileField(uid, 'role', role); adminUsersCache[uid].role = role; renderAdminTable(); showToast('✅ Роль: '+role.toUpperCase()); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+async function adminDeleteUser(uid){
+  if(!isAdmin){ showToast('⛔ Только админ'); return; }
+  if(!confirm('Удалить профиль пользователя? Это не удалит аккаунт в Firebase Auth.')) return;
+  try { await window.fbRemove(window.fbRef(window.fbDb, 'players/'+uid)); delete adminUsersCache[uid]; renderAdminTable(); showToast('🗑 Удалён'); }
+  catch(e){ showToast('❌ '+e.message); }
+}
+
+/* ============================================================
+   SETTINGS / THEMES / EQ
+   ============================================================ */
+function openSettings(){
+  openModal('settingsModal'); renderThemeGrid();
+  const low = localStorage.getItem('hato_eq_low');
+  const mid = localStorage.getItem('hato_eq_mid');
+  const high = localStorage.getItem('hato_eq_high');
+  document.getElementById('eqLow').value = low !== null ? low : 0;
+  document.getElementById('eqMid').value = mid !== null ? mid : 0;
+  document.getElementById('eqHigh').value = high !== null ? high : 0;
+  updateEqLabels();
+  const savedPreset = localStorage.getItem('hato_eq_preset') || 'flat';
+  document.querySelectorAll('.eq-preset-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.preset === savedPreset);
+  });
+}
+
+function renderThemeGrid(){
+  const grid = document.getElementById('themeGrid'); if(!grid) return; grid.innerHTML='';
+  THEME_DEFS.forEach(t=>{
+    const btn = document.createElement('button'); btn.className = 'theme-btn' + (currentTheme===t.id?' active':''); btn.type='button';
+    const names = THEME_NAMES[t.key]||['',''];
+    btn.innerHTML = '<div class="color-preview">'+t.colors.map(c=>'<span style="background:'+c+'"></span>').join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
+    btn.addEventListener('click', ()=>setTheme(t.id)); grid.appendChild(btn);
+  });
+}
+
+function setTheme(id){
+  currentTheme = id; document.body.className = id; document.documentElement.className = id;
+  try { localStorage.setItem('hato_theme', id); } catch(e){}
+  if(currentUser && userProfile){ userProfile.theme = id; saveProfileField(currentUser.uid, 'theme', id); }
+  let used = JSON.parse(localStorage.getItem('hato_themes_used')||'[]'); if(!used.includes(id)){ used.push(id); localStorage.setItem('hato_themes_used', JSON.stringify(used)); }
+  if(userProfile){ userProfile.themesUsed = used; }
+  renderThemeGrid(); checkAchievements();
+}
+
+document.querySelectorAll('.eq-preset-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.eq-preset-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    const p = EQ_PRESETS[btn.dataset.preset]; if(!p) return;
+    document.getElementById('eqLow').value = p[0]; document.getElementById('eqMid').value = p[1]; document.getElementById('eqHigh').value = p[2];
+    applyEq(p[0],p[1],p[2]);
+    currentEqPreset = btn.dataset.preset;
+    try { localStorage.setItem('hato_eq_preset', currentEqPreset); } catch(e){}
+  });
+});
+
+function applyEq(low,mid,high){
+  try {
+    localStorage.setItem('hato_eq_low', low); localStorage.setItem('hato_eq_mid', mid); localStorage.setItem('hato_eq_high', high);
+    if(eqFilters.length===3){ eqFilters[0].gain.value = +low; eqFilters[1].gain.value = +mid; eqFilters[2].gain.value = +high; }
+    updateEqLabels();
+    let used = JSON.parse(localStorage.getItem('hato_eq_presets_used')||'[]');
+    document.querySelectorAll('.eq-preset-btn').forEach(b=>{ if(b.classList.contains('active') && !used.includes(b.dataset.preset)) used.push(b.dataset.preset); });
+    localStorage.setItem('hato_eq_presets_used', JSON.stringify(used));
+    if(userProfile){ userProfile.eqUsed = true; userProfile.eqPresetsUsed = used; }
+    checkAchievements();
+  } catch(e){}
+}
+
+function updateEqLabels(){
+  const el = id => document.getElementById(id);
+  if(el('eqLowVal')) el('eqLowVal').textContent = el('eqLow').value + ' dB';
+  if(el('eqMidVal')) el('eqMidVal').textContent = el('eqMid').value + ' dB';
+  if(el('eqHighVal')) el('eqHighVal').textContent = el('eqHigh').value + ' dB';
+}
+
+['eqLow','eqMid','eqHigh'].forEach(id=>{
+  const el = document.getElementById(id); if(!el) return;
+  el.addEventListener('input', ()=>{ applyEq(+document.getElementById('eqLow').value, +document.getElementById('eqMid').value, +document.getElementById('eqHigh').value); });
+});
+
+/* ============================================================
+   SHARE / STATS
+   ============================================================ */
+function copyShareUrl(){
+  const url = SHARE_URL;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => { showToast('📋 Ссылка скопирована'); }).catch(() => { fallbackCopy(url); });
+  } else { fallbackCopy(url); }
+  if(userProfile){ userProfile.hasShared = true; userProfile.shareCount = (userProfile.shareCount||0)+1; doSync(); checkAchievements(); }
+  else { let sc = parseInt(localStorage.getItem('hato_share_count')||'0'); localStorage.setItem('hato_share_count', sc+1); }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('📋 Ссылка скопирована'); }
+  catch(e) { showToast('❌ Не удалось скопировать'); }
+  document.body.removeChild(ta);
+}
+
+function openStats(){
+  openModal('statsModal');
+  const s = getStats();
+  const content = document.getElementById('statsContent');
+  content.innerHTML =
+    '<div class="stats-summary"><div class="stat-card"><div class="stat-value">'+formatTime(s.totalSeconds||0)+'</div><div class="stat-label">Всего времени</div></div><div class="stat-card"><div class="stat-value">'+(s.totalPlays||0)+'</div><div class="stat-label">Запусков</div></div><div class="stat-card"><div class="stat-value">'+(s.uniqueStations||[]).length+'</div><div class="stat-label">Станций</div></div><div class="stat-card"><div class="stat-value">'+favorites.length+'</div><div class="stat-label">Избранных</div></div><div class="stat-card"><div class="stat-value">'+(s.achievementsCount||0)+'</div><div class="stat-label">Достижений</div></div></div>'+
+    '<h3>Топ станций по времени</h3>'+ renderTopStations(s.perStationTime) +
+    '<h3>Избранные</h3>'+ renderFavoriteStats(favorites);
+}
+
+function openAuthModal(){ openModal('authModal'); switchAuthTab('login'); }
+
+/* ============================================================
+   EVENT LISTENERS
+   ============================================================ */
+document.getElementById('searchInput').addEventListener('input', e=>{ currentSearch = e.target.value; if(currentSearch.length>0) searchedThisSession = true; renderStations(); });
+document.getElementById('authBtn').addEventListener('click', openAuthModal);
+document.getElementById('logoutBtnHeader').addEventListener('click', logout);
+document.getElementById('settingsBtn').addEventListener('click', openSettings);
+document.getElementById('leaderboardBtn').addEventListener('click', openLeaderboard);
+document.getElementById('statsBtn').addEventListener('click', openStats);
+document.getElementById('adminBtn').addEventListener('click', openAdmin);
+document.getElementById('shareBtn').addEventListener('click', copyShareUrl);
+
+document.getElementById('langBtn').addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('active'); });
+document.addEventListener('click', (e)=>{ if(!e.target.closest('.lang-wrap')) document.getElementById('langMenu').classList.remove('active'); });
+
+function setLang(lang, ev){
+  if(ev) ev.stopPropagation();
+  currentLang = lang;
+  try { localStorage.setItem('hato_lang', lang); } catch(e){}
+  let used = JSON.parse(localStorage.getItem('hato_langs_used')||'[]'); if(!used.includes(lang)){ used.push(lang); localStorage.setItem('hato_langs_used', JSON.stringify(used)); }
+  if(userProfile){ userProfile.langsUsed = used; }
+  document.getElementById('langMenu').classList.remove('active');
+  renderStations();
+  if(activeStationId){ const st = STATIONS.find(s=>s.id===activeStationId); if(st) document.getElementById('bpStationName').textContent = st[currentLang]||st.id; }
+  if (typeof window.__renderLeaderboardNow === 'function') { try { window.__renderLeaderboardNow(); } catch(e){} }
+  if (typeof window.__renderPublicStatusNow === 'function') { try { window.__renderPublicStatusNow(); } catch(e){} }
+  checkAchievements();
+}
+
+window.togglePlayPause = function() {
+  const audio = document.getElementById('inlineAudio');
+  if (audio.paused) {
+    if (!activeStationId) { selectStation(STATIONS[0]); }
+    else {
+      ensureAudio();
+      audio.play().catch(()=>{});
+      updatePresenceStation(activeStationId);
+    }
+  } else {
+    audio.pause();
+    // Пометим, что paused: оставим станцию, но статус можно не сбрасывать (плеер на паузе)
+    updatePresenceStation(activeStationId);
+  }
+};
+
+window.playNext = function() {
+  if (!activeStationId) return;
+  const idx = STATIONS.findIndex(s => s.id === activeStationId);
+  selectStation(STATIONS[(idx + 1) % STATIONS.length]);
+};
+
+window.playPrev = function() {
+  if (!activeStationId) return;
+  const idx = STATIONS.findIndex(s => s.id === activeStationId);
+  selectStation(STATIONS[(idx - 1 + STATIONS.length) % STATIONS.length]);
+};
+
+window.toggleMute = function() {
+  isMuted = !isMuted;
+  try { localStorage.setItem('hato_muted', isMuted.toString()); } catch(e){}
+  const effectiveVolume = currentVolume * currentVolume;
+  if (gainNode) { gainNode.gain.setTargetAtTime(isMuted ? 0 : effectiveVolume, audioCtx.currentTime, 0.05); }
+  else { document.getElementById('inlineAudio').volume = isMuted ? 0 : effectiveVolume; }
+  document.getElementById('bpMute').className = isMuted ? 'fas fa-volume-mute' : (currentVolume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up');
+};
+
+window.handleVolumeChange = function(value) {
+  setVolume(value / 100);
+  document.getElementById('bpMute').className = isMuted ? 'fas fa-volume-mute' : (currentVolume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up');
+};
+
+const bpAudio = document.getElementById('inlineAudio');
+bpAudio.addEventListener('play', ()=>{
+  document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-pause"></i>';
+  document.getElementById('bpStationLabel').classList.add('playing');
+  if (activeStationId) updatePresenceStation(activeStationId);
+});
+bpAudio.addEventListener('pause', ()=>{
+  document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.getElementById('bpStationLabel').classList.remove('playing');
+});
+
+/* Sleep timer */
+const sleepMenu = document.getElementById('sleepMenu'); const sleepBtn = document.getElementById('sleepBtn');
+const sleepOptions = [{label:'Выкл',min:0},{label:'15 минут',min:15},{label:'30 минут',min:30},{label:'1 час',min:60},{label:'2 часа',min:120}];
+sleepOptions.forEach(opt=>{ const d = document.createElement('div'); d.textContent = opt.label; d.addEventListener('click', ()=>setSleepTimer(opt.min)); sleepMenu.appendChild(d); });
+sleepBtn.addEventListener('click', (e)=>{ e.stopPropagation(); sleepMenu.classList.toggle('active'); });
+document.addEventListener('click', (e)=>{ if(!e.target.closest('.sleep-wrap')) sleepMenu.classList.remove('active'); });
+
+function setSleepTimer(minutes){
+  sleepMenu.classList.remove('active');
+  if(sleepInterval) clearInterval(sleepInterval);
+  if(minutes<=0){ sleepTimerEnd = null; sleepBtn.classList.remove('sleep-active'); sleepBtn.innerHTML = '<i class="fas fa-moon"></i>'; showToast('Таймер сна выключен'); return; }
+  sleepTimerEnd = Date.now() + minutes*60000;
+  if(userProfile){ userProfile.sleepUsed = true; userProfile.sleepCount = (userProfile.sleepCount||0)+1; doSync(); checkAchievements(); }
+  sleepBtn.classList.add('sleep-active');
+  const update = ()=>{ const left = sleepTimerEnd - Date.now(); if(left<=0){ document.getElementById('inlineAudio').pause(); setSleepTimer(0); showToast('😴 Таймер сна: радио выключено'); return; } const m = Math.floor(left/60000); const s = Math.floor((left%60000)/1000); sleepBtn.innerHTML = '<i class="fas fa-moon"></i><span class="sleep-badge">'+m+':'+(s<10?'0':'')+s+'</span>'; };
+  update(); sleepInterval = setInterval(update, 1000);
+  showToast('⏰ Таймер сна: '+minutes+' мин');
+}
+
+if(userProfile){ userProfile.eqUsed = true; }
+
+function initThemeGrid(){ if(!document.getElementById('themeGrid').children.length) renderThemeGrid(); }
+setTimeout(initThemeGrid, 100);
+
+/* Финальная синхронизация перед закрытием вкладки */
+window.addEventListener('beforeunload', ()=>{
+  if(currentUser && userProfile){
+    try {
+      window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), { totalSeconds: userProfile.totalSeconds||0, achievementsCount: userProfile.achievementsCount||0, perStation: userProfile.perStation||{}, perStationTime: userProfile.perStationTime||{}, favorites: favorites, lastUpdated: Date.now() });
+      const statusRef = window.fbRef(window.fbDb, 'status/' + currentUser.uid);
+      window.fbUpdate(statusRef, { online: false, lastSeen: Date.now() });
+    } catch(e){}
+  }
+});
+
+/* Инициализация UI при загрузке */
+if(!currentUser) { document.getElementById('userBadge').classList.add('hidden'); document.getElementById('logoutBtnHeader').classList.add('hidden'); }
+renderStations();
+watchStatuses();   // начинаем следить за статусами пользователей
+</script>
+</body>
+</html>
