@@ -314,7 +314,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
 </div>
 
-<!-- Modals -->
 <div class="settings-modal" id="authModal">
   <div class="settings-content" style="max-width:460px;">
     <button class="close-icon" data-close="authModal"><i class="fas fa-times"></i></button>
@@ -616,8 +615,6 @@ var STATIONS_RAW=[
 {slug:'gop',icon:'💃',ru:'Гоп FM',genre:'Хардбасс'},
 {slug:'ruszima',icon:'❄️',ru:'Русская Зима',genre:'Праздничное'},
 {slug:'gast',icon:'🚧',ru:'Гастарбайтер FM',genre:'Фолк'},
-{slug:'radio_milk',icon:'🥛',ru:'Радио Молоко',genre:'Поп',stream:'https://a4.radioheart.ru:8018/RH78988'},
-{slug:'radio_pobeda',icon:'🕊️',ru:'Радио Победа',genre:'Ретро',stream:'https://stream.sb.by/den_pobedy'},
 {slug:'novoe_radio_minsk',icon:'🇧🇾',ru:'Новое Радио Минск',genre:'Поп',stream:'https://live.novoeradio.by:444/live/novoeradio_aac128/icecast.audio'},
 
 // === RECORD DIGITAL ===
@@ -722,34 +719,10 @@ var STATIONS_RAW=[
 {slug:'1fm_classical',icon:'🎻',ru:'Классика 1.FM',genre:'Классика',stream:'https://strm112.1.fm/classical_mobile_mp3'},
 {slug:'1fm_classicrock',icon:'🎸',ru:'Классик Рок 1.FM',genre:'Рок',stream:'https://strm112.1.fm/classicrock_mobile_mp3'},
 
-// Laut.FM (Новые добавленные)
-{slug:'laut_techno',icon:'🤖',ru:'Техно (Laut.FM)',genre:'Техно',stream:'https://techno.stream.laut.fm/techno'},
-{slug:'laut_house',icon:'🏠',ru:'Хаус (Laut.FM)',genre:'Хаус',stream:'https://house.stream.laut.fm/house'},
-{slug:'laut_dubstep',icon:'🎛️',ru:'Дабстеп (Laut.FM)',genre:'Дабстеп',stream:'https://dubstep.stream.laut.fm/dubstep'},
-{slug:'laut_chillout',icon:'❄️',ru:'Чиллаут (Laut.FM)',genre:'Чиллаут',stream:'https://chillout.stream.laut.fm/chillout'},
-{slug:'laut_lofi',icon:'☕',ru:'Лоу-Фай (Laut.FM)',genre:'Лоу-Фай',stream:'https://lofi.stream.laut.fm/lofi'},
-{slug:'laut_reggae',icon:'🌴',ru:'Регги (Laut.FM)',genre:'Регги',stream:'https://reggae.stream.laut.fm/reggae'},
-{slug:'laut_latin',icon:'💃',ru:'Латина (Laut.FM)',genre:'Латина',stream:'https://latin.stream.laut.fm/latin'},
+// Laut.FM (Оставленные)
 {slug:'laut_country',icon:'🌵',ru:'Кантри (Laut.FM)',genre:'Кантри',stream:'https://country.stream.laut.fm/country'},
 {slug:'laut_80s',icon:'🕹️',ru:'80-е (Laut.FM)',genre:'80-е',stream:'https://80s.stream.laut.fm/80s'},
-{slug:'laut_lounge',icon:'🛋️',ru:'Лаунж (Laut.FM)',genre:'Лаунж',stream:'https://lounge.stream.laut.fm/lounge'},
-{slug:'laut_dance',icon:'💃',ru:'Танцевальная (Laut.FM)',genre:'Танцевальная',stream:'https://dance.stream.laut.fm/dance'},
-{slug:'laut_club',icon:'🎉',ru:'Клуб (Laut.FM)',genre:'Клубная',stream:'https://club.stream.laut.fm/club'},
-{slug:'laut_relax',icon:'😴',ru:'Релакс (Laut.FM)',genre:'Релакс',stream:'https://relax.stream.laut.fm/relax'},
 {slug:'laut_christmas',icon:'🎅',ru:'Рождество (Laut.FM)',genre:'Праздничное',stream:'https://christmas.stream.laut.fm/christmas'},
-{slug:'laut_soul',icon:'💜',ru:'Соул (Laut.FM)',genre:'Соул',stream:'https://soul.stream.laut.fm/soul'},
-{slug:'laut_funk',icon:'🕺',ru:'Фанк (Laut.FM)',genre:'Фанк',stream:'https://funk.stream.laut.fm/funk'},
-{slug:'laut_blues',icon:'🎸',ru:'Блюз (Laut.FM)',genre:'Блюз',stream:'https://blues.stream.laut.fm/blues'},
-{slug:'laut_hiphop',icon:'🧢',ru:'Хип-Хоп (Laut.FM)',genre:'Хип-Хоп',stream:'https://hiphop.stream.laut.fm/hiphop'},
-{slug:'laut_rap',icon:'🎙️',ru:'Рэп (Laut.FM)',genre:'Хип-Хоп',stream:'https://rap.stream.laut.fm/rap'},
-{slug:'laut_jazz',icon:'🎺',ru:'Джаз (Laut.FM)',genre:'Джаз',stream:'https://jazz.stream.laut.fm/jazz'},
-{slug:'laut_rockradio',icon:'🎙️',ru:'Рок-Радио (Laut.FM)',genre:'Рок',stream:'https://rockradio.stream.laut.fm/rockradio'},
-
-// SomaFM
-{slug:'soma_groovesalad',icon:'🥗',ru:'Groove Salad (SomaFM)',genre:'Чиллаут',stream:'https://ice6.somafm.com/groovesalad-128-mp3'},
-{slug:'soma_dronezone',icon:'🌫️',ru:'Drone Zone (SomaFM)',genre:'Эмбиент',stream:'https://ice6.somafm.com/dronezone-128-mp3'},
-{slug:'soma_lush',icon:'💆',ru:'Lush (SomaFM)',genre:'Чиллаут',stream:'https://ice6.somafm.com/lush-128-mp3'},
-{slug:'soma_u80s',icon:'📼',ru:'Underground 80s',genre:'80-е',stream:'https://ice6.somafm.com/u80s-128-mp3'},
 
 // Прочее
 {slug:'smooth_jazz_florida',icon:'🌴',ru:'Смуз-Джаз Флорида',genre:'Джаз',stream:'https://streaming.live365.com/a57422'}
