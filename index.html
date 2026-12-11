@@ -35,6 +35,12 @@
 .theme-lavender{--bg-main:#f3eef8;--bg-pattern:radial-gradient(circle at 70% 20%,rgba(186,104,200,.12) 0,transparent 50%),radial-gradient(circle at 30% 80%,rgba(138,43,226,.1) 0,transparent 50%);--panel-bg:#faf6ff;--panel-hover:#ebe0f8;--panel-border:#c9a7e8;--accent:#9b59b6;--accent-hover:#7d3c98;--text-main:#3a2350;--text-muted:#7a6a8a;--gold:#b06ab3;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(155,89,182,.18)}
 .theme-ocean{--bg-main:#e0f2f7;--bg-pattern:radial-gradient(circle at 30% 40%,rgba(0,119,182,.12) 0,transparent 55%),radial-gradient(circle at 70% 60%,rgba(72,202,228,.12) 0,transparent 55%);--panel-bg:#f0faff;--panel-hover:#d0eefa;--panel-border:#7ec8e3;--accent:#0077b6;--accent-hover:#005f8f;--text-main:#0a2e3d;--text-muted:#5a7a8a;--gold:#00a8cc;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(0,119,182,.18)}
 *{margin:0;padding:0;box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-main)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-main);border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:8px;border:2px solid var(--bg-main)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent-hover),var(--gold))}
+::-webkit-scrollbar-corner{background:var(--bg-main)}
 html{background-color:var(--bg-main,#1f140e);min-height:100%}
 body{font-family:var(--font-body);background-color:var(--bg-main);background-image:var(--bg-pattern);background-size:var(--bg-pattern-size,100% 100%);color:var(--text-main);min-height:100vh;padding:20px 20px 280px 20px;font-size:17px;transition:background .3s,color .3s}
 body.standalone-mode{padding-bottom:20px}
@@ -55,6 +61,16 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .icon-btn.hidden{display:none !important}
 .icon-btn.shield-visible{display:flex !important;border-color:#e74c3c;color:#e74c3c;animation:shieldGlow 1.2s ease-in-out infinite alternate}
 @keyframes shieldGlow{from{box-shadow:0 0 4px #e74c3c}to{box-shadow:0 0 16px #e74c3c,0 0 8px #e74c3c}}
+#bookmarkBtn i{transition:color .25s,transform .25s}
+#bookmarkBtn:not(.bookmarked) i{color:transparent;-webkit-text-stroke:1.6px var(--gold)}
+@supports not ((-webkit-text-stroke:1px black)){#bookmarkBtn:not(.bookmarked) i{color:var(--text-muted)}}
+#bookmarkBtn.bookmarked{border-color:var(--gold);box-shadow:0 0 16px rgba(251,191,36,.4),inset 0 0 10px rgba(251,191,36,.12)}
+#bookmarkBtn.bookmarked i{color:var(--gold);-webkit-text-stroke:0;filter:drop-shadow(0 0 6px var(--gold))}
+#bookmarkBtn.bookmarked:hover{border-color:var(--gold);color:var(--gold)}
+#bookmarkBtn.star-pop i{animation:starPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starPop{0%{transform:scale(.4) rotate(-35deg)}55%{transform:scale(1.35) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+#bookmarkBtn .bm-hint{position:absolute;top:-6px;right:-6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--panel-bg);animation:pulse 1.6s ease-in-out infinite}
+#bookmarkBtn.bookmarked .bm-hint{display:none}
 .user-badge{display:flex;align-items:center;gap:8px;background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:4px 10px 4px 4px;cursor:pointer;transition:.2s;box-shadow:var(--glow)}
 .user-badge:hover{border-color:var(--accent)}
 .user-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;overflow:hidden;flex-shrink:0}
@@ -114,6 +130,7 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .close-icon:hover{color:var(--accent)}
 #profileModal,#publicProfileModal,#editProfileModal,#adminModal{z-index:2100}
 #authModal{z-index:2200}
+#bookmarkModal{z-index:2300}
 .input-field{width:100%;padding:12px 15px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);color:var(--text-main);font-family:var(--font-body);font-size:15px;outline:none;margin-bottom:12px;box-sizing:border-box}
 .input-field:focus{border-color:var(--accent)}
 .btn-primary{width:100%;padding:13px;background:var(--accent);border:2px solid var(--gold);color:#fff;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;border-radius:var(--card-radius);box-shadow:var(--glow);transition:.2s}
@@ -220,6 +237,35 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .role-badge.moderator{background:#8e44ad;color:#fff}
 .role-badge.user{background:#555;color:#ddd}
 .loading{padding:30px;text-align:center;color:var(--text-muted);font-style:italic}
+.bm-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 22px;border-radius:var(--card-radius);border:2px solid var(--panel-border);background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.16),transparent 62%),linear-gradient(160deg,var(--panel-hover),var(--bg-main));overflow:hidden;margin-bottom:18px}
+.bm-hero::before{content:'';position:absolute;inset:-40% -10% auto -10%;height:200%;background:conic-gradient(from 0deg,transparent 0deg,rgba(251,191,36,.10) 40deg,transparent 90deg,rgba(99,102,241,.12) 180deg,transparent 260deg);animation:bmSpin 18s linear infinite;pointer-events:none}
+@keyframes bmSpin{to{transform:rotate(360deg)}}
+.bm-star{position:relative;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1a1206;background:linear-gradient(150deg,#ffe9a8,var(--gold) 45%,var(--accent));box-shadow:0 0 0 6px rgba(251,191,36,.10),0 0 34px rgba(251,191,36,.45),inset 0 -3px 10px rgba(0,0,0,.25);animation:bmFloat 3.6s ease-in-out infinite}
+@keyframes bmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bm-star i{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.bm-title{position:relative;font-family:var(--font-title);font-size:20px;font-weight:800;color:var(--text-main);text-align:center;line-height:1.25}
+.bm-sub{position:relative;font-size:13px;color:var(--text-muted);text-align:center;max-width:340px;line-height:1.5}
+.bm-url{position:relative;display:flex;align-items:center;gap:8px;width:100%;max-width:380px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:9px 12px;font-family:var(--font-mono);font-size:11px;color:var(--gold)}
+.bm-url span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-url button{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;transition:.2s;flex-shrink:0}
+.bm-url button:hover{color:var(--accent);transform:scale(1.12)}
+.bm-keys{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px}
+.bm-key{min-width:52px;padding:11px 14px;border-radius:10px;background:linear-gradient(180deg,var(--panel-hover),var(--bg-main));border:2px solid var(--panel-border);border-bottom-width:4px;font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--text-main);text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35),var(--glow);animation:keyTap 2.4s ease-in-out infinite}
+.bm-key:nth-child(3){animation-delay:.25s}
+@keyframes keyTap{0%,72%,100%{transform:translateY(0);border-bottom-width:4px}80%,88%{transform:translateY(3px);border-bottom-width:2px;border-color:var(--gold);color:var(--gold)}}
+.bm-plus{font-family:var(--font-title);font-size:18px;color:var(--text-muted)}
+.bm-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:6px}
+.bm-step{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:var(--bg-main);border:1px solid var(--panel-border);border-radius:var(--card-radius);transition:.2s}
+.bm-step:hover{border-color:var(--gold);transform:translateX(3px)}
+.bm-step-num{width:26px;height:26px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:13px;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--accent),var(--gold))}
+.bm-step-txt{font-size:13.5px;line-height:1.5;color:var(--text-main)}
+.bm-step-txt b{color:var(--gold)}
+.bm-step-txt i{color:var(--accent);margin:0 2px}
+.bm-note{margin-top:12px;padding:10px 13px;border-radius:var(--card-radius);border:1px dashed var(--panel-border);background:var(--bg-main);font-size:12px;color:var(--text-muted);line-height:1.5;display:flex;gap:9px;align-items:flex-start}
+.bm-note i{color:var(--gold);margin-top:2px}
+.bm-done{margin-top:14px;width:100%;padding:13px;border-radius:var(--card-radius);cursor:pointer;font-family:var(--font-body);font-size:15px;font-weight:700;color:#1a1206;background:linear-gradient(135deg,#ffe9a8,var(--gold) 55%,var(--accent));border:2px solid var(--gold);box-shadow:0 0 18px rgba(251,191,36,.3);transition:.2s;display:flex;align-items:center;justify-content:center;gap:9px}
+.bm-done:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(251,191,36,.45)}
+.bm-installed{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:13px;border-radius:var(--card-radius);border:2px solid #2ecc71;background:rgba(46,204,113,.10);color:#2ecc71;font-weight:700;font-size:14px}
 @media (max-width:768px){
 body{padding:15px 15px 320px 15px;font-size:15px}
 header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;margin-bottom:15px}
@@ -253,6 +299,9 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .achievements-grid{grid-template-columns:repeat(2,1fr)}
 .admin-table{font-size:11px}
 .admin-input{width:50px}
+.bm-star{width:72px;height:72px;font-size:34px}
+.bm-title{font-size:17px}
+.bm-key{min-width:44px;padding:9px 11px;font-size:13px}
 }
 @media (max-width:400px){
 .bp-ctrl-btn{width:36px;height:36px;font-size:.85rem}
@@ -270,6 +319,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   </div>
   <div class="header-controls">
     <input type="search" id="searchInput" class="search-box" placeholder="Поиск..." autocomplete="off">
+    <button class="icon-btn" id="bookmarkBtn" title="Добавить страницу в закладки"><i class="fas fa-star"></i><span class="bm-hint"></span></button>
     <button class="icon-btn" id="shareBtn" title="Поделиться"><i class="fas fa-share-alt"></i></button>
     <button class="icon-btn" id="leaderboardBtn" title="Рейтинг"><i class="fas fa-trophy"></i></button>
     <button class="icon-btn" id="statsBtn" title="Статистика"><i class="fas fa-chart-bar"></i></button>
@@ -312,6 +362,37 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <input type="range" id="bpVolumeSlider" min="0" max="100" value="15">
   </div>
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
+</div>
+
+<div class="settings-modal" id="bookmarkModal">
+  <div class="settings-content" style="max-width:520px;">
+    <button class="close-icon" data-close="bookmarkModal"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-star"></i> Закладка на радио</h2>
+    <div class="bm-hero">
+      <div class="bm-star"><i class="fas fa-star"></i></div>
+      <div class="bm-title" id="bmPageTitle">HatoRadio</div>
+      <div class="bm-sub" id="bmSub">Сохрани страницу в закладки браузера — и радио всегда будет в одном клике.</div>
+      <div class="bm-url"><i class="fas fa-link"></i><span id="bmUrlText">—</span><button id="bmCopyIcon" title="Скопировать ссылку"><i class="fas fa-copy"></i></button></div>
+    </div>
+    <div id="bmDesktop">
+      <h3 style="margin-top:0;">Быстрый способ</h3>
+      <div class="bm-keys">
+        <div class="bm-key" id="bmKeyMod">Ctrl</div>
+        <div class="bm-plus">+</div>
+        <div class="bm-key">D</div>
+      </div>
+      <div class="bm-note"><i class="fas fa-circle-info"></i><span id="bmDesktopNote">Нажми эти клавиши — откроется окно браузера. Подтверди название и папку, и закладка сохранится.</span></div>
+    </div>
+    <div id="bmMobile" style="display:none;">
+      <h3 style="margin-top:0;">Как добавить на телефоне</h3>
+      <div class="bm-steps" id="bmMobileSteps"></div>
+    </div>
+    <button class="btn-secondary" id="bmCopyBtn" style="margin-top:16px;"><i class="fas fa-copy"></i> Скопировать ссылку</button>
+    <button class="btn-secondary" id="bmInstallBtn" style="display:none;"><i class="fas fa-download"></i> Установить как приложение</button>
+    <button class="bm-done" id="bmDoneBtn"><i class="fas fa-star"></i> Готово — я добавил в закладки</button>
+    <div class="bm-installed" id="bmAlready" style="display:none;"><i class="fas fa-circle-check"></i> Страница отмечена как сохранённая</div>
+    <button class="btn-secondary" id="bmResetBtn" style="display:none;"><i class="fas fa-rotate-left"></i> Отметить как несохранённую</button>
+  </div>
 </div>
 
 <div class="settings-modal" id="authModal">
@@ -598,7 +679,6 @@ dedicated:["Преданный","7 дней подряд"]
 };
 
 var STATIONS_RAW=[
-// === РУССКИЕ ===
 {slug:'rr_main',icon:'🎵',ru:'Рекорд',genre:'Танцевальная'},
 {slug:'rus',icon:'🇷🇺',ru:'Русские Миксы',genre:'Русский Поп'},
 {slug:'naft',icon:'📼',ru:'Нафталин FM',genre:'Ретро'},
@@ -616,8 +696,6 @@ var STATIONS_RAW=[
 {slug:'ruszima',icon:'❄️',ru:'Русская Зима',genre:'Праздничное'},
 {slug:'gast',icon:'🚧',ru:'Гастарбайтер FM',genre:'Фолк'},
 {slug:'novoe_radio_minsk',icon:'🇧🇾',ru:'Новое Радио Минск',genre:'Поп',stream:'https://live.novoeradio.by:444/live/novoeradio_aac128/icecast.audio'},
-
-// === RECORD DIGITAL ===
 {slug:'alltimers',icon:'⏳',ru:'Хиты Всех Времен',genre:'Поп'},
 {slug:'sd90',icon:'🕺',ru:'Супердискотека 90-х',genre:'90-е'},
 {slug:'mix',icon:'🔀',ru:'Мегамикс',genre:'Танцевальная'},
@@ -640,8 +718,6 @@ var STATIONS_RAW=[
 {slug:'symph',icon:'🎻',ru:'Симфония FM',genre:'Классика'},
 {slug:'christmas',icon:'🎅',ru:'Рождество',genre:'Праздничное'},
 {slug:'christmaschill',icon:'🎄',ru:'Рождественский Чилл',genre:'Праздничное'},
-
-// === ЭЛЕКТРОННАЯ МУЗЫКА (Record) ===
 {slug:'deep',icon:'🌊',ru:'Дип Хаус',genre:'Хаус'},
 {slug:'chil',icon:'❄️',ru:'Чилл-Аут',genre:'Чиллаут'},
 {slug:'chillhouse',icon:'🏠',ru:'Чилл Хаус',genre:'Хаус'},
@@ -709,18 +785,11 @@ var STATIONS_RAW=[
 {slug:'groovetribal',icon:'🥁',ru:'Грув/Трайбл',genre:'Хаус'},
 {slug:'rock',icon:'🎸',ru:'Рок',genre:'Рок'},
 {slug:'rmx',icon:'🔄',ru:'Ремиксы',genre:'Ремикс'},
-
-// === ЗАРУБЕЖНЫЕ ===
-// 1.FM
 {slug:'trance_1fm',icon:'🌌',ru:'Амстердам Транс 1.FM',genre:'Транс',stream:'https://strm112.1.fm/atr_mobile_mp3'},
 {slug:'80s_90s_1fm',icon:'📼',ru:'80-е и 90-е 1.FM',genre:'80-е',stream:'https://strm112.1.fm/80s_90s_mobile_mp3'},
 {slug:'party_zone_90s',icon:'🕺',ru:'Абсолютные 90-е 1.FM',genre:'90-е',stream:'https://strm112.1.fm/partyzone90s_mobile_mp3'},
 {slug:'1fm_classical',icon:'🎻',ru:'Классика 1.FM',genre:'Классика',stream:'https://strm112.1.fm/classical_mobile_mp3'},
-
-// Laut.FM
 {slug:'laut_country',icon:'🌵',ru:'Кантри (Laut.FM)',genre:'Кантри',stream:'https://country.stream.laut.fm/country'},
-
-// Прочее
 {slug:'smooth_jazz_florida',icon:'🌴',ru:'Смуз-Джаз Флорида',genre:'Джаз',stream:'https://streaming.live365.com/a57422'}
 ];
 
@@ -732,7 +801,6 @@ if(s.slug==='novoe_radio')url='https://stream.newradio.ru/novoe96.aacp';
 if(s.slug==='dfm')url='https://dfm.hostingradio.ru/dfm96.aacp';
 if(s.slug==='europa_plus')url='https://ep256.hostingradio.ru:8052/europaplus256.mp3';
 if(s.slug==='retro_fm')url='https://retro.hostingradio.ru:8043/retro256.mp3';
-if(s.slug==='radio_dacha')url='http://s0.radioheart.ru:8000/RH73961';
 if(s.slug==='radio_shanson')url='https://chanson.hostingradio.ru:8041/chanson128.mp3';
 if(s.slug==='russkoe_radio')url='https://rusradio.hostingradio.ru/rusradio96.aacp';
 }
@@ -761,6 +829,8 @@ var sleepInterval=null;
 var leaderboardUnsubscribe=null;
 var adminUsersCache={};
 var myPresenceTimer=null;
+var pageBookmarked=false;
+var deferredInstall=null;
 
 var EQ_PRESETS={flat:[0,0,0],bass:[10,0,-2],vocal:[-3,5,2],rock:[5,-1,6],club:[6,2,4],pop:[-2,4,2]};
 var currentEqPreset='flat';
@@ -775,7 +845,126 @@ var savedMute=localStorage.getItem('hato_muted');
 if(savedMute==='true')isMuted=true;
 var savedEqPreset=localStorage.getItem('hato_eq_preset');
 if(savedEqPreset)currentEqPreset=savedEqPreset;
+pageBookmarked=localStorage.getItem('hato_page_bookmarked')==='true';
 }catch(e){}
+
+function getPageUrl(){
+return /^https?:/i.test(location.href)?location.href:SHARE_URL;
+}
+
+function isMacLike(){
+return /Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||'');
+}
+
+function isMobileDevice(){
+return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+}
+
+function isIOS(){
+return /iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+}
+
+function updateBookmarkBtn(){
+var btn=document.getElementById('bookmarkBtn');
+if(!btn)return;
+btn.classList.toggle('bookmarked',pageBookmarked);
+btn.title=pageBookmarked?'Страница в закладках — открыть подсказку':'Добавить страницу в закладки';
+}
+
+function renderBookmarkModal(){
+var url=getPageUrl();
+document.getElementById('bmPageTitle').textContent=document.title||'HatoRadio';
+document.getElementById('bmUrlText').textContent=url;
+var mobile=isMobileDevice();
+document.getElementById('bmDesktop').style.display=mobile?'none':'block';
+document.getElementById('bmMobile').style.display=mobile?'block':'none';
+document.getElementById('bmKeyMod').textContent=isMacLike()?'⌘':'Ctrl';
+document.getElementById('bmDesktopNote').textContent=isMacLike()
+?'Нажми ⌘ + D — Safari или Chrome откроет окно закладки. Выбери папку и подтверди.'
+:'Нажми Ctrl + D — браузер откроет окно закладки. Выбери папку и нажми «Готово».';
+document.getElementById('bmSub').textContent=pageBookmarked
+?'Закладка отмечена как сохранённая. Ниже — способ добавить её повторно или на другом устройстве.'
+:'Сохрани страницу в закладки браузера — и радио всегда будет в одном клике.';
+var steps=document.getElementById('bmMobileSteps');
+steps.innerHTML='';
+var list;
+if(isIOS()){
+list=[
+'Нажми кнопку <b>Поделиться</b> <i class="fas fa-arrow-up-from-bracket"></i> внизу Safari.',
+'В списке выбери <b>«Добавить в закладки»</b> <i class="fas fa-book-bookmark"></i>.',
+'Или выбери <b>«На экран „Домой“»</b> <i class="fas fa-square-plus"></i> — появится иконка приложения.'
+];
+}else{
+list=[
+'Открой меню браузера <b>⋮</b> в правом верхнем углу.',
+'Нажми на <b>звёздочку</b> <i class="fas fa-star"></i> — страница попадёт в закладки.',
+'Или выбери <b>«Установить приложение»</b> <i class="fas fa-download"></i> для ярлыка на рабочем столе.'
+];
+}
+list.forEach(function(txt,i){
+var row=document.createElement('div');
+row.className='bm-step';
+row.innerHTML='<div class="bm-step-num">'+(i+1)+'</div><div class="bm-step-txt">'+txt+'</div>';
+steps.appendChild(row);
+});
+document.getElementById('bmDoneBtn').style.display=pageBookmarked?'none':'flex';
+document.getElementById('bmAlready').style.display=pageBookmarked?'flex':'none';
+document.getElementById('bmResetBtn').style.display=pageBookmarked?'block':'none';
+document.getElementById('bmInstallBtn').style.display=deferredInstall?'block':'none';
+}
+
+function openBookmarkModal(){
+if(!pageBookmarked){
+try{
+if(window.external&&typeof window.external.AddFavorite==='function'){
+window.external.AddFavorite(getPageUrl(),document.title||'HatoRadio');
+markPageBookmarked(true);
+return;
+}
+if(window.sidebar&&typeof window.sidebar.addPanel==='function'){
+window.sidebar.addPanel(document.title||'HatoRadio',getPageUrl(),'');
+markPageBookmarked(true);
+return;
+}
+}catch(e){}
+}
+renderBookmarkModal();
+openModal('bookmarkModal');
+}
+
+function markPageBookmarked(state){
+pageBookmarked=!!state;
+try{localStorage.setItem('hato_page_bookmarked',pageBookmarked?'true':'false');}catch(e){}
+updateBookmarkBtn();
+var btn=document.getElementById('bookmarkBtn');
+if(pageBookmarked&&btn){
+btn.classList.remove('star-pop');
+void btn.offsetWidth;
+btn.classList.add('star-pop');
+setTimeout(function(){btn.classList.remove('star-pop');},600);
+}
+renderBookmarkModal();
+}
+
+function copyPageLink(){
+var url=getPageUrl();
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(url).then(function(){showToast('🔗 Ссылка на радио скопирована');}).catch(function(){fallbackCopy(url);});
+}else{fallbackCopy(url);}
+}
+
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();
+deferredInstall=e;
+var b=document.getElementById('bmInstallBtn');
+if(b&&document.getElementById('bookmarkModal').classList.contains('active'))b.style.display='block';
+});
+
+window.addEventListener('appinstalled',function(){
+deferredInstall=null;
+markPageBookmarked(true);
+showToast('✅ HatoRadio установлен как приложение');
+});
 
 function avatarHTML(p){
 var av=p.photoURL;
@@ -1227,11 +1416,11 @@ if(list.length===0){grid.innerHTML='<div class="empty-message">Станции н
 list.forEach(function(s){createStationCard(grid,s);});
 
 }else if(currentTab==='favorites'){
-var q=currentSearch.toLowerCase().trim();
-var list=STATIONS.filter(function(s){return favorites.indexOf(s.id)!==-1;});
-if(q)list=list.filter(function(s){return(s.name+' '+s.genre).toLowerCase().indexOf(q)!==-1;});
-if(list.length===0){grid.innerHTML='<div class="empty-message">Нет избранных. Нажмите 🤍 на карточке.</div>';return;}
-list.forEach(function(s){createStationCard(grid,s);});
+var q2=currentSearch.toLowerCase().trim();
+var list2=STATIONS.filter(function(s){return favorites.indexOf(s.id)!==-1;});
+if(q2)list2=list2.filter(function(s){return(s.name+' '+s.genre).toLowerCase().indexOf(q2)!==-1;});
+if(list2.length===0){grid.innerHTML='<div class="empty-message">Нет избранных. Нажмите 🤍 на карточке.</div>';return;}
+list2.forEach(function(s){createStationCard(grid,s);});
 }
 }
 
@@ -1331,7 +1520,7 @@ var playersRef=window.fbRef(window.fbDb,'players');
 var q=window.fbQuery(playersRef,window.fbOrderByChild('totalSeconds'),window.fbLimitToLast(50));
 leaderboardUnsubscribe=window.fbOnValue(q,function(snap){
 var players=[];
-snap.forEach(function(c){var v=c.val();if((v.email||v.login)&&!v.isBanned)players.push({id:c.key,...v});});
+snap.forEach(function(c){var v=c.val();if((v.email||v.login)&&!v.isBanned)players.push(Object.assign({id:c.key},v));});
 players.reverse();
 renderLeaderboard(players);
 },function(err){content.innerHTML='<div class="loading" style="color:#ff6b6b;">Ошибка: '+err.message+'</div>';});
@@ -1394,8 +1583,7 @@ function escapeHtml(s){var d=document.createElement('div');d.textContent=String(
 
 function renderTopStations(perStationTime){
 var timeData=perStationTime||{};
-var entries=Object.entries(timeData)
-.map(function(arr){return{station:STATIONS.find(function(s){return s.id===arr[0];}),sec:arr[1]};})
+var entries=Object.keys(timeData).map(function(k){return{station:STATIONS.find(function(s){return s.id===k;}),sec:timeData[k]};})
 .filter(function(e){return e.station&&e.sec>0;})
 .sort(function(a,b){return b.sec-a.sec;})
 .slice(0,5);
@@ -1433,7 +1621,7 @@ window.selectStationById(id);
 });
 }
 
-function buildStatusHtml(profile,isSelf){
+function buildStatusHtml(profile){
 var now=Date.now();
 var lastSeen=profile.lastSeen||profile.lastUpdated||0;
 var isOnline=(now-lastSeen)<300000;
@@ -1461,7 +1649,7 @@ var t=ACH_NAMES[a.id]||['',''];
 return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>';
 }).join('');
 
-var statusHtml=buildStatusHtml(userProfile,true);
+var statusHtml=buildStatusHtml(userProfile);
 
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3><div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>'+statusHtml+(userProfile.bio?'<div class="profile-bio">'+escapeHtml(userProfile.bio)+'</div>':'')+'</div></div>'+
@@ -1488,7 +1676,7 @@ var t=ACH_NAMES[a.id]||['',''];
 return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>';
 }).join('');
 
-var statusHtml=buildStatusHtml(p,false);
+var statusHtml=buildStatusHtml(p);
 
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+statusHtml+(p.bio?'<div class="profile-bio">'+escapeHtml(p.bio)+'</div>':'')+'</div></div>'+
@@ -1573,7 +1761,7 @@ return '<span class="role-badge user">USER</span>';
 function renderAdminTable(){
 var content=document.getElementById('adminContent');
 var q=(document.getElementById('adminSearch').value||'').toLowerCase();
-var all=Object.entries(adminUsersCache).filter(function(arr){
+var all=Object.keys(adminUsersCache).map(function(k){return[k,adminUsersCache[k]];}).filter(function(arr){
 var u=arr[1];
 if(!(u.email||u.login))return false;
 if(!q)return true;
@@ -1746,6 +1934,29 @@ if(currentSearch.length>0)searchedThisSession=true;
 renderStations();
 });
 
+document.getElementById('bookmarkBtn').addEventListener('click',openBookmarkModal);
+document.getElementById('bmCopyBtn').addEventListener('click',copyPageLink);
+document.getElementById('bmCopyIcon').addEventListener('click',copyPageLink);
+document.getElementById('bmDoneBtn').addEventListener('click',function(){
+markPageBookmarked(true);
+showToast('⭐ Отлично! Радио в закладках');
+setTimeout(function(){closeModal('bookmarkModal');},700);
+});
+document.getElementById('bmResetBtn').addEventListener('click',function(){
+markPageBookmarked(false);
+showToast('Отметка снята');
+});
+document.getElementById('bmInstallBtn').addEventListener('click',async function(){
+if(!deferredInstall){showToast('Установка недоступна в этом браузере');return;}
+try{
+deferredInstall.prompt();
+var choice=await deferredInstall.userChoice;
+if(choice&&choice.outcome==='accepted'){markPageBookmarked(true);}
+deferredInstall=null;
+document.getElementById('bmInstallBtn').style.display='none';
+}catch(e){showToast('❌ Не удалось начать установку');}
+});
+
 document.getElementById('authBtn').addEventListener('click',openAuthModal);
 document.getElementById('logoutBtnHeader').addEventListener('click',logout);
 document.getElementById('settingsBtn').addEventListener('click',openSettings);
@@ -1869,6 +2080,13 @@ sleepInterval=setInterval(update,1000);
 showToast('⏰ Таймер сна: '+minutes+' мин');
 }
 
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){
+document.querySelectorAll('.settings-modal.active').forEach(function(m){m.classList.remove('active');});
+sleepMenu.classList.remove('active');
+}
+});
+
 function initThemeGrid(){if(!document.getElementById('themeGrid').children.length)renderThemeGrid();}
 setTimeout(initThemeGrid,100);
 
@@ -1894,6 +2112,8 @@ document.getElementById('userBadge').classList.add('hidden');
 document.getElementById('logoutBtnHeader').classList.add('hidden');
 }
 
+updateBookmarkBtn();
+renderBookmarkModal();
 renderStations();
 
 })();
