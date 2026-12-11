@@ -136,16 +136,18 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .bp-volume input[type="range"]{-webkit-appearance:none;width:100%;height:8px;background:var(--panel-border);border-radius:4px;outline:none;cursor:pointer}
 .bp-volume input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:var(--glow)}
 #inlineAudio{display:none}
-.settings-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(5px);z-index:2000;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;padding:20px}
+.settings-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:2000;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;padding:20px}
 .settings-modal.active{display:flex;opacity:1}
 .settings-content{background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:30px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.5),var(--glow);position:relative}
 .settings-content h2{font-family:var(--font-title);color:var(--gold);margin-bottom:20px;text-align:center;font-size:22px}
 .settings-content h3{font-family:var(--font-title);color:var(--accent);margin:20px 0 12px 0;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--panel-border)}
 .close-icon{position:absolute;top:15px;right:15px;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer;transition:.2s;z-index:10}
-.close-icon:hover{color:var(--accent)}
-#profileModal,#publicProfileModal,#editProfileModal,#adminModal{z-index:2100}
+.close-icon:hover{color:var(--accent);transform:rotate(90deg)}
+#profileModal,#publicProfileModal,#editProfileModal{z-index:2100}
+#adminModal{z-index:2150}
 #authModal{z-index:2200}
 #bookmarkModal{z-index:2300}
+#confirmModal{z-index:2500}
 .input-field{width:100%;padding:12px 15px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);color:var(--text-main);font-family:var(--font-body);font-size:15px;outline:none;margin-bottom:12px;box-sizing:border-box}
 .input-field:focus{border-color:var(--accent)}
 .btn-primary{width:100%;padding:13px;background:var(--accent);border:2px solid var(--gold);color:#fff;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;border-radius:var(--card-radius);box-shadow:var(--glow);transition:.2s}
@@ -174,8 +176,7 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .profile-status.online .status-dot{background:#2ecc71;box-shadow:0 0 8px #2ecc71;animation:pulse 1.5s ease-in-out infinite}
 .profile-status.offline .status-dot{background:#888}
 .profile-status .listening-info{color:var(--accent);font-weight:700}
-.verify-strip{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:var(--card-radius);border:1px dashed var(--panel-border);background:var(--bg-main);font-size:12.5px;color:var(--text-muted);margin-bottom:16px;line-height:1.45}
-.verify-strip.ok{border-style:solid;border-color:rgba(56,189,248,.45);background:linear-gradient(120deg,rgba(56,189,248,.14),rgba(124,58,237,.10));color:var(--text-main);font-weight:600;box-shadow:0 0 18px rgba(56,189,248,.12)}
+.verify-strip{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:var(--card-radius);border:1px solid rgba(56,189,248,.45);background:linear-gradient(120deg,rgba(56,189,248,.14),rgba(124,58,237,.10));color:var(--text-main);font-weight:600;font-size:12.5px;line-height:1.45;margin-bottom:16px;box-shadow:0 0 18px rgba(56,189,248,.12)}
 .profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:20px 0}
 .profile-stat{background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:12px;text-align:center}
 .profile-stat-value{font-family:var(--font-title);font-size:22px;font-weight:800;color:var(--accent)}
@@ -211,10 +212,6 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .avatar-upload.over{border-color:var(--gold);background:var(--panel-hover);box-shadow:0 0 16px rgba(251,191,36,.2)}
 .avatar-upload .profile-avatar{width:76px;height:76px;font-size:38px}
 .au-hint{font-size:11px;color:var(--text-muted);line-height:1.45}
-.stats-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:16px}
-.stat-card{background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:12px;text-align:center}
-.stat-value{font-family:var(--font-title);font-size:22px;font-weight:800;color:var(--accent)}
-.stat-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-family:var(--font-mono)}
 .top-stations{display:flex;flex-direction:column;gap:6px}
 .top-station-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-main);border-radius:var(--card-radius);border:1px solid var(--panel-border);cursor:pointer;transition:.2s}
 .top-station-row:hover{border-color:var(--accent);transform:translateX(2px)}
@@ -228,8 +225,10 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .fav-mini .fav-mini-emoji{font-size:20px;flex-shrink:0}
 .fav-mini .fav-mini-name{font-size:13px;font-weight:600;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toastContainer{position:fixed;bottom:calc(140px + env(safe-area-inset-bottom,16px));right:20px;z-index:5000;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:calc(100% - 40px)}
-.toast{background:var(--panel-bg);border:2px solid var(--accent);color:var(--text-main);padding:12px 18px;border-radius:var(--card-radius);box-shadow:0 10px 30px rgba(0,0,0,.4),var(--glow);font-family:var(--font-body);font-size:14px;font-weight:600;transform:translateX(120%);opacity:0;transition:transform .3s ease,opacity .3s ease;max-width:320px}
+.toast{background:var(--panel-bg);border:2px solid var(--accent);color:var(--text-main);padding:12px 18px;border-radius:var(--card-radius);box-shadow:0 10px 30px rgba(0,0,0,.4),var(--glow);font-family:var(--font-body);font-size:14px;font-weight:600;transform:translateX(120%);opacity:0;transition:transform .3s ease,opacity .3s ease;max-width:330px}
 .toast.show{transform:translateX(0);opacity:1}
+.toast .t-act{margin-top:9px;background:linear-gradient(135deg,var(--accent),var(--gold));border:1px solid var(--gold);color:#fff;padding:6px 13px;border-radius:7px;font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.toast .t-act:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);transition:.2s;cursor:pointer}
 .lb-row:hover{border-color:var(--gold);transform:translateX(3px)}
 .lb-row.is-me{border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
@@ -244,25 +243,61 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .lb-row .lb-ach{font-family:var(--font-mono);font-size:12px;color:var(--accent);white-space:nowrap}
 .lb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;background:var(--accent);color:#fff;flex-shrink:0;overflow:hidden;line-height:1}
 .lb-avatar img{width:100%;height:100%;object-fit:cover}
-.admin-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.admin-hint{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-radius:var(--card-radius);border:1px solid var(--panel-border);background:var(--bg-main);font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:14px}
-.admin-hint b{color:var(--gold)}
-.role-select{background:var(--bg-main);border:1px solid var(--panel-border);color:var(--text-main);border-radius:5px;padding:5px 7px;font-family:var(--font-mono);font-size:10px;cursor:pointer;outline:none;transition:.15s}
+.admin-shell{display:flex;flex-direction:column;height:min(92vh,940px);max-height:92vh;max-width:1180px;overflow:hidden;padding:26px 26px 18px}
+.admin-shell h2{margin-bottom:12px;flex-shrink:0}
+.admin-me{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;border:1px solid var(--panel-border);border-radius:var(--card-radius);background:var(--bg-main);font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:11px;flex-shrink:0}
+.admin-me b{color:var(--gold)}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:11px;flex-shrink:0}
+.admin-stat{background:var(--bg-main);border:1px solid var(--panel-border);border-radius:var(--card-radius);padding:9px 6px;text-align:center}
+.admin-stat b{display:block;font-family:var(--font-title);font-size:19px;font-weight:800;line-height:1.1;color:var(--accent)}
+.admin-stat span{display:block;font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.7px;margin-top:3px;font-family:var(--font-mono)}
+.admin-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:9px;flex-shrink:0}
+.admin-search{position:relative;flex:1 1 250px;min-width:0;display:flex;align-items:center}
+.admin-search .ico{position:absolute;left:13px;color:var(--text-muted);font-size:13px;pointer-events:none}
+.admin-search input{width:100%;padding:11px 40px 11px 36px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);color:var(--text-main);font-family:var(--font-body);font-size:14px;outline:none;transition:.18s}
+.admin-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.16)}
+.admin-search .clr{position:absolute;right:9px;width:24px;height:24px;border:none;border-radius:50%;background:var(--panel-hover);color:var(--text-muted);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:11px;transition:.15s}
+.admin-search.has-value .clr{display:flex}
+.admin-search .clr:hover{background:var(--accent);color:#fff}
+.role-select{background:var(--bg-main);border:1px solid var(--panel-border);color:var(--text-main);border-radius:6px;padding:6px 8px;font-family:var(--font-mono);font-size:10.5px;cursor:pointer;outline:none;transition:.15s}
 .role-select:hover{border-color:var(--gold)}
 .role-select:focus{border-color:var(--accent)}
 .role-select.big{padding:10px 12px;font-size:12px;border-width:2px;border-radius:var(--card-radius)}
-.chk{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);cursor:pointer;user-select:none;white-space:nowrap;padding:0 4px}
+.admin-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;flex-shrink:0}
+.fchip{background:var(--bg-main);border:1px solid var(--panel-border);color:var(--text-muted);padding:6px 12px;border-radius:999px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:6px}
+.fchip:hover{border-color:var(--gold);color:var(--text-main);transform:translateY(-1px)}
+.fchip.on{background:linear-gradient(135deg,var(--accent),var(--gold));border-color:var(--gold);color:#fff;box-shadow:0 0 12px rgba(99,102,241,.25)}
+.fchip .cnt{opacity:.8;font-size:9.5px}
+.admin-toggles{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:9px;flex-shrink:0}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);cursor:pointer;user-select:none;white-space:nowrap}
 .chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid var(--panel-border);border-radius:5px;background:var(--bg-main);cursor:pointer;position:relative;transition:.15s;flex-shrink:0}
 .chk input:checked{background:linear-gradient(135deg,var(--accent),var(--gold));border-color:var(--gold)}
 .chk input:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
-.admin-table{width:100%;border-collapse:collapse;font-size:12px}
-.admin-table th{background:var(--bg-main);color:var(--gold);padding:8px 6px;text-align:left;border-bottom:2px solid var(--panel-border);font-family:var(--font-mono);font-weight:700;text-transform:uppercase;font-size:10px}
-.admin-table td{padding:8px 6px;border-bottom:1px solid var(--panel-border);color:var(--text-main);vertical-align:middle}
-.admin-table tr:hover td{background:var(--panel-hover)}
-.admin-user{display:flex;align-items:center;gap:7px;min-width:150px}
-.admin-user .lb-avatar{width:28px;height:28px;font-size:15px}
-.admin-btn{background:var(--accent);border:1px solid var(--gold);color:#fff;padding:4px 8px;font-size:11px;cursor:pointer;border-radius:4px;margin:1px;font-family:var(--font-mono);transition:.15s}
-.admin-btn:hover{background:var(--accent-hover)}
+.admin-found{font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;flex-shrink:0}
+.admin-found b{color:var(--gold)}
+.admin-bulk{display:none;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 12px;border:1px solid var(--gold);border-radius:var(--card-radius);background:linear-gradient(120deg,rgba(99,102,241,.16),rgba(251,191,36,.10));margin-bottom:9px;flex-shrink:0}
+.admin-bulk.on{display:flex}
+.admin-bulk .bcount{font-family:var(--font-title);font-weight:800;color:var(--gold);font-size:13px;margin-right:4px}
+.admin-list{flex:1 1 auto;min-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 7px 8px 2px}
+.au-card{display:grid;grid-template-columns:auto auto 1fr auto;gap:11px;align-items:center;padding:11px 13px;background:var(--bg-main);border:1px solid var(--panel-border);border-radius:var(--card-radius);transition:border-color .16s,transform .16s,box-shadow .16s}
+.au-card:hover{border-color:var(--gold);transform:translateX(2px)}
+.au-card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px rgba(99,102,241,.2)}
+.au-card.banned{opacity:.62}
+.au-card.me{border-left:3px solid var(--accent)}
+.au-pick{display:flex;align-items:center}
+.au-pick input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid var(--panel-border);border-radius:5px;background:var(--panel-bg);cursor:pointer;position:relative;transition:.15s}
+.au-pick input:checked{background:linear-gradient(135deg,var(--accent),var(--gold));border-color:var(--gold)}
+.au-pick input:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
+.au-av{width:42px;height:42px;font-size:22px}
+.au-main{min-width:0}
+.au-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:700;font-size:14.5px;color:var(--text-main)}
+.au-login{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.au-meta{display:flex;gap:11px;flex-wrap:wrap;margin-top:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted)}
+.au-meta .on{color:#2ecc71;font-weight:700}
+.au-meta .lock{color:var(--gold)}
+.au-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:340px}
+.admin-btn{background:var(--accent);border:1px solid var(--gold);color:#fff;padding:5px 9px;font-size:11px;cursor:pointer;border-radius:6px;font-family:var(--font-mono);transition:.15s;white-space:nowrap}
+.admin-btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
 .admin-btn.danger{background:#c0392b}
 .admin-btn.danger:hover{background:#e74c3c}
 .admin-btn.success{background:#27ae60}
@@ -271,7 +306,17 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .admin-btn.moder:hover{background:#9b59b6}
 .admin-btn.verify{background:linear-gradient(135deg,#38bdf8,#2563eb)}
 .admin-btn.verify:hover{background:linear-gradient(135deg,#7dd3fc,#3b82f6)}
-.admin-input{width:60px;padding:4px 6px;background:var(--bg-main);border:1px solid var(--panel-border);color:var(--text-main);border-radius:3px;font-size:11px;font-family:var(--font-mono)}
+.admin-btn.ghost{background:var(--panel-bg);color:var(--text-muted);border-color:var(--panel-border)}
+.admin-btn.ghost:hover{background:var(--panel-hover);color:var(--text-main)}
+mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52%);color:inherit;padding:0 1px;border-radius:2px}
+.admin-empty{padding:46px 20px;text-align:center;color:var(--text-muted)}
+.admin-empty .em{font-size:46px;display:block;margin-bottom:14px;opacity:.55}
+.admin-empty p{font-size:14px;line-height:1.6;margin-bottom:14px}
+.confirm-box{max-width:420px;text-align:center}
+.confirm-box .ci{font-size:40px;margin-bottom:12px;display:block}
+.confirm-box p{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:18px}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions button{margin:0}
 .loading{padding:30px;text-align:center;color:var(--text-muted);font-style:italic}
 .bm-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 22px;border-radius:var(--card-radius);border:2px solid var(--panel-border);background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.16),transparent 62%),linear-gradient(160deg,var(--panel-hover),var(--bg-main));overflow:hidden;margin-bottom:18px}
 .bm-hero::before{content:'';position:absolute;inset:-40% -10% auto -10%;height:200%;background:conic-gradient(from 0deg,transparent 0deg,rgba(251,191,36,.10) 40deg,transparent 90deg,rgba(99,102,241,.12) 180deg,transparent 260deg);animation:bmSpin 18s linear infinite;pointer-events:none}
@@ -302,6 +347,10 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .bm-done{margin-top:14px;width:100%;padding:13px;border-radius:var(--card-radius);cursor:pointer;font-family:var(--font-body);font-size:15px;font-weight:700;color:#1a1206;background:linear-gradient(135deg,#ffe9a8,var(--gold) 55%,var(--accent));border:2px solid var(--gold);box-shadow:0 0 18px rgba(251,191,36,.3);transition:.2s;display:flex;align-items:center;justify-content:center;gap:9px}
 .bm-done:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(251,191,36,.45)}
 .bm-installed{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:13px;border-radius:var(--card-radius);border:2px solid #2ecc71;background:rgba(46,204,113,.10);color:#2ecc71;font-weight:700;font-size:14px}
+@media (max-width:900px){
+.au-card{grid-template-columns:auto auto 1fr}
+.au-actions{grid-column:1/-1;max-width:none;justify-content:flex-start;padding-top:4px;border-top:1px dashed var(--panel-border);margin-top:2px}
+}
 @media (max-width:768px){
 body{padding:15px 15px 320px 15px;font-size:15px}
 header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;margin-bottom:15px}
@@ -335,19 +384,28 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .profile-header{flex-direction:column;text-align:center}
 .profile-chips,.name-line,.profile-status{justify-content:center}
 .achievements-grid{grid-template-columns:repeat(2,1fr)}
-.admin-table{font-size:11px}
-.admin-input{width:50px}
 .bm-star{width:72px;height:72px;font-size:34px}
 .bm-title{font-size:17px}
 .bm-key{min-width:44px;padding:9px 11px;font-size:13px}
 .avatar-upload{flex-direction:column;text-align:center}
 .lb-row{flex-wrap:wrap}
 .lb-row .lb-name{flex:1 1 100%;order:3}
+.settings-modal{padding:10px}
+.admin-shell{padding:20px 15px 14px;height:94vh;max-height:94vh}
+.admin-shell h2{font-size:19px;margin-bottom:10px}
+.admin-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+.admin-stat b{font-size:16px}
+.admin-stat span{font-size:8px;letter-spacing:.3px}
+.admin-toggles{gap:10px}
+.au-card{padding:10px;gap:9px}
+.au-av{width:36px;height:36px;font-size:19px}
+.au-name{font-size:13.5px}
 }
 @media (max-width:400px){
 .bp-ctrl-btn{width:36px;height:36px;font-size:.85rem}
 .bp-play-btn{width:48px;height:48px;font-size:1.05rem}
 .bp-volume{min-width:70px;max-width:120px}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -369,7 +427,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <button class="icon-btn" id="bookmarkBtn" title="Добавить страницу в закладки"><i class="fas fa-star"></i><span class="bm-hint"></span></button>
     <button class="icon-btn" id="shareBtn" title="Поделиться"><i class="fas fa-share-alt"></i></button>
     <button class="icon-btn" id="leaderboardBtn" title="Рейтинг"><i class="fas fa-trophy"></i></button>
-    <button class="icon-btn hidden" id="adminBtn" title="Админка"><i class="fas fa-shield-halved"></i></button>
+    <button class="icon-btn hidden" id="adminBtn" title="Админ-панель"><i class="fas fa-shield-halved"></i></button>
     <button class="icon-btn" id="settingsBtn" title="Настройки"><i class="fas fa-sliders-h"></i></button>
     <button class="icon-btn hide-in-standalone" id="fullscreenBtn" title="На весь экран"><i class="fas fa-expand"></i></button>
     <button class="icon-btn close-standalone-btn" title="Закрыть"><i class="fas fa-times"></i></button>
@@ -411,6 +469,18 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <input type="range" id="bpVolumeSlider" min="0" max="100" value="15">
   </div>
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
+</div>
+
+<div class="settings-modal" id="confirmModal">
+  <div class="settings-content confirm-box">
+    <span class="ci" id="confirmIcon">⚠️</span>
+    <h2 id="confirmTitle" style="margin-bottom:10px;">Подтвердите</h2>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn-secondary" id="confirmCancel" style="margin:0;">Отмена</button>
+      <button class="btn-danger" id="confirmOk" style="margin:0;">Подтвердить</button>
+    </div>
+  </div>
 </div>
 
 <div class="settings-modal" id="bookmarkModal">
@@ -490,9 +560,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
       <div class="profile-avatar" id="editAvatarPreview">🎧</div>
       <div style="flex:1;font-size:13px;color:var(--text-muted);">Выбери эмодзи — он сразу обновится в профиле. При регистрации аватар выдаётся случайно.</div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:12px;">
-      <button class="btn-secondary" id="randomAvatarBtn" style="margin:0;"><i class="fas fa-dice"></i> Случайный эмодзи</button>
-    </div>
+    <button class="btn-secondary" id="randomAvatarBtn" style="margin:0 0 12px;"><i class="fas fa-dice"></i> Случайный эмодзи</button>
     <div id="emojiPicker" class="emoji-picker"></div>
     <h3>Профиль</h3>
     <input type="text" id="editNickname" class="input-field" placeholder="Никнейм" maxlength="20">
@@ -523,21 +591,37 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 </div>
 
 <div class="settings-modal" id="adminModal">
-  <div class="settings-content" style="max-width:1200px;">
-    <button class="close-icon" data-close="adminModal"><i class="fas fa-shield-halved"></i> Админ-панель</h2>
+  <div class="settings-content admin-shell">
+    <button class="close-icon" data-close="adminModal"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-shield-halved"></i> Админ-панель</h2>
+    <div class="admin-me" id="adminMe"></div>
+    <div class="admin-stats" id="adminStats"></div>
     <div class="admin-toolbar">
-      <input type="text" id="adminSearch" class="input-field" placeholder="Поиск по нику / логину / email" style="flex:1;min-width:180px;margin:0;">
-      <select id="adminRoleFilter" class="role-select big">
-        <option value="all">Все роли</option>
-        <option value="user">Слушатели</option>
-        <option value="community">Комьюнити-менеджеры</option>
-        <option value="moderator">Модераторы</option>
-        <option value="admin">Администраторы</option>
+      <div class="admin-search" id="adminSearchWrap">
+        <i class="fas fa-search ico"></i>
+        <input type="text" id="adminSearch" placeholder="Поиск по нику, логину или email…" autocomplete="off" spellcheck="false">
+        <button class="clr" id="adminSearchClear" title="Очистить"><i class="fas fa-times"></i></button>
+      </div>
+      <select id="adminSort" class="role-select big" title="Сортировка">
+        <option value="time">Больше слушали</option>
+        <option value="role">По роли</option>
+        <option value="name">По нику А→Я</option>
+        <option value="new">Новые сначала</option>
+        <option value="ach">По достижениям</option>
+        <option value="online">Сначала в сети</option>
       </select>
-      <label class="chk"><input type="checkbox" id="adminVerifiedOnly"> только с галочкой</label>
-      <button class="btn-secondary" id="adminRefreshBtn" style="width:auto;margin:0;padding:10px 16px;"><i class="fas fa-refresh"></i> Обновить</button>
+      <button class="btn-secondary" id="adminRefreshBtn" style="width:auto;margin:0;padding:10px 15px;"><i class="fas fa-rotate"></i> Обновить</button>
     </div>
-    <div id="adminContent" class="loading">Загрузка...</div>
+    <div class="admin-filters" id="adminFilters"></div>
+    <div class="admin-toggles">
+      <label class="chk"><input type="checkbox" id="adminVerifiedOnly"> с галочкой</label>
+      <label class="chk"><input type="checkbox" id="adminOnlineOnly"> в сети</label>
+      <label class="chk"><input type="checkbox" id="adminBannedOnly"> забаненные</label>
+      <label class="chk"><input type="checkbox" id="adminSelectAll"> выбрать всех</label>
+    </div>
+    <div class="admin-found" id="adminFound"></div>
+    <div class="admin-bulk" id="adminBulk"></div>
+    <div class="admin-list" id="adminList"><div class="loading">Загрузка...</div></div>
   </div>
 </div>
 
@@ -618,8 +702,7 @@ else{btn.classList.add('hidden');btn.classList.remove('shield-visible');btn.styl
 };
 window.applyAdminShield=function(email){
 var e=(email||'').toLowerCase();
-var isMain=window.HATO_ADMIN_EMAILS.map(function(x){return x.toLowerCase();}).indexOf(e)!==-1;
-window.setStaffPanel(isMain);
+window.setStaffPanel(window.HATO_ADMIN_EMAILS.map(function(x){return x.toLowerCase();}).indexOf(e)!==-1);
 };
 })();
 </script>
@@ -892,31 +975,22 @@ var logo=s.logo||(NON_RR.indexOf(s.slug)===-1?LOGO_TEMPLATE.replace('{slug}',s.s
 return{id:s.slug,slug:s.slug,icon:s.icon,name:s.ru,genre:s.genre,stream:url,logo:logo};
 });
 
-var currentUser=null;
-var userProfile=null;
-var isAdmin=false;
-var isModerator=false;
-var isCommunity=false;
-var isStaff=false;
-var currentTheme='theme-space';
-var currentSearch='';
-var currentTab='all';
-var favorites=[];
-var activeStationId=null;
-var sessionSeconds=0;
-var sessionSwitches=0;
-var searchedThisSession=false;
+var currentUser=null,userProfile=null;
+var isAdmin=false,isModerator=false,isCommunity=false,isStaff=false;
+var currentTheme='theme-space',currentSearch='',currentTab='all';
+var favorites=[],activeStationId=null;
+var sessionSeconds=0,sessionSwitches=0,searchedThisSession=false;
 var audioCtx,audioSource,gainNode,eqFilters=[];
-var currentVolume=0.15;
-var isMuted=false;
-var webAudioDisabled=false;
-var sleepTimerEnd=null;
-var sleepInterval=null;
-var leaderboardUnsubscribe=null;
+var currentVolume=0.15,isMuted=false,webAudioDisabled=false;
+var sleepTimerEnd=null,sleepInterval=null;
+var leaderboardUnsubscribe=null,myPresenceTimer=null;
+var pageBookmarked=false,deferredInstall=null;
+
 var adminUsersCache={};
-var myPresenceTimer=null;
-var pageBookmarked=false;
-var deferredInstall=null;
+var adminQuery='',adminRoleFilter='all',adminSort='time';
+var adminVerifiedOnly=false,adminOnlineOnly=false,adminBannedOnly=false;
+var adminSelected={};
+var adminSearchTimer=null;
 
 var EQ_PRESETS={flat:[0,0,0],bass:[10,0,-2],vocal:[-3,5,2],rock:[5,-1,6],club:[6,2,4],pop:[-2,4,2]};
 var currentEqPreset='flat';
@@ -927,8 +1001,7 @@ if(t){currentTheme=t;document.body.className=t;document.documentElement.classNam
 var f=JSON.parse(localStorage.getItem('hato_favorites')||'[]');if(Array.isArray(f))favorites=f;
 var savedVol=localStorage.getItem('hato_volume');
 if(savedVol!==null){var v=parseFloat(savedVol);if(!isNaN(v)&&v>=0&&v<=1)currentVolume=v;}
-var savedMute=localStorage.getItem('hato_muted');
-if(savedMute==='true')isMuted=true;
+if(localStorage.getItem('hato_muted')==='true')isMuted=true;
 var savedEqPreset=localStorage.getItem('hato_eq_preset');
 if(savedEqPreset)currentEqPreset=savedEqPreset;
 pageBookmarked=localStorage.getItem('hato_page_bookmarked')==='true';
@@ -938,10 +1011,12 @@ function isImageData(v){return typeof v==='string'&&v.indexOf('data:image/')===0
 function isHttpImage(v){return typeof v==='string'&&v.indexOf('http')===0;}
 function isEmojiAvatar(v){return typeof v==='string'&&v.length>0&&!isImageData(v)&&!isHttpImage(v);}
 function randomEmoji(){return AVATAR_EMOJIS[Math.floor(Math.random()*AVATAR_EMOJIS.length)];}
+function escapeHtml(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').trim();}
 
 function roleKey(p){var r=((p&&p.role)||'user').toString().toLowerCase();return ROLES[r]?r:'user';}
-function roleChip(p,big){var k=roleKey(p);var r=ROLES[k];return '<span class="role-chip r-'+k+(big?' big':'')+'">'+r.icon+' '+r.label+'</span>';}
-function roleChipShort(p){var k=roleKey(p);if(k==='user')return '';var r=ROLES[k];return '<span class="role-chip r-'+k+'">'+r.icon+' '+r.short+'</span>';}
+function roleChip(p,big){var k=roleKey(p);return '<span class="role-chip r-'+k+(big?' big':'')+'">'+ROLES[k].icon+' '+ROLES[k].label+'</span>';}
+function roleChipShort(p){var k=roleKey(p);if(k==='user')return '';return '<span class="role-chip r-'+k+'">'+ROLES[k].icon+' '+ROLES[k].short+'</span>';}
 function verifiedBadge(p,size){
 if(!p||!p.verified)return '';
 var cls=size==='lg'?' lg':(size==='sm'?' sm':'');
@@ -960,52 +1035,90 @@ if(isAdmin)return 'Доступно всё: роли, галочки, бан, с
 if(isModerator)return 'Доступно: галочки, бан и сброс авы. Роли и удаление — только у администратора.';
 return 'Доступно: выдача галочек и сброс аватаров.';
 }
+function isOnlineUser(u){return Date.now()-((u&&u.lastSeen)||(u&&u.lastUpdated)||0)<300000;}
 
 function getPageUrl(){return BOOKMARK_URL;}
 function isMacLike(){return /Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||'');}
 function isMobileDevice(){return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));}
 function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));}
 
+function showToast(msg,action){
+var el=document.createElement('div');el.className='toast';
+var txt=document.createElement('div');txt.textContent=msg;el.appendChild(txt);
+var life=3500;
+if(action&&action.label&&typeof action.fn==='function'){
+life=7000;el.style.pointerEvents='auto';
+var b=document.createElement('button');b.className='t-act';
+b.innerHTML='<i class="fas fa-rotate-left"></i> '+escapeHtml(action.label);
+b.addEventListener('click',function(){
+el.classList.remove('show');setTimeout(function(){el.remove();},260);
+try{action.fn();}catch(e){showToast('❌ '+(e.message||'Ошибка'));}
+});
+el.appendChild(b);
+}
+document.getElementById('toastContainer').appendChild(el);
+setTimeout(function(){el.classList.add('show');},10);
+setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove();},300);},life);
+}
+
+function askConfirm(opts){
+return new Promise(function(resolve){
+var m=document.getElementById('confirmModal');
+document.getElementById('confirmIcon').textContent=opts.icon||'⚠️';
+document.getElementById('confirmTitle').textContent=opts.title||'Подтвердите действие';
+document.getElementById('confirmText').textContent=opts.text||'';
+var ok=document.getElementById('confirmOk'),no=document.getElementById('confirmCancel');
+ok.textContent=opts.ok||'Подтвердить';
+ok.className=opts.danger===false?'btn-primary':'btn-danger';
+ok.style.margin='0';no.style.margin='0';
+m.classList.add('active');
+function done(v){
+m.classList.remove('active');
+ok.removeEventListener('click',yes);no.removeEventListener('click',nope);
+m.removeEventListener('click',back);document.removeEventListener('keydown',esc,true);
+resolve(v);
+}
+function yes(){done(true);}
+function nope(){done(false);}
+function back(e){if(e.target===m)done(false);}
+function esc(e){if(e.key==='Escape'){e.stopPropagation();done(false);}}
+ok.addEventListener('click',yes);no.addEventListener('click',nope);
+m.addEventListener('click',back);document.addEventListener('keydown',esc,true);
+setTimeout(function(){ok.focus();},60);
+});
+}
+
 function updateBookmarkBtn(){
-var btn=document.getElementById('bookmarkBtn');
-if(!btn)return;
+var btn=document.getElementById('bookmarkBtn');if(!btn)return;
 btn.classList.toggle('bookmarked',pageBookmarked);
 btn.title=pageBookmarked?'Страница в закладках — открыть подсказку':'Добавить страницу в закладки';
 }
 
 function renderBookmarkModal(){
-var url=getPageUrl();
 document.getElementById('bmPageTitle').textContent=document.title||'HatoRadio';
-document.getElementById('bmUrlText').textContent=url;
+document.getElementById('bmUrlText').textContent=getPageUrl();
 var mobile=isMobileDevice();
 document.getElementById('bmDesktop').style.display=mobile?'none':'block';
 document.getElementById('bmMobile').style.display=mobile?'block':'none';
 document.getElementById('bmKeyMod').textContent=isMacLike()?'⌘':'Ctrl';
 document.getElementById('bmDesktopNote').textContent=isMacLike()
-?'Нажми ⌘ + D — Safari или Chrome откроет окно закладки. Проверь, что адрес совпадает с ссылкой выше, выбери папку и подтверди.'
-:'Нажми Ctrl + D — браузер откроет окно закладки. Проверь, что адрес совпадает с ссылкой выше, выбери папку и нажми «Готово».';
+?'Нажми ⌘ + D — Safari или Chrome откроет окно закладки. Проверь адрес, выбери папку и подтверди.'
+:'Нажми Ctrl + D — браузер откроет окно закладки. Проверь адрес, выбери папку и нажми «Готово».';
 document.getElementById('bmSub').textContent=pageBookmarked
 ?'Закладка отмечена как сохранённая. Ниже — способ добавить её повторно или на другом устройстве.'
 :'Сохрани страницу в закладки браузера — и радио всегда будет в одном клике.';
-var steps=document.getElementById('bmMobileSteps');
-steps.innerHTML='';
-var list;
-if(isIOS()){
-list=[
+var steps=document.getElementById('bmMobileSteps');steps.innerHTML='';
+var list=isIOS()?[
 'Нажми кнопку <b>Поделиться</b> <i class="fas fa-arrow-up-from-bracket"></i> внизу Safari.',
 'В списке выбери <b>«Добавить в закладки»</b> <i class="fas fa-book-bookmark"></i>.',
 'Или выбери <b>«На экран „Домой“»</b> <i class="fas fa-square-plus"></i> — появится иконка приложения.'
-];
-}else{
-list=[
+]:[
 'Открой меню браузера <b>⋮</b> в правом верхнем углу.',
 'Нажми на <b>звёздочку</b> <i class="fas fa-star"></i> — страница попадёт в закладки.',
 'Или выбери <b>«Установить приложение»</b> <i class="fas fa-download"></i> для ярлыка на рабочем столе.'
 ];
-}
 list.forEach(function(txt,i){
-var row=document.createElement('div');
-row.className='bm-step';
+var row=document.createElement('div');row.className='bm-step';
 row.innerHTML='<div class="bm-step-num">'+(i+1)+'</div><div class="bm-step-txt">'+txt+'</div>';
 steps.appendChild(row);
 });
@@ -1018,18 +1131,11 @@ document.getElementById('bmInstallBtn').style.display=deferredInstall?'block':'n
 function openBookmarkModal(){
 if(!pageBookmarked){
 try{
-if(window.external&&typeof window.external.AddFavorite==='function'){
-window.external.AddFavorite(getPageUrl(),document.title||'HatoRadio');
-markPageBookmarked(true);return;
-}
-if(window.sidebar&&typeof window.sidebar.addPanel==='function'){
-window.sidebar.addPanel(document.title||'HatoRadio',getPageUrl(),'');
-markPageBookmarked(true);return;
-}
+if(window.external&&typeof window.external.AddFavorite==='function'){window.external.AddFavorite(getPageUrl(),document.title||'HatoRadio');markPageBookmarked(true);return;}
+if(window.sidebar&&typeof window.sidebar.addPanel==='function'){window.sidebar.addPanel(document.title||'HatoRadio',getPageUrl(),'');markPageBookmarked(true);return;}
 }catch(e){}
 }
-renderBookmarkModal();
-openModal('bookmarkModal');
+renderBookmarkModal();openModal('bookmarkModal');
 }
 
 function markPageBookmarked(state){
@@ -1037,12 +1143,7 @@ pageBookmarked=!!state;
 try{localStorage.setItem('hato_page_bookmarked',pageBookmarked?'true':'false');}catch(e){}
 updateBookmarkBtn();
 var btn=document.getElementById('bookmarkBtn');
-if(pageBookmarked&&btn){
-btn.classList.remove('star-pop');
-void btn.offsetWidth;
-btn.classList.add('star-pop');
-setTimeout(function(){btn.classList.remove('star-pop');},600);
-}
+if(pageBookmarked&&btn){btn.classList.remove('star-pop');void btn.offsetWidth;btn.classList.add('star-pop');setTimeout(function(){btn.classList.remove('star-pop');},620);}
 renderBookmarkModal();
 }
 
@@ -1054,25 +1155,19 @@ navigator.clipboard.writeText(url).then(function(){showToast('🔗 Ссылка 
 }
 
 window.addEventListener('beforeinstallprompt',function(e){
-e.preventDefault();
-deferredInstall=e;
+e.preventDefault();deferredInstall=e;
 var b=document.getElementById('bmInstallBtn');
 if(b&&document.getElementById('bookmarkModal').classList.contains('active'))b.style.display='block';
 });
-
-window.addEventListener('appinstalled',function(){
-deferredInstall=null;
-markPageBookmarked(true);
-showToast('✅ HatoRadio установлен как приложение');
-});
+window.addEventListener('appinstalled',function(){deferredInstall=null;markPageBookmarked(true);showToast('✅ HatoRadio установлен как приложение');});
 
 function avatarHTML(p){
 var av=p.photoURL;
 var initial=(p.nickname||'?').charAt(0).toUpperCase();
 if(isImageData(av))return '<img src="'+av+'" alt="">';
 if(isHttpImage(av))return '<img src="'+av+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+initial+'\'">';
-if(av)return av;
-return initial;
+if(av)return escapeHtml(av);
+return escapeHtml(initial);
 }
 
 async function fileToAvatarDataUrl(file){
@@ -1093,8 +1188,7 @@ var canvas=document.createElement('canvas');
 canvas.width=AVATAR_SIZE;canvas.height=AVATAR_SIZE;
 var ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-var sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
-ctx.drawImage(img,sx,sy,side,side,0,0,AVATAR_SIZE,AVATAR_SIZE);
+ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,AVATAR_SIZE,AVATAR_SIZE);
 var out=canvas.toDataURL('image/webp',0.82);
 if(out.indexOf('data:image/webp')!==0)out=canvas.toDataURL('image/jpeg',0.82);
 if(out.length>AVATAR_MAX_CHARS)out=canvas.toDataURL('image/jpeg',0.6);
@@ -1106,9 +1200,7 @@ return out;
 function refreshAvatarUI(){
 if(!userProfile)return;
 var av=userProfile.photoURL||userProfile.lastEmoji||'🎧';
-var up=document.getElementById('uploadPreview');
-var ed=document.getElementById('editAvatarPreview');
-var rm=document.getElementById('removeAvatarBtn');
+var up=document.getElementById('uploadPreview'),ed=document.getElementById('editAvatarPreview'),rm=document.getElementById('removeAvatarBtn');
 if(isImageData(av)||isHttpImage(av)){
 if(up)up.innerHTML='<img src="'+av+'" alt="">';
 if(ed)ed.innerHTML='<img src="'+av+'" alt="">';
@@ -1126,9 +1218,9 @@ var btn=document.getElementById('pickAvatarBtn');
 try{
 if(btn){btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Обрабатываем...';}
 var dataUrl=await fileToAvatarDataUrl(file);
-var keepEmoji=isEmojiAvatar(userProfile.photoURL)?userProfile.photoURL:(userProfile.lastEmoji||randomEmoji());
-await window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),{photoURL:dataUrl,lastEmoji:keepEmoji});
-userProfile.photoURL=dataUrl;userProfile.lastEmoji=keepEmoji;
+var keep=isEmojiAvatar(userProfile.photoURL)?userProfile.photoURL:(userProfile.lastEmoji||randomEmoji());
+await window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),{photoURL:dataUrl,lastEmoji:keep});
+userProfile.photoURL=dataUrl;userProfile.lastEmoji=keep;
 refreshAvatarUI();updateUserBadge();renderEmojiPicker();
 showToast('✅ Аватар обновлён');
 }catch(e){showToast('❌ '+(e&&e.message?e.message:'Не удалось загрузить'));}
@@ -1147,30 +1239,19 @@ showToast('Фото убрано — вернулся эмодзи '+emoji);
 }
 
 (function bindAvatarUpload(){
-var pick=document.getElementById('pickAvatarBtn');
-var input=document.getElementById('avatarFile');
-var drop=document.getElementById('avatarDrop');
-var rm=document.getElementById('removeAvatarBtn');
-var rnd=document.getElementById('randomAvatarBtn');
+var pick=document.getElementById('pickAvatarBtn'),input=document.getElementById('avatarFile'),
+drop=document.getElementById('avatarDrop'),rm=document.getElementById('removeAvatarBtn'),rnd=document.getElementById('randomAvatarBtn');
 if(!pick||!input||!drop)return;
 pick.addEventListener('click',function(){input.click();});
-input.addEventListener('change',function(){
-if(input.files&&input.files[0])handleAvatarFile(input.files[0]);
-input.value='';
-});
+input.addEventListener('change',function(){if(input.files&&input.files[0])handleAvatarFile(input.files[0]);input.value='';});
 if(rm)rm.addEventListener('click',removeCustomAvatar);
 if(rnd)rnd.addEventListener('click',function(){
-var e=randomEmoji();
-var guard=0;
-while(userProfile&&e===userProfile.photoURL&&guard<8){e=randomEmoji();guard++;}
+var e=randomEmoji(),g=0;
+while(userProfile&&e===userProfile.photoURL&&g<8){e=randomEmoji();g++;}
 selectEmoji(e);
 });
-['dragenter','dragover'].forEach(function(ev){
-drop.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();drop.classList.add('over');});
-});
-['dragleave','dragend'].forEach(function(ev){
-drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});
-});
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();drop.classList.add('over');});});
+['dragleave','dragend'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
 drop.addEventListener('drop',function(e){
 e.preventDefault();e.stopPropagation();drop.classList.remove('over');
 var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
@@ -1179,13 +1260,18 @@ if(f)handleAvatarFile(f);
 })();
 
 function getLocalStats(){
+var empty={totalSeconds:0,perStation:{},perStationTime:{},uniqueStations:[],themesUsed:[],totalPlays:0,unlocked:[],eqUsed:false,eqPresetsUsed:[],hasShared:false,shareCount:0,sleepUsed:false,sleepCount:0,nightSeconds:0,dawnListened:false,searchedThisSession:false,activeDays:[]};
 try{
 var s=JSON.parse(localStorage.getItem('hato_stats')||'{}');
-return{totalSeconds:s.totalSeconds||0,perStation:s.perStation||{},perStationTime:s.perStationTime||{},uniqueStations:s.uniqueStations||[],themesUsed:s.themesUsed||[],totalPlays:s.totalPlays||0,unlocked:s.unlocked||[],eqUsed:s.eqUsed||false,eqPresetsUsed:s.eqPresetsUsed||[],hasShared:s.hasShared||false,shareCount:s.shareCount||0,sleepUsed:s.sleepUsed||false,sleepCount:s.sleepCount||0,nightSeconds:s.nightSeconds||0,dawnListened:s.dawnListened||false,searchedThisSession:s.searchedThisSession||false,activeDays:s.activeDays||[]};
-}catch(e){return{totalSeconds:0,perStation:{},perStationTime:{},uniqueStations:[],themesUsed:[],totalPlays:0,unlocked:[],eqUsed:false,eqPresetsUsed:[],hasShared:false,shareCount:0,sleepUsed:false,sleepCount:0,nightSeconds:0,dawnListened:false,searchedThisSession:false,activeDays:[]};}
+var o={};Object.keys(empty).forEach(function(k){o[k]=s[k]!==undefined?s[k]:empty[k];});
+return o;
+}catch(e){return empty;}
 }
 
-async function loadProfile(uid){try{var snap=await window.fbGet(window.fbRef(window.fbDb,'players/'+uid));return snap.val()||null;}catch(e){console.warn('loadProfile error:',e.message);return null;}}
+async function loadProfile(uid){
+try{var snap=await window.fbGet(window.fbRef(window.fbDb,'players/'+uid));return snap.val()||null;}
+catch(e){console.warn('loadProfile error:',e.message);return null;}
+}
 
 function isEmail(s){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);}
 function loginToEmail(login){return isEmail(login)?login:(login.toLowerCase().replace(/[^a-z0-9_.-]/g,'')+LOGIN_DOMAIN);}
@@ -1197,8 +1283,7 @@ var profile={
 email:user.email||'',
 login:realLogin||emailToLogin(user.email||''),
 nickname:realLogin||(user.email?user.email.split('@')[0].substring(0,20):'Слушатель'),
-bio:'',photoURL:em,lastEmoji:em,theme:currentTheme,
-verified:false,
+bio:'',photoURL:em,lastEmoji:em,theme:currentTheme,verified:false,
 favorites:favorites.slice(),registeredAt:Date.now(),isBanned:false,
 role:isMainAdminEmail(user.email)?'admin':'user',
 totalSeconds:localStats.totalSeconds||0,achievementsCount:(localStats.unlocked||[]).length,
@@ -1206,10 +1291,9 @@ totalPlays:localStats.totalPlays||0,uniqueStationsCount:(localStats.uniqueStatio
 favoritesCount:favorites.length,activeDaysCount:(localStats.activeDays||[]).length,
 unlocked:localStats.unlocked||[],perStation:localStats.perStation||{},
 perStationTime:localStats.perStationTime||{},
-lastUpdated:Date.now(),lastSeen:Date.now(),
-listeningTo:null
+lastUpdated:Date.now(),lastSeen:Date.now(),listeningTo:null
 };
-try{await window.fbSet(window.fbRef(window.fbDb,'players/'+user.uid),profile);}catch(e){console.error('createProfile error:',e.message,e);}
+try{await window.fbSet(window.fbRef(window.fbDb,'players/'+user.uid),profile);}catch(e){console.error('createProfile error:',e.message);}
 return profile;
 }
 
@@ -1233,8 +1317,7 @@ async function submitAuth(){
 var raw=document.getElementById('authLogin').value.trim();
 var password=document.getElementById('authPassword').value;
 var password2=document.getElementById('authPassword2').value;
-var errEl=document.getElementById('authError');
-var btn=document.getElementById('authSubmitBtn');
+var errEl=document.getElementById('authError'),btn=document.getElementById('authSubmitBtn');
 errEl.textContent='';
 if(!raw){errEl.textContent='Введите логин или email';return;}
 if(password.length<4){errEl.textContent='Пароль минимум 4 символа';return;}
@@ -1245,8 +1328,7 @@ btn.disabled=true;btn.textContent='Подождите...';
 try{
 if(window._authMode==='register'){
 var cred=await window.fbCreateUser(window.fbAuth,emailForAuth,password);
-var local=getLocalStats();
-await createProfile(cred.user,local,isEmail(raw)?raw.split('@')[0]:raw);
+await createProfile(cred.user,getLocalStats(),isEmail(raw)?raw.split('@')[0]:raw);
 }else{
 await window.fbSignIn(window.fbAuth,emailForAuth,password);
 }
@@ -1255,14 +1337,7 @@ document.getElementById('authPassword').value='';
 document.getElementById('authPassword2').value='';
 closeModal('authModal');
 }catch(err){
-var msgs={
-'auth/email-already-in-use':'Этот логин уже занят',
-'auth/user-not-found':'Пользователь не найден',
-'auth/wrong-password':'Неверный пароль',
-'auth/invalid-email':'Некорректный логин/email',
-'auth/weak-password':'Слабый пароль (от 4 символов)',
-'auth/too-many-requests':'Слишком много попыток'
-};
+var msgs={'auth/email-already-in-use':'Этот логин уже занят','auth/user-not-found':'Пользователь не найден','auth/wrong-password':'Неверный пароль','auth/invalid-email':'Некорректный логин/email','auth/weak-password':'Слабый пароль (от 4 символов)','auth/too-many-requests':'Слишком много попыток','auth/invalid-credential':'Неверный логин или пароль'};
 errEl.textContent=msgs[err.code]||err.message;
 }finally{
 btn.disabled=false;
@@ -1287,15 +1362,10 @@ try{await saveProfileField(currentUser.uid,'lastSeen',Date.now());await saveProf
 stopPresenceTimer();
 }
 await window.fbSignOut(window.fbAuth);
-closeModal('editProfileModal');
-closeModal('profileModal');
-closeModal('adminModal');
+closeModal('editProfileModal');closeModal('profileModal');closeModal('adminModal');
 showToast('👋 Вы вышли');
-}catch(e){
-showToast('❌ Ошибка выхода: '+e.message);
-}finally{
-if(btn){btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-out-alt"></i> Выйти из аккаунта';}
-}
+}catch(e){showToast('❌ Ошибка выхода: '+e.message);}
+finally{if(btn){btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-out-alt"></i> Выйти из аккаунта';}}
 }
 
 function startPresenceTimer(){
@@ -1303,50 +1373,38 @@ stopPresenceTimer();
 myPresenceTimer=setInterval(function(){
 if(!currentUser||!userProfile)return;
 var audio=document.getElementById('inlineAudio');
-var isPlaying=audio&&!audio.paused&&activeStationId;
-var updateData={lastSeen:Date.now(),lastUpdated:Date.now()};
-if(isPlaying){
-var st=STATIONS.find(function(x){return x.id===activeStationId;});
-updateData.listeningTo=st?st.name:null;
-}else{
-updateData.listeningTo=null;
-}
+var playing=audio&&!audio.paused&&activeStationId;
+var data={lastSeen:Date.now(),lastUpdated:Date.now()};
+if(playing){var st=STATIONS.find(function(x){return x.id===activeStationId;});data.listeningTo=st?st.name:null;}
+else{data.listeningTo=null;}
 try{
-window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),updateData);
-userProfile.lastSeen=Date.now();userProfile.lastUpdated=Date.now();userProfile.listeningTo=updateData.listeningTo;
+window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),data);
+userProfile.lastSeen=Date.now();userProfile.lastUpdated=Date.now();userProfile.listeningTo=data.listeningTo;
 }catch(_){}
 },15000);
 }
-
-function stopPresenceTimer(){
-if(myPresenceTimer){clearInterval(myPresenceTimer);myPresenceTimer=null;}
-}
+function stopPresenceTimer(){if(myPresenceTimer){clearInterval(myPresenceTimer);myPresenceTimer=null;}}
 
 window.addEventListener('auth-changed',async function(e){
 var user=e.detail;
-var authBtn=document.getElementById('authBtn');
-var userBadge=document.getElementById('userBadge');
-var logoutHeader=document.getElementById('logoutBtnHeader');
+var authBtn=document.getElementById('authBtn'),userBadge=document.getElementById('userBadge'),logoutHeader=document.getElementById('logoutBtnHeader');
 if(user){
 try{window.applyAdminShield(user.email);}catch(_){}
 try{
 currentUser=user;
 var profile=await loadProfile(user.uid);
-if(!profile){var local=getLocalStats();profile=await createProfile(user,local,emailToLogin(user.email||''));}
+if(!profile)profile=await createProfile(user,getLocalStats(),emailToLogin(user.email||''));
 userProfile=profile;
 if(!userProfile.role)userProfile.role='user';
 if(typeof userProfile.verified!=='boolean')userProfile.verified=false;
 if(!userProfile.lastEmoji)userProfile.lastEmoji=isEmojiAvatar(userProfile.photoURL)?userProfile.photoURL:randomEmoji();
-
 if(isMainAdminEmail(user.email)&&roleKey(userProfile)!=='admin'){
 try{await saveProfileField(user.uid,'role','admin');userProfile.role='admin';}catch(_){}
 }
 recomputePerms();
-
 if(profile.theme&&profile.theme!==currentTheme){
 currentTheme=profile.theme;
-document.body.className=profile.theme;
-document.documentElement.className=profile.theme;
+document.body.className=profile.theme;document.documentElement.className=profile.theme;
 try{localStorage.setItem('hato_theme',profile.theme);}catch(e){}
 document.querySelectorAll('.theme-btn').forEach(function(b){b.classList.remove('active');});
 }
@@ -1356,51 +1414,40 @@ try{localStorage.setItem('hato_favorites',JSON.stringify(favorites));}catch(e){}
 }else if(favorites.length>0){
 try{await saveProfileField(user.uid,'favorites',favorites);}catch(e){}
 }
-
 authBtn.classList.add('hidden');
 userBadge.classList.remove('hidden');
 logoutHeader.classList.remove('hidden');
-updateUserBadge();
-refreshAvatarUI();
+updateUserBadge();refreshAvatarUI();
 window.setStaffPanel(isStaff);
-
 try{
 if(userProfile.verified&&localStorage.getItem('hato_vseen_'+user.uid)!=='1'){
 showToast('✅ Ваш аккаунт верифицирован!');
 localStorage.setItem('hato_vseen_'+user.uid,'1');
 }
 }catch(_){}
-
-renderStations();
-doSync();
-startPresenceTimer();
+renderStations();doSync();startPresenceTimer();
 setTimeout(function(){checkAchievements();},500);
 }catch(err){
-console.error("Auth error:",err);
-if(isMainAdminEmail(user.email)){
-window.setStaffPanel(true);
-showToast('🛡 Админ (профиль не создан — проверьте правила Firebase)');
-}else{
-showToast("⚠️ Ошибка профиля.");
-await window.fbSignOut(window.fbAuth);
-}
+console.error('Auth error:',err);
+if(isMainAdminEmail(user.email)){window.setStaffPanel(true);showToast('🛡 Админ (профиль не создан — проверьте правила Firebase)');}
+else{showToast('⚠️ Ошибка профиля.');try{await window.fbSignOut(window.fbAuth);}catch(_){}}
 }
 }else{
 currentUser=null;userProfile=null;isAdmin=false;isModerator=false;isCommunity=false;isStaff=false;
+adminSelected={};
 stopPresenceTimer();
 authBtn.classList.remove('hidden');
 userBadge.classList.add('hidden');
 logoutHeader.classList.add('hidden');
 window.setStaffPanel(false);
+closeModal('adminModal');
 renderStations();
 }
 });
 
 function updateUserBadge(){
-var av=document.getElementById('userAvatar');
-var nm=document.getElementById('userName');
-var vf=document.getElementById('userVerified');
-var rc=document.getElementById('userRoleChip');
+var av=document.getElementById('userAvatar'),nm=document.getElementById('userName'),
+vf=document.getElementById('userVerified'),rc=document.getElementById('userRoleChip');
 if(!userProfile)return;
 nm.textContent=userProfile.nickname||userProfile.login||'Профиль';
 av.innerHTML=avatarHTML(userProfile);
@@ -1421,8 +1468,6 @@ totalPlays:userProfile.totalPlays||0,
 unlocked:userProfile.unlocked||[],
 activeDays:userProfile.activeDaysCount||0,
 favoritesCount:favorites.length,
-nightSeconds:userProfile.nightSeconds||0,
-dawnListened:userProfile.dawnListened||false,
 themesUsed:userProfile.themesUsed||local.themesUsed||[],
 eqUsed:userProfile.eqUsed||local.eqUsed||false,
 eqPresetsUsed:userProfile.eqPresetsUsed||local.eqPresetsUsed||[],
@@ -1484,25 +1529,12 @@ var ACHIEVEMENTS=[
 function checkAchievements(){
 if(!currentUser||!userProfile)return;
 var s=getStats();
-s.themesUsed=userProfile.themesUsed||JSON.parse(localStorage.getItem('hato_themes_used')||'[]');
-s.eqPresetsUsed=userProfile.eqPresetsUsed||[];
-s.eqUsed=userProfile.eqUsed||false;
-s.hasShared=userProfile.hasShared||false;
-s.shareCount=userProfile.shareCount||0;
-s.sleepUsed=userProfile.sleepUsed||false;
-s.sleepCount=userProfile.sleepCount||0;
-s.activeDays=userProfile.activeDaysCount||0;
-s.uniqueStations=Object.keys(userProfile.perStation||{});
-s.totalPlays=userProfile.totalPlays||0;
-s.totalSeconds=userProfile.totalSeconds||0;
-
 var unlocked={};
 (s.unlocked||[]).forEach(function(id){unlocked[id]=true;});
 var changed=false;
 ACHIEVEMENTS.forEach(function(a){
 if(!unlocked[a.id]&&a.check(s)){
-unlocked[a.id]=true;
-changed=true;
+unlocked[a.id]=true;changed=true;
 var t=ACH_NAMES[a.id]||['Достижение',''];
 showAchievementAlert(a.icon,t[0],t[1]);
 }
@@ -1519,11 +1551,7 @@ var el=document.createElement('div');
 el.className='toast';
 el.style.borderColor='var(--gold)';
 el.style.background='linear-gradient(135deg, var(--panel-bg), var(--panel-hover))';
-el.innerHTML='<div style="display:flex;align-items:center;gap:12px;">'
-+'<div style="font-size:32px;">'+icon+'</div>'
-+'<div><div style="font-weight:800;color:var(--gold);font-size:14px;">🏆 ДОСТИЖЕНИЕ!</div>'
-+'<div style="font-weight:700;">'+name+'</div>'
-+'<div style="font-size:11px;color:var(--text-muted);">'+desc+'</div></div></div>';
+el.innerHTML='<div style="display:flex;align-items:center;gap:12px;"><div style="font-size:32px;">'+icon+'</div><div><div style="font-weight:800;color:var(--gold);font-size:14px;">🏆 ДОСТИЖЕНИЕ!</div><div style="font-weight:700;">'+escapeHtml(name)+'</div><div style="font-size:11px;color:var(--text-muted);">'+escapeHtml(desc)+'</div></div></div>';
 document.getElementById('toastContainer').appendChild(el);
 setTimeout(function(){el.classList.add('show');},10);
 setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove();},300);},5000);
@@ -1541,9 +1569,9 @@ checkAchievements();doSync();
 function recordTime(seconds){
 if(!currentUser||!userProfile)return;
 try{
-var usedThemes=JSON.parse(localStorage.getItem('hato_themes_used')||'[]');
-if(usedThemes.indexOf(currentTheme)===-1){usedThemes.push(currentTheme);localStorage.setItem('hato_themes_used',JSON.stringify(usedThemes));}
-userProfile.themesUsed=usedThemes;
+var used=JSON.parse(localStorage.getItem('hato_themes_used')||'[]');
+if(used.indexOf(currentTheme)===-1){used.push(currentTheme);localStorage.setItem('hato_themes_used',JSON.stringify(used));}
+userProfile.themesUsed=used;
 }catch(e){}
 userProfile.totalSeconds=(userProfile.totalSeconds||0)+seconds;
 sessionSeconds+=seconds;
@@ -1560,7 +1588,7 @@ if(!userProfile._days[today]){userProfile._days[today]=true;userProfile.activeDa
 checkAchievements();doSync();
 }
 
-setInterval(function(){if(!document.getElementById('inlineAudio').paused&&activeStationId){recordTime(5);}},5000);
+setInterval(function(){var a=document.getElementById('inlineAudio');if(a&&!a.paused&&activeStationId)recordTime(5);},5000);
 
 var syncScheduled=false;
 function doSync(){
@@ -1568,7 +1596,7 @@ if(!currentUser||syncScheduled)return;syncScheduled=true;
 setTimeout(async function(){
 syncScheduled=false;if(!currentUser||!userProfile)return;
 try{
-var data={
+await window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),{
 totalSeconds:userProfile.totalSeconds||0,
 achievementsCount:userProfile.achievementsCount||0,
 totalPlays:userProfile.totalPlays||0,
@@ -1589,10 +1617,8 @@ hasShared:userProfile.hasShared||false,
 shareCount:userProfile.shareCount||0,
 sleepUsed:userProfile.sleepUsed||false,
 sleepCount:userProfile.sleepCount||0,
-lastUpdated:Date.now(),
-lastSeen:Date.now()
-};
-await window.fbUpdate(window.fbRef(window.fbDb,'players/'+currentUser.uid),data);
+lastUpdated:Date.now(),lastSeen:Date.now()
+});
 }catch(e){console.warn('Sync error',e);}
 },3000);
 }
@@ -1612,20 +1638,12 @@ document.getElementById('tab-fav').classList.toggle('active',tab==='favorites');
 renderStations();
 }
 
-function showToast(msg){
-var el=document.createElement('div');el.className='toast';el.textContent=msg;
-document.getElementById('toastContainer').appendChild(el);
-setTimeout(function(){el.classList.add('show');},10);
-setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove();},300);},3500);
-}
-
-function closeModal(id){document.getElementById(id).classList.remove('active');}
-function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){var m=document.getElementById(id);if(m)m.classList.remove('active');}
+function openModal(id){var m=document.getElementById(id);if(m)m.classList.add('active');}
 
 document.querySelectorAll('.settings-modal').forEach(function(modal){
-modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('active');}});
+modal.addEventListener('click',function(e){if(e.target===modal&&modal.id!=='confirmModal')modal.classList.remove('active');});
 });
-
 document.querySelectorAll('.close-icon').forEach(function(btn){
 btn.addEventListener('click',function(){var id=btn.getAttribute('data-close');if(id)closeModal(id);});
 });
@@ -1633,19 +1651,14 @@ btn.addEventListener('click',function(){var id=btn.getAttribute('data-close');if
 function renderStations(){
 var grid=document.getElementById('stationsGrid');
 grid.innerHTML='';
-if(currentTab==='all'){
-var q=currentSearch.toLowerCase().trim();
-var list=STATIONS;
-if(q)list=list.filter(function(s){return(s.name+' '+s.genre).toLowerCase().indexOf(q)!==-1;});
-if(list.length===0){grid.innerHTML='<div class="empty-message">Станции не найдены.</div>';return;}
-list.forEach(function(s){createStationCard(grid,s);});
-}else if(currentTab==='favorites'){
-var q2=currentSearch.toLowerCase().trim();
-var list2=STATIONS.filter(function(s){return favorites.indexOf(s.id)!==-1;});
-if(q2)list2=list2.filter(function(s){return(s.name+' '+s.genre).toLowerCase().indexOf(q2)!==-1;});
-if(list2.length===0){grid.innerHTML='<div class="empty-message">Нет избранных. Нажмите 🤍 на карточке.</div>';return;}
-list2.forEach(function(s){createStationCard(grid,s);});
+var q=norm(currentSearch);
+var list=currentTab==='favorites'?STATIONS.filter(function(s){return favorites.indexOf(s.id)!==-1;}):STATIONS;
+if(q)list=list.filter(function(s){return norm(s.name+' '+s.genre).indexOf(q)!==-1;});
+if(list.length===0){
+grid.innerHTML='<div class="empty-message">'+(currentTab==='favorites'?'Нет избранных. Нажмите 🤍 на карточке.':'Станции не найдены.')+'</div>';
+return;
 }
+list.forEach(function(s){createStationCard(grid,s);});
 }
 
 function createStationCard(parent,s){
@@ -1654,10 +1667,9 @@ card.className='card'+(activeStationId===s.id?' active':'');
 card.dataset.id=s.id;
 var isFav=favorites.indexOf(s.id)!==-1;
 var iconHTML=s.logo?'<div class="card-icon-wrap"><img src="'+s.logo+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=&quot;emoji&quot;>'+s.icon+'</span>\'"></div>':'<div class="card-icon-wrap"><span class="emoji">'+s.icon+'</span></div>';
-card.innerHTML='<button class="fav-btn '+(isFav?'active':'')+'" data-fav="'+s.id+'">'+(isFav?'❤️':'🤍')+'</button>'+iconHTML+'<div class="name">'+s.name+'</div><div style="font-size:10px;color:var(--text-muted);margin-top:4px;">'+s.genre+'</div>';
+card.innerHTML='<button class="fav-btn '+(isFav?'active':'')+'">'+(isFav?'❤️':'🤍')+'</button>'+iconHTML+'<div class="name">'+escapeHtml(s.name)+'</div><div style="font-size:10px;color:var(--text-muted);margin-top:4px;">'+escapeHtml(s.genre)+'</div>';
 card.addEventListener('click',function(){selectStation(s);});
-var favBtn=card.querySelector('.fav-btn');
-favBtn.addEventListener('click',function(ev){toggleFavorite(s.id,ev);});
+card.querySelector('.fav-btn').addEventListener('click',function(ev){toggleFavorite(s.id,ev);});
 parent.appendChild(card);
 }
 
@@ -1676,36 +1688,31 @@ var high=audioCtx.createBiquadFilter();high.type='highshelf';high.frequency.valu
 gainNode=audioCtx.createGain();gainNode.gain.value=currentVolume;
 audioSource.connect(low);low.connect(mid);mid.connect(high);high.connect(gainNode);gainNode.connect(audioCtx.destination);
 eqFilters=[low,mid,high];
-var savedLow=localStorage.getItem('hato_eq_low');
-var savedMid=localStorage.getItem('hato_eq_mid');
-var savedHigh=localStorage.getItem('hato_eq_high');
-if(savedLow!==null)eqFilters[0].gain.value=+savedLow;
-if(savedMid!==null)eqFilters[1].gain.value=+savedMid;
-if(savedHigh!==null)eqFilters[2].gain.value=+savedHigh;
+var l=localStorage.getItem('hato_eq_low'),m=localStorage.getItem('hato_eq_mid'),h=localStorage.getItem('hato_eq_high');
+if(l!==null)eqFilters[0].gain.value=+l;
+if(m!==null)eqFilters[1].gain.value=+m;
+if(h!==null)eqFilters[2].gain.value=+h;
 }catch(e){webAudioDisabled=true;try{document.getElementById('inlineAudio').removeAttribute('crossorigin');}catch(_){}}
 }
 
 function setVolume(v){
 currentVolume=v;
-var effectiveVolume=v*v;
-if(gainNode&&audioCtx){gainNode.gain.cancelScheduledValues(audioCtx.currentTime);gainNode.gain.setTargetAtTime(isMuted?0:effectiveVolume,audioCtx.currentTime,0.05);}
-else{document.getElementById('inlineAudio').volume=isMuted?0:effectiveVolume;}
+var eff=v*v;
+if(gainNode&&audioCtx){gainNode.gain.cancelScheduledValues(audioCtx.currentTime);gainNode.gain.setTargetAtTime(isMuted?0:eff,audioCtx.currentTime,0.05);}
+else{document.getElementById('inlineAudio').volume=isMuted?0:eff;}
 try{localStorage.setItem('hato_volume',v.toString());}catch(e){}
 }
 
 function playStation(s){
 var audio=document.getElementById('inlineAudio');
 audio.src=s.stream;
-var effectiveVolume=currentVolume*currentVolume;
-if(gainNode){gainNode.gain.setValueAtTime(isMuted?0:effectiveVolume,audioCtx.currentTime);}
-else{audio.volume=isMuted?0:effectiveVolume;}
+var eff=currentVolume*currentVolume;
+if(gainNode&&audioCtx){gainNode.gain.setValueAtTime(isMuted?0:eff,audioCtx.currentTime);}
+else{audio.volume=isMuted?0:eff;}
 audio.play().catch(function(e){console.warn('play failed',e);});
 if('mediaSession' in navigator){
 try{
-navigator.mediaSession.metadata=new MediaMetadata({
-title:s.name,artist:'HatoRadio',album:'HatoRadio',
-artwork:s.logo?[{src:s.logo,sizes:'256x256',type:'image/png'}]:[]
-});
+navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:'HatoRadio',album:'HatoRadio',artwork:s.logo?[{src:s.logo,sizes:'256x256',type:'image/png'}]:[]});
 }catch(e){}
 }
 }
@@ -1717,13 +1724,11 @@ if(audio.paused)audio.play().catch(function(){});else audio.pause();
 return;
 }
 ensureAudio();
-activeStationId=s.id;
-sessionSwitches++;
+activeStationId=s.id;sessionSwitches++;
 document.getElementById('bpStationName').textContent=s.name;
 document.getElementById('bottomPlayer').classList.remove('hidden');
 document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('active',c.dataset.id===s.id);});
-playStation(s);
-recordPlay(s.id);
+playStation(s);recordPlay(s.id);
 if(currentUser&&userProfile){
 saveProfileField(currentUser.uid,'listeningTo',s.name).catch(function(){});
 userProfile.listeningTo=s.name;
@@ -1735,41 +1740,38 @@ var s=STATIONS.find(function(st){return st.id===id;});
 if(s)selectStation(s);
 };
 
+function formatTime(sec){
+sec=Math.floor(sec||0);
+var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);
+if(h>0)return h+'ч '+m+'м';
+return m+'м '+(sec%60)+'с';
+}
+function formatLastSeen(ts){
+if(!ts)return 'давно';
+var d=Date.now()-ts;
+if(d<60000)return 'только что';
+if(d<3600000)return Math.floor(d/60000)+' мин назад';
+if(d<86400000)return Math.floor(d/3600000)+' ч назад';
+return Math.floor(d/86400000)+' дн назад';
+}
+
 function openLeaderboard(){
 openModal('leaderboardModal');
 var content=document.getElementById('leaderboardContent');
 content.innerHTML='<div class="loading">Загрузка...</div>';
 if(leaderboardUnsubscribe)leaderboardUnsubscribe();
-var playersRef=window.fbRef(window.fbDb,'players');
-var q=window.fbQuery(playersRef,window.fbOrderByChild('totalSeconds'),window.fbLimitToLast(50));
+var q=window.fbQuery(window.fbRef(window.fbDb,'players'),window.fbOrderByChild('totalSeconds'),window.fbLimitToLast(50));
 leaderboardUnsubscribe=window.fbOnValue(q,function(snap){
 var players=[];
 snap.forEach(function(c){var v=c.val();if((v.email||v.login)&&!v.isBanned)players.push(Object.assign({id:c.key},v));});
 players.reverse();
 renderLeaderboard(players);
-},function(err){content.innerHTML='<div class="loading" style="color:#ff6b6b;">Ошибка: '+err.message+'</div>';});
-}
-
-function formatTime(sec){
-sec=Math.floor(sec||0);
-var h=Math.floor(sec/3600);
-var m=Math.floor((sec%3600)/60);
-if(h>0)return h+'ч '+m+'м';
-return m+'м '+(sec%60)+'с';
-}
-
-function formatLastSeen(ts){
-if(!ts)return 'давно';
-var diff=Date.now()-ts;
-if(diff<60000)return 'только что';
-if(diff<3600000)return Math.floor(diff/60000)+' мин назад';
-if(diff<86400000)return Math.floor(diff/3600000)+' ч назад';
-return Math.floor(diff/86400000)+' дн назад';
+},function(err){content.innerHTML='<div class="loading" style="color:#ff6b6b;">Ошибка: '+escapeHtml(err.message)+'</div>';});
 }
 
 function renderLeaderboard(players){
 var content=document.getElementById('leaderboardContent');
-if(players.length===0){content.innerHTML='<div class="loading">Пока никого нет. Зарегистрируйтесь!</div>';return;}
+if(!players.length){content.innerHTML='<div class="loading">Пока никого нет. Зарегистрируйтесь!</div>';return;}
 var myUid=currentUser?currentUser.uid:null;
 var html='<div style="display:flex;flex-direction:column;gap:8px;">';
 players.forEach(function(p,i){
@@ -1777,91 +1779,59 @@ var rank=i+1;
 var medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank+'.';
 var isMe=p.id===myUid;
 var name=p.nickname||p.login||'Аноним';
-var lastSeen=p.lastSeen||p.lastUpdated||0;
-var isOnline=(Date.now()-lastSeen)<300000;
-var statusHtml='';
-if(isOnline){
-if(p.listeningTo){
-statusHtml='<span class="lb-status online"><span class="mini-dot"></span>'+escapeHtml(p.listeningTo)+'</span>';
-}else{
-statusHtml='<span class="lb-status online"><span class="mini-dot"></span>в сети</span>';
-}
-}else{
-statusHtml='<span class="lb-status">'+formatLastSeen(lastSeen)+'</span>';
-}
-html+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'">'+
-'<span class="lb-rank">'+medal+'</span>'+
-'<div class="lb-avatar">'+avatarHTML(p)+'</div>'+
-'<span class="lb-name"><span class="nm">'+escapeHtml(name)+(isMe?' (ты)':'')+'</span>'+verifiedBadge(p,'sm')+roleChipShort(p)+'</span>'+
-statusHtml+
-'<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span>'+
-'<span class="lb-ach">🏆 '+(p.achievementsCount||0)+'</span></div>';
+var online=isOnlineUser(p);
+var status=online
+?(p.listeningTo?'<span class="lb-status online"><span class="mini-dot"></span>'+escapeHtml(p.listeningTo)+'</span>':'<span class="lb-status online"><span class="mini-dot"></span>в сети</span>')
+:'<span class="lb-status">'+formatLastSeen(p.lastSeen||p.lastUpdated||0)+'</span>';
+html+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'"><span class="lb-rank">'+medal+'</span><div class="lb-avatar">'+avatarHTML(p)+'</div><span class="lb-name"><span class="nm">'+escapeHtml(name)+(isMe?' (ты)':'')+'</span>'+verifiedBadge(p,'sm')+roleChipShort(p)+'</span>'+status+'<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span><span class="lb-ach">🏆 '+(p.achievementsCount||0)+'</span></div>';
 });
 html+='</div>';
 content.innerHTML=html;
 content.querySelectorAll('.lb-row').forEach(function(row){
-row.addEventListener('click',function(){openProfileFromLeaderboard(row.getAttribute('data-uid'));});
+row.addEventListener('click',function(){
+var uid=row.getAttribute('data-uid');
+if(currentUser&&currentUser.uid===uid)openMyProfile();else openPublicProfile(uid);
+});
 });
 }
 
-function openProfileFromLeaderboard(uid){
-if(currentUser&&currentUser.uid===uid)openMyProfile();
-else openPublicProfile(uid);
-}
-
-function escapeHtml(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML;}
-
-function renderTopStations(perStationTime){
-var timeData=perStationTime||{};
-var entries=Object.keys(timeData).map(function(k){return{station:STATIONS.find(function(s){return s.id===k;}),sec:timeData[k]};})
+function renderTopStations(map){
+var data=map||{};
+var entries=Object.keys(data).map(function(k){return{station:STATIONS.find(function(s){return s.id===k;}),sec:data[k]};})
 .filter(function(e){return e.station&&e.sec>0;})
-.sort(function(a,b){return b.sec-a.sec;})
-.slice(0,5);
-if(entries.length===0)return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Пока не слушал(а) ни одной станции</div>';
+.sort(function(a,b){return b.sec-a.sec;}).slice(0,5);
+if(!entries.length)return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Пока не слушал(а) ни одной станции</div>';
 var html='<div class="top-stations">';
 entries.forEach(function(e,i){
 html+='<div class="top-station-row" data-station="'+e.station.id+'"><span class="rank">'+(i+1)+'</span><span class="name">'+escapeHtml(e.station.name)+'</span><span class="time">'+formatTime(e.sec)+'</span></div>';
 });
-html+='</div>';
-return html;
+return html+'</div>';
 }
 
-function renderFavoriteStats(favsArray){
-var list=favsArray||[];
-var stations=list.map(function(id){return STATIONS.find(function(s){return s.id===id;});}).filter(Boolean);
-if(stations.length===0)return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Избранных нет</div>';
+function renderFavoriteStats(arr){
+var stations=(arr||[]).map(function(id){return STATIONS.find(function(s){return s.id===id;});}).filter(Boolean);
+if(!stations.length)return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">Избранных нет</div>';
 var html='<div class="fav-mini-grid">';
 stations.slice(0,30).forEach(function(s){
 html+='<div class="fav-mini" data-station="'+s.id+'">';
 if(s.logo)html+='<img src="'+s.logo+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">';
-html+='<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span>';
-html+='<span class="fav-mini-name">'+escapeHtml(s.name)+'</span>';
-html+='</div>';
+html+='<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span><span class="fav-mini-name">'+escapeHtml(s.name)+'</span></div>';
 });
-html+='</div>';
-return html;
+return html+'</div>';
 }
 
 function bindStationClicks(container){
 container.querySelectorAll('[data-station]').forEach(function(el){
-el.addEventListener('click',function(){
-var id=el.getAttribute('data-station');
-window.selectStationById(id);
-});
+el.addEventListener('click',function(){window.selectStationById(el.getAttribute('data-station'));});
 });
 }
 
-function buildStatusHtml(profile){
-var now=Date.now();
-var lastSeen=profile.lastSeen||profile.lastUpdated||0;
-var isOnline=(now-lastSeen)<300000;
-if(isOnline){
-if(profile.listeningTo){
-return '<div class="profile-status online"><span class="status-dot"></span> В сети • Слушает: <span class="listening-info">'+escapeHtml(profile.listeningTo)+'</span></div>';
-}
+function buildStatusHtml(p){
+if(isOnlineUser(p)){
+if(p.listeningTo)return '<div class="profile-status online"><span class="status-dot"></span> В сети • Слушает: <span class="listening-info">'+escapeHtml(p.listeningTo)+'</span></div>';
 return '<div class="profile-status online"><span class="status-dot"></span> В сети</div>';
 }
-return '<div class="profile-status offline"><span class="status-dot"></span> Был(а) в сети '+formatLastSeen(lastSeen)+'</div>';
+return '<div class="profile-status offline"><span class="status-dot"></span> Был(а) в сети '+formatLastSeen(p.lastSeen||p.lastUpdated||0)+'</div>';
 }
 
 function profileStatsHtml(s,favCount){
@@ -1871,15 +1841,14 @@ return '<div class="profile-stats">'+
 '<div class="profile-stat"><div class="profile-stat-value">'+(s.totalPlays||0)+'</div><div class="profile-stat-label">Запусков</div></div>'+
 '<div class="profile-stat"><div class="profile-stat-value">'+favCount+'</div><div class="profile-stat-label">Избранных</div></div>'+
 '<div class="profile-stat"><div class="profile-stat-value">'+(s.activeDays||0)+'</div><div class="profile-stat-label">Дней с радио</div></div>'+
-'<div class="profile-stat"><div class="profile-stat-value">'+(s.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div>'+
-'</div>';
+'<div class="profile-stat"><div class="profile-stat-value">'+(s.achievementsCount||0)+'</div><div class="profile-stat-label">Достижений</div></div></div>';
 }
 
-function achievementsHtml(unlockedList){
+function achievementsHtml(list){
 return ACHIEVEMENTS.map(function(a){
-var unlocked=(unlockedList||[]).indexOf(a.id)!==-1;
+var un=(list||[]).indexOf(a.id)!==-1;
 var t=ACH_NAMES[a.id]||['',''];
-return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>';
+return '<div class="achievement '+(un?'unlocked':'locked')+'"><div class="ach-icon">'+(un?a.icon:'🔒')+'</div><div class="ach-name">'+t[0]+'</div><div class="ach-desc">'+t[1]+'</div></div>';
 }).join('');
 }
 
@@ -1888,33 +1857,29 @@ if(!currentUser){openModal('authModal');return;}
 openModal('profileModal');
 var content=document.getElementById('myProfileContent');
 content.innerHTML='<div class="loading">Загрузка...</div>';
-userProfile=await loadProfile(currentUser.uid);
-if(!userProfile){content.innerHTML='<div class="loading">Профиль не найден</div>';return;}
+var fresh=await loadProfile(currentUser.uid);
+if(!fresh){content.innerHTML='<div class="loading">Профиль не найден</div>';return;}
+userProfile=fresh;
 if(!userProfile.role)userProfile.role='user';
-recomputePerms();
-checkAchievements();
+recomputePerms();checkAchievements();
 var s=getStats();
-var statusHtml=buildStatusHtml(userProfile);
-var strip=userProfile.verified
-?'<div class="verify-strip ok">'+verifiedBadge(userProfile,'lg')+'<span>Аккаунт верифицирован — галочку выдала администрация проекта.</span></div>'
-:'<div class="verify-strip"><i class="fas fa-circle-info" style="color:var(--gold)"></i><span>Галочку верификации выдаёт администрация проекта. Слушай радио, будь активным в сообществе — и она появится рядом с ником.</span></div>';
-
+var strip=userProfile.verified?'<div class="verify-strip">'+verifiedBadge(userProfile,'lg')+'<span>Аккаунт верифицирован — галочку выдала администрация проекта.</span></div>':'';
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info">'+
 '<div class="name-line"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3>'+verifiedBadge(userProfile,'lg')+'</div>'+
 '<div class="profile-chips">'+roleChip(userProfile,true)+'</div>'+
-'<div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>'+statusHtml+
+'<div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>'+
+buildStatusHtml(userProfile)+
 (userProfile.bio?'<div class="profile-bio">'+escapeHtml(userProfile.bio)+'</div>':'')+'</div></div>'+
-strip+
-profileStatsHtml(s,favorites.length)+
+strip+profileStatsHtml(s,favorites.length)+
 '<button class="btn-primary" id="openEditBtn"><i class="fas fa-pen"></i> Редактировать профиль</button>'+
 '<h3>Топ станций по времени</h3>'+renderTopStations(userProfile.perStationTime)+
 '<h3>Мои избранные</h3>'+renderFavoriteStats(favorites)+
 '<h3>Достижения</h3><div class="achievements-grid">'+achievementsHtml(s.unlocked)+'</div>';
-
 document.getElementById('openEditBtn').addEventListener('click',openEditProfile);
 bindStationClicks(content);
 updateUserBadge();
+window.setStaffPanel(isStaff);
 }
 
 async function openPublicProfile(uid){
@@ -1924,32 +1889,23 @@ var content=document.getElementById('publicProfileContent');
 content.innerHTML='<div class="loading">Загрузка...</div>';
 var p=await loadProfile(uid);
 if(!p){content.innerHTML='<div class="loading">Профиль не найден</div>';return;}
-var statusHtml=buildStatusHtml(p);
-var strip=p.verified?'<div class="verify-strip ok">'+verifiedBadge(p,'lg')+'<span>Верифицированный аккаунт — подтверждён администрацией.</span></div>':'';
-var ps={
-totalSeconds:p.totalSeconds||0,
-uniqueStations:Object.keys(p.perStation||{}),
-totalPlays:p.totalPlays||0,
-activeDays:p.activeDaysCount||0,
-achievementsCount:p.achievementsCount||0
-};
-
+var strip=p.verified?'<div class="verify-strip">'+verifiedBadge(p,'lg')+'<span>Верифицированный аккаунт — подтверждён администрацией.</span></div>':'';
+var ps={totalSeconds:p.totalSeconds||0,uniqueStations:Object.keys(p.perStation||{}),totalPlays:p.totalPlays||0,activeDays:p.activeDaysCount||0,achievementsCount:p.achievementsCount||0};
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info">'+
 '<div class="name-line"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+verifiedBadge(p,'lg')+'</div>'+
-'<div class="profile-chips">'+roleChip(p,true)+'</div>'+statusHtml+
+'<div class="profile-chips">'+roleChip(p,true)+'</div>'+buildStatusHtml(p)+
 (p.bio?'<div class="profile-bio">'+escapeHtml(p.bio)+'</div>':'')+'</div></div>'+
-strip+
-profileStatsHtml(ps,p.favoritesCount||0)+
+strip+profileStatsHtml(ps,p.favoritesCount||0)+
 '<h3>Топ станций по времени</h3>'+renderTopStations(p.perStationTime)+
 '<h3>Избранные станции</h3>'+renderFavoriteStats(p.favorites)+
 '<h3>Достижения</h3><div class="achievements-grid">'+achievementsHtml(p.unlocked)+'</div>';
-
 bindStationClicks(content);
 }
 
 function renderEmojiPicker(){
-var picker=document.getElementById('emojiPicker');if(!picker)return;picker.innerHTML='';
+var picker=document.getElementById('emojiPicker');if(!picker)return;
+picker.innerHTML='';
 var current=userProfile&&isEmojiAvatar(userProfile.photoURL)?userProfile.photoURL:null;
 AVATAR_EMOJIS.forEach(function(emoji){
 var btn=document.createElement('button');btn.type='button';btn.textContent=emoji;
@@ -1970,11 +1926,12 @@ showToast('✅ Аватар: '+emoji);
 }
 
 function openEditProfile(){
-closeModal('profileModal');if(!currentUser||!userProfile)return;
+closeModal('profileModal');
+if(!currentUser||!userProfile)return;
 document.getElementById('editNickname').value=userProfile.nickname||'';
 document.getElementById('editBio').value=userProfile.bio||'';
-refreshAvatarUI();
-renderEmojiPicker();openModal('editProfileModal');
+refreshAvatarUI();renderEmojiPicker();
+openModal('editProfileModal');
 }
 
 async function saveProfileChanges(){
@@ -1994,127 +1951,256 @@ async function changePassword(){
 var np=document.getElementById('newPassword').value;
 if(np.length<4){showToast('⚠️ Минимум 4 символа');return;}
 try{await window.fbUpdatePassword(currentUser,np);document.getElementById('newPassword').value='';showToast('✅ Пароль обновлён');}
-catch(e){if(e.code==='auth/requires-recent-login')showToast('⚠️ Войдите заново и повторите');else showToast('❌ '+e.message);}
+catch(e){showToast(e.code==='auth/requires-recent-login'?'⚠️ Войдите заново и повторите':'❌ '+e.message);}
+}
+
+function highlight(text,q){
+var s=String(text==null?'':text);
+if(!q)return escapeHtml(s);
+var low=norm(s),nq=norm(q),idx=low.indexOf(nq);
+if(idx===-1||!nq)return escapeHtml(s);
+return escapeHtml(s.slice(0,idx))+'<mark class="hl">'+escapeHtml(s.slice(idx,idx+nq.length))+'</mark>'+escapeHtml(s.slice(idx+nq.length));
+}
+
+function adminAllUsers(){
+return Object.keys(adminUsersCache).map(function(k){return{uid:k,u:adminUsersCache[k]};})
+.filter(function(x){return x.u&&(x.u.email||x.u.login);});
+}
+
+function adminFiltered(){
+var q=norm(adminQuery);
+var list=adminAllUsers().filter(function(x){
+var u=x.u;
+if(adminRoleFilter!=='all'&&roleKey(u)!==adminRoleFilter)return false;
+if(adminVerifiedOnly&&!u.verified)return false;
+if(adminOnlineOnly&&!isOnlineUser(u))return false;
+if(adminBannedOnly&&!u.isBanned)return false;
+if(!q)return true;
+return norm(u.nickname).indexOf(q)!==-1||norm(u.login).indexOf(q)!==-1||norm(u.email).indexOf(q)!==-1||norm(x.uid).indexOf(q)!==-1;
+});
+list.sort(function(a,b){
+var ua=a.u,ub=b.u;
+if(adminSort==='name')return norm(ua.nickname||ua.login).localeCompare(norm(ub.nickname||ub.login),'ru');
+if(adminSort==='new')return (ub.registeredAt||0)-(ua.registeredAt||0);
+if(adminSort==='ach')return (ub.achievementsCount||0)-(ua.achievementsCount||0);
+if(adminSort==='role'){
+var d=ROLES[roleKey(ub)].rank-ROLES[roleKey(ua)].rank;
+if(d)return d;
+return (ub.totalSeconds||0)-(ua.totalSeconds||0);
+}
+if(adminSort==='online'){
+var oa=isOnlineUser(ua)?1:0,ob=isOnlineUser(ub)?1:0;
+if(oa!==ob)return ob-oa;
+return (ub.lastSeen||0)-(ua.lastSeen||0);
+}
+return (ub.totalSeconds||0)-(ua.totalSeconds||0);
+});
+return list;
+}
+
+function renderAdminMe(){
+var k=roleKey(userProfile);
+document.getElementById('adminMe').innerHTML=
+'<span style="font-size:17px">'+ROLES[k].icon+'</span><span>Вы вошли как <b>'+ROLES[k].label+'</b>. '+permText()+'</span>';
+}
+
+function renderAdminStats(){
+var all=adminAllUsers();
+var ver=0,team=0,on=0,ban=0;
+all.forEach(function(x){
+if(x.u.verified)ver++;
+if(roleKey(x.u)!=='user')team++;
+if(isOnlineUser(x.u))on++;
+if(x.u.isBanned)ban++;
+});
+document.getElementById('adminStats').innerHTML=
+'<div class="admin-stat"><b>'+all.length+'</b><span>Всего</span></div>'+
+'<div class="admin-stat"><b style="color:#38bdf8">'+ver+'</b><span>С галочкой</span></div>'+
+'<div class="admin-stat"><b style="color:#c084fc">'+team+'</b><span>Команда</span></div>'+
+'<div class="admin-stat"><b style="color:#2ecc71">'+on+'</b><span>В сети</span></div>'+
+'<div class="admin-stat"><b style="color:#fb7185">'+ban+'</b><span>В бане</span></div>';
+}
+
+function renderAdminFilters(){
+var all=adminAllUsers();
+var counts={all:all.length,user:0,community:0,moderator:0,admin:0};
+all.forEach(function(x){counts[roleKey(x.u)]++;});
+var box=document.getElementById('adminFilters');
+var defs=[{k:'all',icon:'🌍',label:'Все'}].concat(ROLE_ORDER.map(function(r){return{k:r,icon:ROLES[r].icon,label:ROLES[r].short};}));
+box.innerHTML=defs.map(function(d){
+return '<button class="fchip'+(adminRoleFilter===d.k?' on':'')+'" data-role-filter="'+d.k+'">'+d.icon+' '+d.label+' <span class="cnt">'+counts[d.k]+'</span></button>';
+}).join('');
+box.querySelectorAll('[data-role-filter]').forEach(function(b){
+b.addEventListener('click',function(){adminRoleFilter=b.getAttribute('data-role-filter');renderAdminFilters();renderAdminList();});
+});
+}
+
+function renderAdminBulk(){
+var box=document.getElementById('adminBulk');
+var uids=Object.keys(adminSelected).filter(function(u){return adminUsersCache[u];});
+if(!uids.length){box.classList.remove('on');box.innerHTML='';syncSelectAllBox();return;}
+box.classList.add('on');
+var html='<span class="bcount">Выбрано: '+uids.length+'</span>';
+html+='<button class="admin-btn verify" data-bulk="verify-on">✓ Выдать галочку</button>';
+html+='<button class="admin-btn moder" data-bulk="verify-off">Снять галочку</button>';
+if(isModerator){
+html+='<button class="admin-btn danger" data-bulk="ban">Забанить</button>';
+html+='<button class="admin-btn success" data-bulk="unban">Разбанить</button>';
+}
+html+='<button class="admin-btn ghost" data-bulk="ava">Сбросить авы</button>';
+html+='<button class="admin-btn ghost" data-bulk="clear">Снять выделение</button>';
+box.innerHTML=html;
+box.querySelectorAll('[data-bulk]').forEach(function(b){
+b.addEventListener('click',function(){handleBulk(b.getAttribute('data-bulk'));});
+});
+syncSelectAllBox();
+}
+
+function syncSelectAllBox(){
+var list=adminFiltered();
+var box=document.getElementById('adminSelectAll');
+if(!box)return;
+var sel=list.filter(function(x){return adminSelected[x.uid];}).length;
+box.checked=list.length>0&&sel===list.length;
+box.indeterminate=sel>0&&sel<list.length;
+}
+
+function renderAdminList(){
+var listBox=document.getElementById('adminList');
+var scroll=listBox.scrollTop;
+var list=adminFiltered();
+var total=adminAllUsers().length;
+document.getElementById('adminFound').innerHTML='Показано <b>'+list.length+'</b> из <b>'+total+'</b>'+(adminQuery?' • запрос: «'+escapeHtml(adminQuery)+'»':'');
+if(!list.length){
+listBox.innerHTML='<div class="admin-empty"><span class="em">🔍</span><p>Никого не нашли по текущим фильтрам.<br>Попробуй другой запрос или сбрось фильтры.</p><button class="btn-secondary" id="adminResetFilters" style="max-width:260px;margin:0 auto;">Сбросить фильтры</button></div>';
+var rf=document.getElementById('adminResetFilters');
+if(rf)rf.addEventListener('click',resetAdminFilters);
+syncSelectAllBox();
+return;
+}
+var html='';
+list.forEach(function(x){
+var uid=x.uid,u=x.u;
+var k=roleKey(u);
+var locked=isMainAdminEmail(u.email);
+var me=currentUser&&currentUser.uid===uid;
+var online=isOnlineUser(u);
+var sel=!!adminSelected[uid];
+var roleCtl;
+if(isAdmin&&!locked){
+roleCtl='<select class="role-select" data-role-uid="'+uid+'">'+ROLE_ORDER.map(function(rk){
+return '<option value="'+rk+'"'+(rk===k?' selected':'')+'>'+ROLES[rk].icon+' '+ROLES[rk].short+'</option>';
+}).join('')+'</select>';
+}else{
+roleCtl='<button class="admin-btn ghost" data-open-uid="'+uid+'" title="Открыть профиль">'+ROLES[k].icon+' '+ROLES[k].short+'</button>';
+}
+var actions=roleCtl;
+actions+='<button class="admin-btn '+(u.verified?'moder':'verify')+'" data-ver-uid="'+uid+'" data-ver="'+(!u.verified)+'">'+(u.verified?'Снять ✓':'✓ Галочка')+'</button>';
+if(isImageData(u.photoURL))actions+='<button class="admin-btn moder" data-ava-uid="'+uid+'">Сброс авы</button>';
+if(isModerator&&!locked)actions+='<button class="admin-btn '+(u.isBanned?'success':'danger')+'" data-ban-uid="'+uid+'" data-ban="'+(!u.isBanned)+'">'+(u.isBanned?'Разбанить':'Забанить')+'</button>';
+if(isAdmin&&!locked)actions+='<button class="admin-btn danger" data-del-uid="'+uid+'">Удалить</button>';
+html+='<div class="au-card'+(sel?' sel':'')+(u.isBanned?' banned':'')+(me?' me':'')+'" data-card="'+uid+'">'+
+'<label class="au-pick"><input type="checkbox" data-pick="'+uid+'"'+(sel?' checked':'')+'></label>'+
+'<div class="lb-avatar au-av">'+avatarHTML(u)+'</div>'+
+'<div class="au-main">'+
+'<div class="au-name"><span>'+highlight(u.nickname||u.login||'—',adminQuery)+'</span>'+verifiedBadge(u,'sm')+roleChipShort(u)+(me?' <span style="font-size:10px;color:var(--accent);font-family:var(--font-mono)">ЭТО ВЫ</span>':'')+(locked?' <span class="lock" title="Главный админ — защищён">🔒</span>':'')+'</div>'+
+'<div class="au-login">'+highlight(u.email||u.login||'—',adminQuery)+'</div>'+
+'<div class="au-meta">'+
+'<span>⏱ '+formatTime(u.totalSeconds||0)+'</span>'+
+'<span>🏆 '+(u.achievementsCount||0)+'</span>'+
+'<span>📻 '+Object.keys(u.perStation||{}).length+'</span>'+
+'<span>💖 '+(u.favoritesCount||0)+'</span>'+
+'<span class="'+(online?'on':'')+'">'+(online?'● в сети':'был '+formatLastSeen(u.lastSeen||u.lastUpdated||0))+'</span>'+
+(u.isBanned?'<span style="color:#fb7185">🚫 в бане</span>':'')+
+'</div></div>'+
+'<div class="au-actions">'+actions+'</div></div>';
+});
+listBox.innerHTML=html;
+listBox.scrollTop=scroll;
+
+listBox.querySelectorAll('[data-pick]').forEach(function(cb){
+cb.addEventListener('change',function(){
+var uid=cb.getAttribute('data-pick');
+if(cb.checked)adminSelected[uid]=true;else delete adminSelected[uid];
+var card=listBox.querySelector('[data-card="'+uid+'"]');
+if(card)card.classList.toggle('sel',cb.checked);
+renderAdminBulk();
+});
+});
+listBox.querySelectorAll('[data-role-uid]').forEach(function(s){
+s.addEventListener('change',function(){adminSetRole(s.getAttribute('data-role-uid'),s.value);});
+});
+listBox.querySelectorAll('[data-ver-uid]').forEach(function(b){
+b.addEventListener('click',function(){adminToggleVerified(b.getAttribute('data-ver-uid'),b.getAttribute('data-ver')==='true');});
+});
+listBox.querySelectorAll('[data-ban-uid]').forEach(function(b){
+b.addEventListener('click',function(){adminToggleBan(b.getAttribute('data-ban-uid'),b.getAttribute('data-ban')==='true');});
+});
+listBox.querySelectorAll('[data-ava-uid]').forEach(function(b){
+b.addEventListener('click',function(){adminResetAvatar(b.getAttribute('data-ava-uid'));});
+});
+listBox.querySelectorAll('[data-del-uid]').forEach(function(b){
+b.addEventListener('click',function(){adminDeleteUser(b.getAttribute('data-del-uid'));});
+});
+listBox.querySelectorAll('[data-open-uid]').forEach(function(b){
+b.addEventListener('click',function(){
+var uid=b.getAttribute('data-open-uid');
+if(currentUser&&uid===currentUser.uid)openMyProfile();else openPublicProfile(uid);
+});
+});
+syncSelectAllBox();
+}
+
+function renderAdminAll(){
+renderAdminMe();renderAdminStats();renderAdminFilters();renderAdminBulk();renderAdminList();
+}
+
+function resetAdminFilters(){
+adminQuery='';adminRoleFilter='all';adminVerifiedOnly=false;adminOnlineOnly=false;adminBannedOnly=false;
+var si=document.getElementById('adminSearch');si.value='';
+document.getElementById('adminSearchWrap').classList.remove('has-value');
+document.getElementById('adminVerifiedOnly').checked=false;
+document.getElementById('adminOnlineOnly').checked=false;
+document.getElementById('adminBannedOnly').checked=false;
+renderAdminFilters();renderAdminList();renderAdminBulk();
+si.focus();
 }
 
 async function openAdmin(){
 if(!isStaff){showToast('⛔ Нет доступа');return;}
-openModal('adminModal');await loadAdminUsers();
+openModal('adminModal');
+await loadAdminUsers();
 }
 
 async function loadAdminUsers(){
-var content=document.getElementById('adminContent');content.innerHTML='<div class="loading">Загрузка...</div>';
+var listBox=document.getElementById('adminList');
+listBox.innerHTML='<div class="loading">Загрузка списка…</div>';
+renderAdminMe();
 try{
 var snap=await window.fbGet(window.fbRef(window.fbDb,'players'));
 adminUsersCache=snap.val()||{};
-renderAdminTable();
-}catch(e){content.innerHTML='<div class="loading" style="color:#ff6b6b;">'+e.message+'</div>';}
+Object.keys(adminSelected).forEach(function(u){if(!adminUsersCache[u])delete adminSelected[u];});
+renderAdminAll();
+}catch(e){
+listBox.innerHTML='<div class="admin-empty"><span class="em">⚠️</span><p>Не удалось загрузить пользователей.<br>'+escapeHtml(e.message)+'</p></div>';
 }
-
-function renderAdminTable(){
-var content=document.getElementById('adminContent');
-var q=(document.getElementById('adminSearch').value||'').toLowerCase();
-var rf=document.getElementById('adminRoleFilter').value;
-var vo=document.getElementById('adminVerifiedOnly').checked;
-var keys=Object.keys(adminUsersCache);
-var total=0,verified=0,staffCount=0,online=0;
-keys.forEach(function(k){
-var u=adminUsersCache[k];
-if(!(u.email||u.login))return;
-total++;
-if(u.verified)verified++;
-if(roleKey(u)!=='user')staffCount++;
-if(Date.now()-(u.lastSeen||u.lastUpdated||0)<300000)online++;
-});
-var head='<div class="stats-summary">'+
-'<div class="stat-card"><div class="stat-value">'+total+'</div><div class="stat-label">Всего</div></div>'+
-'<div class="stat-card"><div class="stat-value" style="color:#38bdf8">'+verified+'</div><div class="stat-label">С галочкой</div></div>'+
-'<div class="stat-card"><div class="stat-value" style="color:#c084fc">'+staffCount+'</div><div class="stat-label">Команда</div></div>'+
-'<div class="stat-card"><div class="stat-value" style="color:#2ecc71">'+online+'</div><div class="stat-label">В сети</div></div>'+
-'</div>'+
-'<div class="admin-hint">'+ROLES[roleKey(userProfile)].icon+'<span>Вы вошли как <b>'+ROLES[roleKey(userProfile)].label+'</b>. '+permText()+'</span></div>';
-
-var all=keys.map(function(k){return[k,adminUsersCache[k]];}).filter(function(arr){
-var u=arr[1];
-if(!(u.email||u.login))return false;
-if(rf!=='all'&&roleKey(u)!==rf)return false;
-if(vo&&!u.verified)return false;
-if(!q)return true;
-return(u.nickname||'').toLowerCase().indexOf(q)!==-1||(u.login||'').toLowerCase().indexOf(q)!==-1||(u.email||'').toLowerCase().indexOf(q)!==-1;
-});
-all.sort(function(a,b){
-var ra=ROLES[roleKey(a[1])].rank,rb=ROLES[roleKey(b[1])].rank;
-if(ra!==rb)return rb-ra;
-return (b[1].totalSeconds||0)-(a[1].totalSeconds||0);
-});
-if(all.length===0){content.innerHTML=head+'<div class="loading">Никого не найдено</div>';return;}
-
-var headers=["Пользователь","Логин/Email","Роль","Часы","Ачивки","Статус","Действия"];
-var html='<div style="overflow-x:auto;"><table class="admin-table"><thead><tr>';
-headers.forEach(function(h){html+='<th>'+h+'</th>';});
-html+='</tr></thead><tbody>';
-all.forEach(function(arr){
-var uid=arr[0];var u=arr[1];
-var isBanned=!!u.isBanned;
-var k=roleKey(u);
-var locked=isMainAdminEmail(u.email);
-var roleCell;
-if(isAdmin&&!locked){
-roleCell='<select class="role-select" data-role-uid="'+uid+'">';
-ROLE_ORDER.forEach(function(rk){
-roleCell+='<option value="'+rk+'"'+(rk===k?' selected':'')+'>'+ROLES[rk].icon+' '+ROLES[rk].short+'</option>';
-});
-roleCell+='</select>';
-}else{
-roleCell=roleChip(u)+(locked?' <span title="Главный админ" style="font-size:11px">🔒</span>':'');
-}
-var actions='';
-actions+='<button class="admin-btn '+(u.verified?'moder':'verify')+'" data-ver-uid="'+uid+'" data-ver="'+(!u.verified)+'">'+(u.verified?'Снять ✓':'✓ Галочка')+'</button>';
-if(isImageData(u.photoURL))actions+='<button class="admin-btn moder" data-ava-uid="'+uid+'">Сброс авы</button>';
-if(isModerator&&!locked)actions+='<button class="admin-btn '+(isBanned?'success':'danger')+'" data-ban-uid="'+uid+'" data-ban="'+(!isBanned)+'">'+(isBanned?'Разбанить':'Забанить')+'</button>';
-if(isAdmin&&!locked)actions+='<button class="admin-btn danger" data-del-uid="'+uid+'">Удалить</button>';
-html+='<tr'+(isBanned?' style="opacity:.55;"':'')+'>'+
-'<td><div class="admin-user"><span class="lb-avatar">'+avatarHTML(u)+'</span><span>'+escapeHtml(u.nickname||u.login||'—')+'</span>'+verifiedBadge(u,'sm')+'</div></td>'+
-'<td>'+escapeHtml(u.email||u.login||'—')+'</td>'+
-'<td>'+roleCell+'</td>'+
-'<td>'+formatTime(u.totalSeconds||0)+'</td>'+
-'<td>'+(u.achievementsCount||0)+'</td>'+
-'<td>'+(isBanned?'🚫 Забанен':'✅ Активен')+'</td>'+
-'<td>'+actions+'</td></tr>';
-});
-html+='</tbody></table></div>';
-content.innerHTML=head+html;
-
-content.querySelectorAll('[data-ver-uid]').forEach(function(btn){
-btn.addEventListener('click',function(){adminToggleVerified(btn.getAttribute('data-ver-uid'),btn.getAttribute('data-ver')==='true');});
-});
-content.querySelectorAll('[data-role-uid]').forEach(function(sel){
-sel.addEventListener('change',function(){adminSetRole(sel.getAttribute('data-role-uid'),sel.value);});
-});
-content.querySelectorAll('[data-ban-uid]').forEach(function(btn){
-btn.addEventListener('click',function(){adminToggleBan(btn.getAttribute('data-ban-uid'),btn.getAttribute('data-ban')==='true');});
-});
-content.querySelectorAll('[data-del-uid]').forEach(function(btn){
-btn.addEventListener('click',function(){adminDeleteUser(btn.getAttribute('data-del-uid'));});
-});
-content.querySelectorAll('[data-ava-uid]').forEach(function(btn){
-btn.addEventListener('click',function(){adminResetAvatar(btn.getAttribute('data-ava-uid'));});
-});
 }
 
 function syncSelfAfterAdminChange(uid){
 if(!currentUser||currentUser.uid!==uid||!userProfile)return;
-var u=adminUsersCache[uid];
-if(!u)return;
+var u=adminUsersCache[uid];if(!u)return;
 userProfile.role=u.role||'user';
 userProfile.verified=!!u.verified;
 userProfile.photoURL=u.photoURL;
 userProfile.isBanned=!!u.isBanned;
 recomputePerms();
-updateUserBadge();
-refreshAvatarUI();
+updateUserBadge();refreshAvatarUI();
 window.setStaffPanel(isStaff);
 if(!isStaff)closeModal('adminModal');
+}
+
+function afterAdminMutation(){
+renderAdminStats();renderAdminFilters();renderAdminBulk();renderAdminList();
 }
 
 async function adminToggleVerified(uid,val){
@@ -2122,29 +2208,41 @@ if(!isStaff){showToast('⛔ Нет доступа');return;}
 var u=adminUsersCache[uid];if(!u)return;
 var prev=!!u.verified;
 if(prev===val)return;
-u.verified=val;renderAdminTable();
+u.verified=val;afterAdminMutation();
 try{
 await saveProfileField(uid,'verified',val);
-showToast(val?('✅ Галочка выдана: '+(u.nickname||u.login||'')):('Галочка снята: '+(u.nickname||u.login||'')));
 syncSelfAfterAdminChange(uid);
-var badge=document.querySelector('#userVerified .vbadge');
-if(val&&badge&&currentUser&&uid===currentUser.uid){badge.classList.add('pop');setTimeout(function(){badge.classList.remove('pop');},700);}
-}catch(e){u.verified=prev;renderAdminTable();showToast('❌ '+e.message);}
+showToast(val?'✅ Галочка выдана: '+(u.nickname||u.login||''):'Галочка снята: '+(u.nickname||u.login||''),{
+label:'Отменить',fn:async function(){
+u.verified=prev;afterAdminMutation();
+await saveProfileField(uid,'verified',prev);
+syncSelfAfterAdminChange(uid);
+showToast('↩️ Отменено');
+}
+});
+}catch(e){u.verified=prev;afterAdminMutation();showToast('❌ '+e.message);}
 }
 
 async function adminSetRole(uid,role){
-if(!isAdmin){showToast('⛔ Только администратор');renderAdminTable();return;}
+if(!isAdmin){showToast('⛔ Только администратор');renderAdminList();return;}
 if(!ROLES[role])return;
 var u=adminUsersCache[uid];if(!u)return;
-if(isMainAdminEmail(u.email)&&role!=='admin'){showToast('⛔ Главного админа нельзя понизить');renderAdminTable();return;}
+if(isMainAdminEmail(u.email)&&role!=='admin'){showToast('⛔ Главного админа нельзя понизить');renderAdminList();return;}
 var prev=u.role||'user';
 if(prev===role)return;
-u.role=role;renderAdminTable();
+u.role=role;afterAdminMutation();
 try{
 await saveProfileField(uid,'role',role);
-showToast('✅ '+(u.nickname||u.login||'Пользователь')+' → '+ROLES[role].label);
 syncSelfAfterAdminChange(uid);
-}catch(e){u.role=prev;renderAdminTable();showToast('❌ '+e.message);}
+showToast('✅ '+(u.nickname||u.login||'Пользователь')+' → '+ROLES[role].label,{
+label:'Отменить',fn:async function(){
+u.role=prev;afterAdminMutation();
+await saveProfileField(uid,'role',prev);
+syncSelfAfterAdminChange(uid);
+showToast('↩️ Роль возвращена');
+}
+});
+}catch(e){u.role=prev;afterAdminMutation();showToast('❌ '+e.message);}
 }
 
 async function adminToggleBan(uid,ban){
@@ -2152,60 +2250,158 @@ if(!isModerator){showToast('⛔ Нет доступа');return;}
 var u=adminUsersCache[uid];if(!u)return;
 if(isMainAdminEmail(u.email)){showToast('⛔ Главного админа нельзя забанить');return;}
 var prev=!!u.isBanned;
-u.isBanned=ban;renderAdminTable();
+if(prev===ban)return;
+if(ban){
+var ok=await askConfirm({icon:'🚫',title:'Забанить пользователя?',text:(u.nickname||u.login||'Пользователь')+' потеряет доступ к рейтингу и профилю. Действие можно отменить.',ok:'Забанить'});
+if(!ok){renderAdminList();return;}
+}
+u.isBanned=ban;afterAdminMutation();
 try{
 await saveProfileField(uid,'isBanned',ban);
-showToast(ban?'🚫 Забанен':'✅ Разбанен');
 syncSelfAfterAdminChange(uid);
-}catch(e){u.isBanned=prev;renderAdminTable();showToast('❌ '+e.message);}
+showToast(ban?'🚫 Забанен: '+(u.nickname||u.login||''):'✅ Разбанен: '+(u.nickname||u.login||''),{
+label:'Отменить',fn:async function(){
+u.isBanned=prev;afterAdminMutation();
+await saveProfileField(uid,'isBanned',prev);
+syncSelfAfterAdminChange(uid);
+showToast('↩️ Отменено');
+}
+});
+}catch(e){u.isBanned=prev;afterAdminMutation();showToast('❌ '+e.message);}
 }
 
 async function adminResetAvatar(uid){
 if(!isStaff){showToast('⛔ Нет доступа');return;}
-if(!confirm('Сбросить аватар пользователя на эмодзи?'))return;
 var u=adminUsersCache[uid];if(!u)return;
+var ok=await askConfirm({icon:'🖼️',title:'Сбросить аватар?',text:'Фото пользователя '+(u.nickname||u.login||'')+' будет заменено на эмодзи.',ok:'Сбросить'});
+if(!ok)return;
 var prev=u.photoURL;
 try{
 var emoji=u.lastEmoji||randomEmoji();
 await saveProfileField(uid,'photoURL',emoji);
-u.photoURL=emoji;
-renderAdminTable();
+u.photoURL=emoji;afterAdminMutation();
 syncSelfAfterAdminChange(uid);
-showToast('✅ Аватар сброшен');
-}catch(e){u.photoURL=prev;renderAdminTable();showToast('❌ '+e.message);}
+showToast('✅ Аватар сброшен',{
+label:'Вернуть фото',fn:async function(){
+u.photoURL=prev;afterAdminMutation();
+await saveProfileField(uid,'photoURL',prev);
+syncSelfAfterAdminChange(uid);
+showToast('↩️ Фото возвращено');
+}
+});
+}catch(e){u.photoURL=prev;afterAdminMutation();showToast('❌ '+e.message);}
 }
 
 async function adminDeleteUser(uid){
 if(!isAdmin){showToast('⛔ Только администратор');return;}
+var u=adminUsersCache[uid];if(!u)return;
+if(isMainAdminEmail(u.email)){showToast('⛔ Главного админа нельзя удалить');return;}
+var ok=await askConfirm({icon:'🗑️',title:'Удалить профиль?',text:'Профиль «'+(u.nickname||u.login||'')+'» будет удалён из базы. Аккаунт в Firebase Auth останется. Сразу после удаления можно нажать «Отменить».',ok:'Удалить'});
+if(!ok)return;
+var backup=JSON.parse(JSON.stringify(u));
+try{
+await window.fbRemove(window.fbRef(window.fbDb,'players/'+uid));
+delete adminUsersCache[uid];delete adminSelected[uid];
+afterAdminMutation();
+showToast('🗑 Профиль удалён',{
+label:'Отменить',fn:async function(){
+await window.fbSet(window.fbRef(window.fbDb,'players/'+uid),backup);
+adminUsersCache[uid]=backup;afterAdminMutation();
+showToast('↩️ Профиль восстановлен');
+}
+});
+}catch(e){showToast('❌ '+e.message);}
+}
+
+async function handleBulk(kind){
+var uids=Object.keys(adminSelected).filter(function(u){return adminUsersCache[u];});
+if(!uids.length)return;
+if(kind==='clear'){adminSelected={};renderAdminBulk();renderAdminList();return;}
+if(kind==='ava'){
+var okA=await askConfirm({icon:'🖼️',title:'Сбросить аватары?',text:'У '+uids.length+' пользователей фото будет заменено на эмодзи.',ok:'Сбросить'});
+if(!okA)return;
+var backupA=[];
+for(var i=0;i<uids.length;i++){
+var uid=uids[i],u=adminUsersCache[uid];
+if(!isImageData(u.photoURL))continue;
+backupA.push({uid:uid,prev:u.photoURL});
+var em=u.lastEmoji||randomEmoji();
+try{await saveProfileField(uid,'photoURL',em);u.photoURL=em;syncSelfAfterAdminChange(uid);}catch(e){}
+}
+afterAdminMutation();
+showToast('✅ Сброшено аватаров: '+backupA.length,backupA.length?{
+label:'Отменить',fn:async function(){
+for(var j=0;j<backupA.length;j++){
+var b=backupA[j];
+try{await saveProfileField(b.uid,'photoURL',b.prev);if(adminUsersCache[b.uid])adminUsersCache[b.uid].photoURL=b.prev;syncSelfAfterAdminChange(b.uid);}catch(e){}
+}
+afterAdminMutation();showToast('↩️ Аватары возвращены');
+}
+}:null);
+return;
+}
+var field,value;
+if(kind==='verify-on'){field='verified';value=true;}
+else if(kind==='verify-off'){field='verified';value=false;}
+else if(kind==='ban'){field='isBanned';value=true;}
+else if(kind==='unban'){field='isBanned';value=false;}
+else return;
+if(field==='verified'&&!isStaff){showToast('⛔ Нет доступа');return;}
+if(field==='isBanned'&&!isModerator){showToast('⛔ Нет доступа');return;}
+if(field==='isBanned'&&value){
+var okB=await askConfirm({icon:'🚫',title:'Забанить выбранных?',text:'Будут забанены пользователи в количестве '+uids.length+'. Главный админ пропускается.',ok:'Забанить'});
+if(!okB)return;
+}
+var changes=[];
+uids.forEach(function(uid){
 var u=adminUsersCache[uid];
-if(u&&isMainAdminEmail(u.email)){showToast('⛔ Главного админа нельзя удалить');return;}
-if(!confirm('Удалить профиль пользователя? Это не удалит аккаунт в Firebase Auth.'))return;
-try{await window.fbRemove(window.fbRef(window.fbDb,'players/'+uid));delete adminUsersCache[uid];renderAdminTable();showToast('🗑 Удалён');}
-catch(e){showToast('❌ '+e.message);}
+if(isMainAdminEmail(u.email)&&field==='isBanned')return;
+if(!!u[field]===value)return;
+changes.push({uid:uid,prev:!!u[field]});
+});
+if(!changes.length){showToast('Нечего менять — уже в нужном состоянии');return;}
+changes.forEach(function(c){adminUsersCache[c.uid][field]=value;});
+afterAdminMutation();
+var failed=[];
+for(var k=0;k<changes.length;k++){
+var c=changes[k];
+try{await saveProfileField(c.uid,field,value);syncSelfAfterAdminChange(c.uid);}
+catch(e){adminUsersCache[c.uid][field]=c.prev;failed.push(c.uid);}
+}
+afterAdminMutation();
+var done=changes.length-failed.length;
+showToast((value?'✅ Применено':'✅ Снято')+' у '+done+(failed.length?' • ошибок: '+failed.length:''),{
+label:'Отменить',fn:async function(){
+for(var m=0;m<changes.length;m++){
+var cc=changes[m];
+if(failed.indexOf(cc.uid)!==-1)continue;
+try{await saveProfileField(cc.uid,field,cc.prev);if(adminUsersCache[cc.uid])adminUsersCache[cc.uid][field]=cc.prev;syncSelfAfterAdminChange(cc.uid);}catch(e){}
+}
+afterAdminMutation();showToast('↩️ Массовое действие отменено');
+}
+});
 }
 
 function openSettings(){
 openModal('settingsModal');renderThemeGrid();
-var low=localStorage.getItem('hato_eq_low');
-var mid=localStorage.getItem('hato_eq_mid');
-var high=localStorage.getItem('hato_eq_high');
-document.getElementById('eqLow').value=low!==null?low:0;
-document.getElementById('eqMid').value=mid!==null?mid:0;
-document.getElementById('eqHigh').value=high!==null?high:0;
+var l=localStorage.getItem('hato_eq_low'),m=localStorage.getItem('hato_eq_mid'),h=localStorage.getItem('hato_eq_high');
+document.getElementById('eqLow').value=l!==null?l:0;
+document.getElementById('eqMid').value=m!==null?m:0;
+document.getElementById('eqHigh').value=h!==null?h:0;
 updateEqLabels();
-var savedPreset=localStorage.getItem('hato_eq_preset')||'flat';
-document.querySelectorAll('.eq-preset-btn').forEach(function(b){
-b.classList.toggle('active',b.dataset.preset===savedPreset);
-});
+var preset=localStorage.getItem('hato_eq_preset')||'flat';
+document.querySelectorAll('.eq-preset-btn').forEach(function(b){b.classList.toggle('active',b.dataset.preset===preset);});
 }
 
 function renderThemeGrid(){
-var grid=document.getElementById('themeGrid');if(!grid)return;grid.innerHTML='';
-THEME_DEFS.forEach(function(tDef){
-var btn=document.createElement('button');btn.className='theme-btn'+(currentTheme===tDef.id?' active':'');btn.type='button';
-var names=THEME_NAMES[tDef.key]||['',''];
-btn.innerHTML='<div class="color-preview">'+tDef.colors.map(function(c){return '<span style="background:'+c+'"></span>';}).join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
-btn.addEventListener('click',function(){setTheme(tDef.id);});
+var grid=document.getElementById('themeGrid');if(!grid)return;
+grid.innerHTML='';
+THEME_DEFS.forEach(function(td){
+var btn=document.createElement('button');
+btn.className='theme-btn'+(currentTheme===td.id?' active':'');btn.type='button';
+var names=THEME_NAMES[td.key]||['',''];
+btn.innerHTML='<div class="color-preview">'+td.colors.map(function(c){return '<span style="background:'+c+'"></span>';}).join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
+btn.addEventListener('click',function(){setTheme(td.id);});
 grid.appendChild(btn);
 });
 }
@@ -2214,9 +2410,10 @@ function setTheme(id){
 currentTheme=id;document.body.className=id;document.documentElement.className=id;
 try{localStorage.setItem('hato_theme',id);}catch(e){}
 if(currentUser&&userProfile){userProfile.theme=id;saveProfileField(currentUser.uid,'theme',id).catch(function(){});}
-var used=JSON.parse(localStorage.getItem('hato_themes_used')||'[]');
-if(used.indexOf(id)===-1){used.push(id);localStorage.setItem('hato_themes_used',JSON.stringify(used));}
-if(userProfile){userProfile.themesUsed=used;}
+var used=[];
+try{used=JSON.parse(localStorage.getItem('hato_themes_used')||'[]');}catch(e){}
+if(used.indexOf(id)===-1){used.push(id);try{localStorage.setItem('hato_themes_used',JSON.stringify(used));}catch(e){}}
+if(userProfile)userProfile.themesUsed=used;
 renderThemeGrid();checkAchievements();
 }
 
@@ -2252,10 +2449,10 @@ checkAchievements();
 }
 
 function updateEqLabels(){
-var el=function(id){return document.getElementById(id);};
-if(el('eqLowVal'))el('eqLowVal').textContent=el('eqLow').value+' dB';
-if(el('eqMidVal'))el('eqMidVal').textContent=el('eqMid').value+' dB';
-if(el('eqHighVal'))el('eqHighVal').textContent=el('eqHigh').value+' dB';
+var g=function(id){return document.getElementById(id);};
+if(g('eqLowVal'))g('eqLowVal').textContent=g('eqLow').value+' dB';
+if(g('eqMidVal'))g('eqMidVal').textContent=g('eqMid').value+' dB';
+if(g('eqHighVal'))g('eqHighVal').textContent=g('eqHigh').value+' dB';
 }
 
 ['eqLow','eqMid','eqHigh'].forEach(function(id){
@@ -2269,7 +2466,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(url).then(function(){showToast('📋 Ссылка скопирована');}).catch(function(){fallbackCopy(url);});
 }else{fallbackCopy(url);}
 if(userProfile){userProfile.hasShared=true;userProfile.shareCount=(userProfile.shareCount||0)+1;doSync();checkAchievements();}
-else{var sc=parseInt(localStorage.getItem('hato_share_count')||'0');localStorage.setItem('hato_share_count',sc+1);}
+else{var sc=parseInt(localStorage.getItem('hato_share_count')||'0');try{localStorage.setItem('hato_share_count',sc+1);}catch(e){}}
 }
 
 function fallbackCopy(text){
@@ -2293,20 +2490,16 @@ document.getElementById('bookmarkBtn').addEventListener('click',openBookmarkModa
 document.getElementById('bmCopyBtn').addEventListener('click',copyPageLink);
 document.getElementById('bmCopyIcon').addEventListener('click',copyPageLink);
 document.getElementById('bmDoneBtn').addEventListener('click',function(){
-markPageBookmarked(true);
-showToast('⭐ Отлично! Радио в закладках');
+markPageBookmarked(true);showToast('⭐ Отлично! Радио в закладках');
 setTimeout(function(){closeModal('bookmarkModal');},700);
 });
-document.getElementById('bmResetBtn').addEventListener('click',function(){
-markPageBookmarked(false);
-showToast('Отметка снята');
-});
+document.getElementById('bmResetBtn').addEventListener('click',function(){markPageBookmarked(false);showToast('Отметка снята');});
 document.getElementById('bmInstallBtn').addEventListener('click',async function(){
 if(!deferredInstall){showToast('Установка недоступна в этом браузере');return;}
 try{
 deferredInstall.prompt();
 var choice=await deferredInstall.userChoice;
-if(choice&&choice.outcome==='accepted'){markPageBookmarked(true);}
+if(choice&&choice.outcome==='accepted')markPageBookmarked(true);
 deferredInstall=null;
 document.getElementById('bmInstallBtn').style.display='none';
 }catch(e){showToast('❌ Не удалось начать установку');}
@@ -2324,50 +2517,65 @@ document.getElementById('userBadge').addEventListener('click',openMyProfile);
 
 document.getElementById('tab-all').addEventListener('click',function(){switchTab('all');});
 document.getElementById('tab-fav').addEventListener('click',function(){switchTab('favorites');});
-
 document.getElementById('tabLogin').addEventListener('click',function(){switchAuthTab('login');});
 document.getElementById('tabRegister').addEventListener('click',function(){switchAuthTab('register');});
 document.getElementById('authForm').addEventListener('submit',function(e){e.preventDefault();submitAuth();});
 document.getElementById('forgotPasswordBtn').addEventListener('click',resetPassword);
-
 document.getElementById('saveProfileBtn').addEventListener('click',saveProfileChanges);
 document.getElementById('updatePassBtn').addEventListener('click',changePassword);
 document.getElementById('logoutBtn').addEventListener('click',logout);
 
-document.getElementById('adminSearch').addEventListener('input',renderAdminTable);
-document.getElementById('adminRoleFilter').addEventListener('change',renderAdminTable);
-document.getElementById('adminVerifiedOnly').addEventListener('change',renderAdminTable);
+(function bindAdminControls(){
+var si=document.getElementById('adminSearch');
+var wrap=document.getElementById('adminSearchWrap');
+si.addEventListener('input',function(){
+adminQuery=si.value;
+wrap.classList.toggle('has-value',si.value.length>0);
+if(adminSearchTimer)clearTimeout(adminSearchTimer);
+adminSearchTimer=setTimeout(function(){renderAdminList();renderAdminBulk();},110);
+});
+si.addEventListener('keydown',function(e){
+if(e.key==='Escape'&&si.value){e.stopPropagation();si.value='';adminQuery='';wrap.classList.remove('has-value');renderAdminList();renderAdminBulk();}
+});
+document.getElementById('adminSearchClear').addEventListener('click',function(){
+si.value='';adminQuery='';wrap.classList.remove('has-value');renderAdminList();renderAdminBulk();si.focus();
+});
+document.getElementById('adminSort').addEventListener('change',function(e){adminSort=e.target.value;renderAdminList();});
 document.getElementById('adminRefreshBtn').addEventListener('click',loadAdminUsers);
+document.getElementById('adminVerifiedOnly').addEventListener('change',function(e){adminVerifiedOnly=e.target.checked;renderAdminList();renderAdminBulk();});
+document.getElementById('adminOnlineOnly').addEventListener('change',function(e){adminOnlineOnly=e.target.checked;renderAdminList();renderAdminBulk();});
+document.getElementById('adminBannedOnly').addEventListener('change',function(e){adminBannedOnly=e.target.checked;renderAdminList();renderAdminBulk();});
+document.getElementById('adminSelectAll').addEventListener('change',function(e){
+var list=adminFiltered();
+if(e.target.checked)list.forEach(function(x){adminSelected[x.uid]=true;});
+else list.forEach(function(x){delete adminSelected[x.uid];});
+renderAdminBulk();renderAdminList();
+});
+})();
 
 document.getElementById('bpPrevBtn').addEventListener('click',function(){
 if(!activeStationId)return;
-var idx=STATIONS.findIndex(function(s){return s.id===activeStationId;});
-selectStation(STATIONS[(idx-1+STATIONS.length)%STATIONS.length]);
+var i=STATIONS.findIndex(function(s){return s.id===activeStationId;});
+selectStation(STATIONS[(i-1+STATIONS.length)%STATIONS.length]);
 });
-
 document.getElementById('bpPlayBtn').addEventListener('click',function(){
-var audio=document.getElementById('inlineAudio');
-if(audio.paused){
-if(!activeStationId){selectStation(STATIONS[0]);}
-else{audio.play().catch(function(){});}
-}else{audio.pause();}
+var a=document.getElementById('inlineAudio');
+if(a.paused){if(!activeStationId)selectStation(STATIONS[0]);else a.play().catch(function(){});}
+else a.pause();
 });
-
 document.getElementById('bpNextBtn').addEventListener('click',function(){
 if(!activeStationId)return;
-var idx=STATIONS.findIndex(function(s){return s.id===activeStationId;});
-selectStation(STATIONS[(idx+1)%STATIONS.length]);
+var i=STATIONS.findIndex(function(s){return s.id===activeStationId;});
+selectStation(STATIONS[(i+1)%STATIONS.length]);
 });
-
 document.getElementById('bpMute').addEventListener('click',function(){
 isMuted=!isMuted;
 try{localStorage.setItem('hato_muted',isMuted.toString());}catch(e){}
-var effectiveVolume=currentVolume*currentVolume;
-if(gainNode){gainNode.gain.setTargetAtTime(isMuted?0:effectiveVolume,audioCtx.currentTime,0.05);}
-else{document.getElementById('inlineAudio').volume=isMuted?0:effectiveVolume;}
+var eff=currentVolume*currentVolume;
+if(gainNode&&audioCtx)gainNode.gain.setTargetAtTime(isMuted?0:eff,audioCtx.currentTime,0.05);
+else document.getElementById('inlineAudio').volume=isMuted?0:eff;
 document.getElementById('bpMute').className=isMuted?'fas fa-volume-mute':(currentVolume<0.5?'fas fa-volume-down':'fas fa-volume-up');
 });
-
 document.getElementById('bpVolumeSlider').addEventListener('input',function(e){
 setVolume(e.target.value/100);
 document.getElementById('bpMute').className=isMuted?'fas fa-volume-mute':(currentVolume<0.5?'fas fa-volume-down':'fas fa-volume-up');
@@ -2393,15 +2601,12 @@ userProfile.listeningTo=null;
 }
 });
 
-var sleepMenu=document.getElementById('sleepMenu');
-var sleepBtn=document.getElementById('sleepBtn');
-[{label:'Выкл',min:0},{label:'15 минут',min:15},{label:'30 минут',min:30},{label:'1 час',min:60},{label:'2 часа',min:120}].forEach(function(opt){
-var d=document.createElement('div');
-d.textContent=opt.label;
-d.addEventListener('click',function(){setSleepTimer(opt.min);});
+var sleepMenu=document.getElementById('sleepMenu'),sleepBtn=document.getElementById('sleepBtn');
+[{label:'Выкл',min:0},{label:'15 минут',min:15},{label:'30 минут',min:30},{label:'1 час',min:60},{label:'2 часа',min:120}].forEach(function(o){
+var d=document.createElement('div');d.textContent=o.label;
+d.addEventListener('click',function(){setSleepTimer(o.min);});
 sleepMenu.appendChild(d);
 });
-
 sleepBtn.addEventListener('click',function(e){e.stopPropagation();sleepMenu.classList.toggle('active');});
 document.addEventListener('click',function(e){if(!e.target.closest('.sleep-wrap'))sleepMenu.classList.remove('active');});
 
@@ -2426,8 +2631,7 @@ setSleepTimer(0);
 showToast('😴 Таймер сна: радио выключено');
 return;
 }
-var m=Math.floor(left/60000);
-var s=Math.floor((left%60000)/1000);
+var m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);
 sleepBtn.innerHTML='<i class="fas fa-moon"></i><span class="sleep-badge">'+m+':'+(s<10?'0':'')+s+'</span>';
 };
 update();
@@ -2436,14 +2640,13 @@ showToast('⏰ Таймер сна: '+minutes+' мин');
 }
 
 document.addEventListener('keydown',function(e){
-if(e.key==='Escape'){
+if(e.key!=='Escape')return;
+if(document.getElementById('confirmModal').classList.contains('active'))return;
 document.querySelectorAll('.settings-modal.active').forEach(function(m){m.classList.remove('active');});
 sleepMenu.classList.remove('active');
-}
 });
 
-function initThemeGrid(){if(!document.getElementById('themeGrid').children.length)renderThemeGrid();}
-setTimeout(initThemeGrid,100);
+setTimeout(function(){if(!document.getElementById('themeGrid').children.length)renderThemeGrid();},100);
 
 window.addEventListener('beforeunload',function(){
 if(currentUser&&userProfile){
@@ -2454,9 +2657,7 @@ achievementsCount:userProfile.achievementsCount||0,
 perStation:userProfile.perStation||{},
 perStationTime:userProfile.perStationTime||{},
 favorites:favorites,
-lastUpdated:Date.now(),
-lastSeen:Date.now(),
-listeningTo:null
+lastUpdated:Date.now(),lastSeen:Date.now(),listeningTo:null
 });
 }catch(e){}
 }
@@ -2467,6 +2668,7 @@ document.getElementById('userBadge').classList.add('hidden');
 document.getElementById('logoutBtnHeader').classList.add('hidden');
 }
 
+document.getElementById('bpVolumeSlider').value=Math.round(currentVolume*100);
 updateBookmarkBtn();
 renderBookmarkModal();
 renderStations();
