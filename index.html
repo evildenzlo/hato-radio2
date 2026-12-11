@@ -314,6 +314,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
 </div>
 
+<!-- Modals -->
 <div class="settings-modal" id="authModal">
   <div class="settings-content" style="max-width:460px;">
     <button class="close-icon" data-close="authModal"><i class="fas fa-times"></i></button>
@@ -598,7 +599,7 @@ dedicated:["Преданный","7 дней подряд"]
 };
 
 var STATIONS_RAW=[
-// === РУССКИЕ СТАНЦИИ ===
+// === РУССКИЕ ===
 {slug:'rr_main',icon:'🎵',ru:'Рекорд',genre:'Танцевальная'},
 {slug:'rus',icon:'🇷🇺',ru:'Русские Миксы',genre:'Русский Поп'},
 {slug:'naft',icon:'📼',ru:'Нафталин FM',genre:'Ретро'},
@@ -619,7 +620,7 @@ var STATIONS_RAW=[
 {slug:'radio_pobeda',icon:'🕊️',ru:'Радио Победа',genre:'Ретро',stream:'https://stream.sb.by/den_pobedy'},
 {slug:'novoe_radio_minsk',icon:'🇧🇾',ru:'Новое Радио Минск',genre:'Поп',stream:'https://live.novoeradio.by:444/live/novoeradio_aac128/icecast.audio'},
 
-// === RECORD DIGITAL (Хиты и Ретро) ===
+// === RECORD DIGITAL ===
 {slug:'alltimers',icon:'⏳',ru:'Хиты Всех Времен',genre:'Поп'},
 {slug:'sd90',icon:'🕺',ru:'Супердискотека 90-х',genre:'90-е'},
 {slug:'mix',icon:'🔀',ru:'Мегамикс',genre:'Танцевальная'},
@@ -658,6 +659,7 @@ var STATIONS_RAW=[
 {slug:'trancehits',icon:'🌌',ru:'Транс Классика',genre:'Транс'},
 {slug:'drumhits',icon:'🥁',ru:'Драм-н-Бейс',genre:'Драм-н-Бейс'},
 {slug:'armin',icon:'🎧',ru:'Армин ван Бюрен',genre:'Транс'},
+{slug:'summerlounge64',icon:'🍹',ru:'Летний Лаундж',genre:'Лаунж'},
 {slug:'organic',icon:'🌱',ru:'Органик',genre:'Хаус'},
 {slug:'vip',icon:'💎',ru:'Вип Хаус',genre:'Хаус'},
 {slug:'brks',icon:'💔',ru:'Брейкс',genre:'Брейкс'},
@@ -712,13 +714,15 @@ var STATIONS_RAW=[
 {slug:'rock',icon:'🎸',ru:'Рок',genre:'Рок'},
 {slug:'rmx',icon:'🔄',ru:'Ремиксы',genre:'Ремикс'},
 
-// === ЗАРУБЕЖНЫЕ РАБОЧИЕ СТАНЦИИ ===
-// 1.FM (рабочие)
+// === ЗАРУБЕЖНЫЕ И НОВЫЕ ДОБАВЛЕННЫЕ ===
+// 1.FM
 {slug:'trance_1fm',icon:'🌌',ru:'Амстердам Транс 1.FM',genre:'Транс',stream:'https://strm112.1.fm/atr_mobile_mp3'},
 {slug:'80s_90s_1fm',icon:'📼',ru:'80-е и 90-е 1.FM',genre:'80-е',stream:'https://strm112.1.fm/80s_90s_mobile_mp3'},
 {slug:'party_zone_90s',icon:'🕺',ru:'Абсолютные 90-е 1.FM',genre:'90-е',stream:'https://strm112.1.fm/partyzone90s_mobile_mp3'},
+{slug:'1fm_classical',icon:'🎻',ru:'Классика 1.FM',genre:'Классика',stream:'https://strm112.1.fm/classical_mobile_mp3'},
+{slug:'1fm_classicrock',icon:'🎸',ru:'Классик Рок 1.FM',genre:'Рок',stream:'https://strm112.1.fm/classicrock_mobile_mp3'},
 
-// Laut.FM (рабочие, кроме удалённых)
+// Laut.FM (Новые добавленные)
 {slug:'laut_techno',icon:'🤖',ru:'Техно (Laut.FM)',genre:'Техно',stream:'https://techno.stream.laut.fm/techno'},
 {slug:'laut_house',icon:'🏠',ru:'Хаус (Laut.FM)',genre:'Хаус',stream:'https://house.stream.laut.fm/house'},
 {slug:'laut_dubstep',icon:'🎛️',ru:'Дабстеп (Laut.FM)',genre:'Дабстеп',stream:'https://dubstep.stream.laut.fm/dubstep'},
@@ -730,7 +734,7 @@ var STATIONS_RAW=[
 {slug:'laut_80s',icon:'🕹️',ru:'80-е (Laut.FM)',genre:'80-е',stream:'https://80s.stream.laut.fm/80s'},
 {slug:'laut_lounge',icon:'🛋️',ru:'Лаунж (Laut.FM)',genre:'Лаунж',stream:'https://lounge.stream.laut.fm/lounge'},
 {slug:'laut_dance',icon:'💃',ru:'Танцевальная (Laut.FM)',genre:'Танцевальная',stream:'https://dance.stream.laut.fm/dance'},
-{slug:'laut_club',icon:'🎉',ru:'Клуб (Laut.FM)',genre:'Танцевальная',stream:'https://club.stream.laut.fm/club'},
+{slug:'laut_club',icon:'🎉',ru:'Клуб (Laut.FM)',genre:'Клубная',stream:'https://club.stream.laut.fm/club'},
 {slug:'laut_relax',icon:'😴',ru:'Релакс (Laut.FM)',genre:'Релакс',stream:'https://relax.stream.laut.fm/relax'},
 {slug:'laut_christmas',icon:'🎅',ru:'Рождество (Laut.FM)',genre:'Праздничное',stream:'https://christmas.stream.laut.fm/christmas'},
 {slug:'laut_soul',icon:'💜',ru:'Соул (Laut.FM)',genre:'Соул',stream:'https://soul.stream.laut.fm/soul'},
@@ -739,18 +743,16 @@ var STATIONS_RAW=[
 {slug:'laut_hiphop',icon:'🧢',ru:'Хип-Хоп (Laut.FM)',genre:'Хип-Хоп',stream:'https://hiphop.stream.laut.fm/hiphop'},
 {slug:'laut_rap',icon:'🎙️',ru:'Рэп (Laut.FM)',genre:'Хип-Хоп',stream:'https://rap.stream.laut.fm/rap'},
 {slug:'laut_jazz',icon:'🎺',ru:'Джаз (Laut.FM)',genre:'Джаз',stream:'https://jazz.stream.laut.fm/jazz'},
-{slug:'rockradio_laut',icon:'🎙️',ru:'Рок-Радио (Laut.FM)',genre:'Рок',stream:'https://rockradio.stream.laut.fm/rockradio'},
+{slug:'laut_rockradio',icon:'🎙️',ru:'Рок-Радио (Laut.FM)',genre:'Рок',stream:'https://rockradio.stream.laut.fm/rockradio'},
 
-// Zeno.FM (рабочие)
-{slug:'zeno_kpop',icon:'🇰🇷',ru:'К-Поп Радио',genre:'К-Поп',stream:'https://stream.zeno.fm/kpopfm/'},
-{slug:'zeno_jpop',icon:'🇯🇵',ru:'Джей-Поп Радио',genre:'Джей-Поп',stream:'https://stream.zeno.fm/jpopfm/'},
-{slug:'zeno_classical',icon:'🎻',ru:'Классика Радио',genre:'Классика',stream:'https://stream.zeno.fm/classicalfm/'},
-{slug:'zeno_jazz',icon:'🎷',ru:'Джаз Радио',genre:'Джаз',stream:'https://stream.zeno.fm/jazzfm/'},
-{slug:'zeno_blues',icon:'🎸',ru:'Блюз Радио',genre:'Блюз',stream:'https://stream.zeno.fm/bluesfm/'},
-{slug:'zeno_country',icon:'🤠',ru:'Кантри Радио',genre:'Кантри',stream:'https://stream.zeno.fm/countryfm/'},
+// SomaFM
+{slug:'soma_groovesalad',icon:'🥗',ru:'Groove Salad (SomaFM)',genre:'Чиллаут',stream:'https://ice6.somafm.com/groovesalad-128-mp3'},
+{slug:'soma_dronezone',icon:'🌫️',ru:'Drone Zone (SomaFM)',genre:'Эмбиент',stream:'https://ice6.somafm.com/dronezone-128-mp3'},
+{slug:'soma_lush',icon:'💆',ru:'Lush (SomaFM)',genre:'Чиллаут',stream:'https://ice6.somafm.com/lush-128-mp3'},
+{slug:'soma_u80s',icon:'📼',ru:'Underground 80s',genre:'80-е',stream:'https://ice6.somafm.com/u80s-128-mp3'},
 
-// Прочие рабочие
-{slug:'smooth_jazz_fl',icon:'🌴',ru:'Смуз-Джаз Флорида',genre:'Джаз',stream:'https://streaming.live365.com/a57422'}
+// Прочее
+{slug:'smooth_jazz_florida',icon:'🌴',ru:'Смуз-Джаз Флорида',genre:'Джаз',stream:'https://streaming.live365.com/a57422'}
 ];
 
 var STATIONS=STATIONS_RAW.map(function(s){
