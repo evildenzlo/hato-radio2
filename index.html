@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-/* CSS остался прежним */
+/* CSS STYLES */
 :root, .theme-vintage {--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none;}
 .theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border);}
 .theme-futurism{--bg-main:#09090b;--bg-pattern:linear-gradient(rgba(6,182,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.05) 1px,transparent 1px);--bg-pattern-size:30px 30px;--panel-bg:#18181b;--panel-hover:#27272a;--panel-border:#3f3f46;--accent:#d946ef;--accent-hover:#e879f9;--text-main:#e0f2fe;--text-muted:#71717a;--gold:#06b6d4;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(6,182,212,.4);}
@@ -105,7 +105,7 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .bp-ctrl-btn{width:44px;height:44px;border-radius:50%;background:var(--panel-hover);border:2px solid var(--panel-border);color:var(--text-main);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;position:relative;flex-shrink:0;}
 .bp-ctrl-btn:hover{border-color:var(--accent);color:var(--accent);}
 .bp-ctrl-btn.sleep-active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px var(--accent);}
-.sleep-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:9px;padding:1px 4px;border-radius:8px;font-family:var(--font-mono);font-weight:700;min-width:14px;text-align:center;}
+.sleep-badge{position:absolute;top:-4px;right:-4px;background:4px;background:var(--accent);color:#fff;font-size:9px;padding:1px 4px;border-radius:8px;font-family:var(--font-mono);font-weight:700;min-width:14px;text-align:center;}
 .bp-play-btn{width:58px;height:58px;border-radius:50%;background:var(--accent);border:2px solid var(--gold);color:#fff;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:var(--glow);flex-shrink:0;}
 .bp-play-btn:hover{transform:scale(1.05);background:var(--accent-hover);}
 .theme-monochrome .bp-play-btn{color:#000;}
@@ -1942,17 +1942,19 @@ const bpAudio = document.getElementById('inlineAudio');
 bpAudio.addEventListener('play', ()=>{ document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-pause"></i>'; document.getElementById('bpStationLabel').classList.add('playing'); });
 bpAudio.addEventListener('pause', ()=>{ document.getElementById('bpPlayBtn').innerHTML = '<i class="fas fa-play"></i>'; document.getElementById('bpStationLabel').classList.remove('playing'); });
 
-const sleepMenu = document.getElementById('sleepMenu'); const sleepBtn = document.getElementById('sleepBtn');
-const sleepOptions = [{label:t('sleepOff'),min:0},{label:t('sleep15'),min:15},{label:t('sleep30'),min:30},{label:t('sleep60'),min:60},{label:t('sleep120'),min:120}];
+const sleepMenu = document.getElementById('sleepMenu'); 
+const sleepBtn = document.getElementById('sleepBtn');
 
-// Re-init sleep menu labels dynamically if needed, but for now static init is fine as they don't change often
-sleepMenu.innerHTML = '';
-[{key:'sleepOff',min:0},{key:'sleep15',min:15},{key:'sleep30',min:30},{key:'sleep60',min:60},{key:'sleep120',min:120}].forEach(opt=>{ 
-  const d = document.createElement('div'); 
-  d.textContent = t(opt.key); 
-  d.addEventListener('click', ()=>setSleepTimer(opt.min)); 
-  sleepMenu.appendChild(d); 
-});
+// Initialize sleep menu safely after DOM load
+function initSleepMenu() {
+  if (!sleepMenu || sleepMenu.children.length > 0) return;
+  [{key:'sleepOff',min:0},{key:'sleep15',min:15},{key:'sleep30',min:30},{key:'sleep60',min:60},{key:'sleep120',min:120}].forEach(opt=>{ 
+    const d = document.createElement('div'); 
+    d.textContent = t(opt.key); 
+    d.addEventListener('click', ()=>setSleepTimer(opt.min)); 
+    sleepMenu.appendChild(d); 
+  });
+}
 
 sleepBtn.addEventListener('click', (e)=>{ e.stopPropagation(); sleepMenu.classList.toggle('active'); });
 document.addEventListener('click', (e)=>{ if(!e.target.closest('.sleep-wrap')) sleepMenu.classList.remove('active'); });
@@ -1973,6 +1975,7 @@ if(userProfile){ userProfile.eqUsed = true; }
 
 function initThemeGrid(){ if(!document.getElementById('themeGrid').children.length) renderThemeGrid(); }
 setTimeout(initThemeGrid, 100);
+setTimeout(initSleepMenu, 100); // Initialize sleep menu safely
 
 window.addEventListener('beforeunload', ()=>{
   if(currentUser && userProfile){ try { window.fbUpdate(window.fbRef(window.fbDb, 'players/'+currentUser.uid), { totalSeconds: userProfile.totalSeconds||0, achievementsCount: userProfile.achievementsCount||0, perStation: userProfile.perStation||{}, perStationTime: userProfile.perStationTime||{}, favorites: favorites, lastUpdated: Date.now() }); } catch(e){} }
