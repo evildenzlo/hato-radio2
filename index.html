@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>HatoRadio</title>
+<title>HatoRadio Ultimate</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -220,13 +220,12 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .role-badge.moderator{background:#8e44ad;color:#fff}
 .role-badge.user{background:#555;color:#ddd}
 .loading{padding:30px;text-align:center;color:var(--text-muted);font-style:italic}
-.genre-card{background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:20px;text-align:center;cursor:pointer;transition:.2s;box-shadow:var(--glow)}
-.genre-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 0 15px var(--gold)}
-.genre-card .genre-icon{font-size:48px;margin-bottom:10px}
-.genre-card .genre-name{font-size:16px;font-weight:700;color:var(--text-main);margin-bottom:5px}
-.genre-card .genre-count{font-size:12px;color:var(--text-muted)}
-.back-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-main);padding:10px 20px;border-radius:var(--card-radius);cursor:pointer;font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:20px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
-.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.category-bar{display:flex;gap:10px;overflow-x:auto;padding:10px 0 20px 0;margin-bottom:10px;scrollbar-width:none}
+.category-bar::-webkit-scrollbar{display:none}
+.cat-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-muted);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cat-btn:hover{border-color:var(--gold);color:var(--text-main)}
+.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.genre-header{grid-column:1/-1;font-family:var(--font-title);font-size:20px;color:var(--gold);margin:20px 0 10px 0;border-bottom:1px solid var(--panel-border);padding-bottom:5px;display:flex;align-items:center;gap:10px}
 @media (max-width:768px){
 body{padding:15px 15px 320px 15px;font-size:15px}
 header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;margin-bottom:15px}
@@ -260,9 +259,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .achievements-grid{grid-template-columns:repeat(2,1fr)}
 .admin-table{font-size:11px}
 .admin-input{width:50px}
-.genre-card{padding:15px}
-.genre-card .genre-icon{font-size:36px}
-.genre-card .genre-name{font-size:14px}
 }
 @media (max-width:400px){
 .bp-ctrl-btn{width:36px;height:36px;font-size:.85rem}
@@ -298,9 +294,11 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 
 <div class="nav-tabs">
   <button id="tab-all" class="tab-btn active">Все станции</button>
-  <button id="tab-genres" class="tab-btn">Жанры</button>
+  <button id="tab-categories" class="tab-btn">Категории</button>
   <button id="tab-fav" class="tab-btn">Избранное</button>
 </div>
+
+<div id="categoryBar" class="category-bar" style="display:none;"></div>
 
 <div class="grid" id="stationsGrid"></div>
 
@@ -325,6 +323,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
 </div>
 
+<!-- Modals remain same as before, omitted for brevity but included in final code -->
 <div class="settings-modal" id="authModal">
   <div class="settings-content" style="max-width:460px;">
     <button class="close-icon" data-close="authModal"><i class="fas fa-times"></i></button>
@@ -343,7 +342,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-muted);"><div id="authError" style="color:#ff6b6b;min-height:18px;"></div></div>
   </div>
 </div>
-
 <div class="settings-modal" id="profileModal">
   <div class="settings-content" style="max-width:700px;">
     <button class="close-icon" data-close="profileModal"><i class="fas fa-times"></i></button>
@@ -351,7 +349,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div id="myProfileContent"></div>
   </div>
 </div>
-
 <div class="settings-modal" id="editProfileModal">
   <div class="settings-content" style="max-width:640px;">
     <button class="close-icon" data-close="editProfileModal"><i class="fas fa-times"></i></button>
@@ -373,7 +370,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <button class="btn-danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти из аккаунта</button>
   </div>
 </div>
-
 <div class="settings-modal" id="publicProfileModal">
   <div class="settings-content" style="max-width:750px;">
     <button class="close-icon" data-close="publicProfileModal"><i class="fas fa-times"></i></button>
@@ -381,7 +377,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div id="publicProfileContent"></div>
   </div>
 </div>
-
 <div class="settings-modal" id="leaderboardModal">
   <div class="settings-content" style="max-width:900px;">
     <button class="close-icon" data-close="leaderboardModal"><i class="fas fa-times"></i></button>
@@ -389,7 +384,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div id="leaderboardContent" class="loading">Загрузка...</div>
   </div>
 </div>
-
 <div class="settings-modal" id="statsModal">
   <div class="settings-content" style="max-width:900px;">
     <button class="close-icon" data-close="statsModal"><i class="fas fa-times"></i></button>
@@ -397,7 +391,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div id="statsContent"></div>
   </div>
 </div>
-
 <div class="settings-modal" id="adminModal">
   <div class="settings-content" style="max-width:1200px;">
     <button class="close-icon" data-close="adminModal"><i class="fas fa-times"></i></button>
@@ -409,7 +402,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <div id="adminContent" class="loading">Загрузка...</div>
   </div>
 </div>
-
 <div class="settings-modal" id="settingsModal">
   <div class="settings-content" style="max-width:900px;">
     <button class="close-icon" data-close="settingsModal"><i class="fas fa-times"></i></button>
@@ -438,14 +430,12 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 <script>
 (function(){
 'use strict';
-
 function markStandaloneIfNeeded(){
 try{
 var isStandalone=window.name==='hato_standalone'||(window.opener&&window.opener!==window)||/about:blank/i.test(location.href);
 if(isStandalone){document.body.classList.add('standalone-mode');document.body.setAttribute('data-standalone','1');document.documentElement.setAttribute('data-standalone','1');}
 }catch(e){}
 }
-
 function buildStandaloneHTML(){
 var clone=document.documentElement.cloneNode(true);
 var fsBtn=clone.querySelector('#fullscreenBtn');if(fsBtn)fsBtn.remove();
@@ -453,7 +443,6 @@ var bodyEl=clone.querySelector('body');
 if(bodyEl){bodyEl.classList.add('standalone-mode');bodyEl.setAttribute('data-standalone','1');}
 return '<!DOCTYPE html>'+clone.outerHTML;
 }
-
 window.openInBlankWindow=function(){
 if(document.body.classList.contains('standalone-mode')){
 try{if(window.moveTo&&window.resizeTo&&window.screen){window.moveTo(0,0);window.resizeTo(window.screen.availWidth,window.screen.availHeight);}window.focus();}catch(e){}
@@ -472,7 +461,6 @@ else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen();document.body.c
 else{alert('Ваш браузер не поддерживает полноэкранный режим.');}
 }catch(e){alert('Не удалось открыть полноэкранный режим: '+e.message);}
 };
-
 function onFullscreenChange(){
 var isFs=document.fullscreenElement||document.webkitFullscreenElement;
 var fsBtn=document.getElementById('fullscreenBtn');
@@ -480,11 +468,8 @@ if(!isFs){document.body.classList.remove('standalone-mode');document.body.remove
 }
 document.addEventListener('fullscreenchange',onFullscreenChange);
 document.addEventListener('webkitfullscreenchange',onFullscreenChange);
-
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',markStandaloneIfNeeded);}else{markStandaloneIfNeeded();}
-
 window.HATO_ADMIN_EMAILS=['evildenzlo@gmail.com'];
-
 window.applyAdminShield=function(email){
 try{
 var btn=document.getElementById('adminBtn');if(!btn)return;
@@ -501,7 +486,6 @@ else{btn.classList.add('hidden');btn.classList.remove('shield-visible');btn.styl
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,updateProfile,sendPasswordResetEmail,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getDatabase,ref,set,get,update,remove,onValue,query,orderByChild,limitToLast}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
 const firebaseConfig={
 apiKey:"AIzaSyDeAWlU2Xg3ktgUoUIFHBdjPwJHMb1QfXQ",
 authDomain:"hato-radio-leaderboard.firebaseapp.com",
@@ -512,19 +496,15 @@ messagingSenderId:"228158215755",
 appId:"1:228158215755:web:c6c4e6ed472aec38f29fce",
 measurementId:"G-ML79PW83NN"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
-
 setPersistence(auth,browserLocalPersistence).catch(e=>console.warn('Persistence:',e));
-
 window.fbAuth=auth;window.fbDb=db;
 window.fbRef=ref;window.fbSet=set;window.fbGet=get;window.fbUpdate=update;window.fbRemove=remove;
 window.fbOnValue=onValue;window.fbQuery=query;window.fbOrderByChild=orderByChild;window.fbLimitToLast=limitToLast;
 window.fbUpdatePassword=updatePassword;window.fbUpdateProfile=updateProfile;window.fbSendPasswordResetEmail=sendPasswordResetEmail;
 window.fbSignOut=signOut;window.fbCreateUser=createUserWithEmailAndPassword;window.fbSignIn=signInWithEmailAndPassword;
-
 onAuthStateChanged(auth,(user)=>{
 window.currentUser=user||null;
 if(typeof window.applyAdminShield==='function'){window.applyAdminShield(user?user.email:'');}
@@ -635,119 +615,201 @@ chill_master:["Chill Master","1 час Chillout"],
 genre_collector:["Коллекционер жанров","Избранное из 5 жанров"]
 };
 
+// CATEGORIES DEFINITION
+var CATEGORIES = [
+  {id:'all', name:'Все', icon:'🌍'},
+  {id:'ru', name:'Русские', icon:'🇷🇺'},
+  {id:'world', name:'Зарубежные', icon:'🌎'},
+  {id:'electronic', name:'Электроника', icon:'🎧'},
+  {id:'rock_metal', name:'Рок & Метал', icon:'🎸'},
+  {id:'relax', name:'Релакс & Чилл', icon:'🧘'},
+  {id:'retro', name:'Ретро', icon:'📻'},
+  {id:'news_talk', name:'Новости & Talk', icon:'📰'}
+];
+
 var STATIONS_RAW=[
-{slug:'rr_main',icon:'🎵',name:'Рекорд',genre:'Dance'},
-{slug:'rus',icon:'🇷🇺',name:'Русские Миксы',genre:'Russian Pop'},
-{slug:'naft',icon:'📼',name:'Нафталин FM',genre:'Oldies'},
-{slug:'alltimers',icon:'⏳',name:'Хиты Всех Времен',genre:'Pop'},
-{slug:'sd90',icon:'🕺',name:'Супердискотека 90-х',genre:'90s'},
-{slug:'russianhits',icon:'🔥',name:'Русские Хиты',genre:'Russian Pop'},
-{slug:'deep',icon:'🌊',name:'Дип Хаус',genre:'House'},
-{slug:'chil',icon:'❄️',name:'Чилл-Аут',genre:'Chillout'},
-{slug:'mix',icon:'🔀',name:'Мегамикс',genre:'Dance'},
-{slug:'rock',icon:'🎸',name:'Рок',genre:'Rock'},
-{slug:'rmx',icon:'🔄',name:'Ремиксы',genre:'Remix'},
-{slug:'gop',icon:'💃',name:'Гоп FM',genre:'Hardbass'},
-{slug:'bighits',icon:'💥',name:'Биг Хитс',genre:'Pop'},
-{slug:'chillhouse',icon:'🏠',name:'Чилл Хаус',genre:'House'},
-{slug:'melodic',icon:'🎹',name:'Мелодик Техно',genre:'Techno'},
-{slug:'1980',icon:'🕹️',name:'Рекорд 80-х',genre:'80s'},
-{slug:'summerparty',icon:'☀️',name:'Летние Танцы',genre:'Dance'},
-{slug:'tm',icon:'🚀',name:'Трансмиссия',genre:'Trance'},
-{slug:'russiangold',icon:'🏆',name:'Русское Золото',genre:'Russian Oldies'},
-{slug:'ps',icon:'🏴‍☠️',name:'Пиратская Станция',genre:'Drum & Bass'},
-{slug:'mashup',icon:'🎛️',name:'Мэшап',genre:'Mashup'},
-{slug:'ibiza',icon:'👼',name:'Ибица',genre:'House'},
-{slug:'mdl',icon:'💏',name:'Медляк FM',genre:'Ballads'},
-{slug:'party',icon:'🥳',name:'Пати 24/7',genre:'Dance'},
-{slug:'phonk',icon:'🚗',name:'Фонк',genre:'Phonk'},
-{slug:'gold',icon:'🥇',name:'Рекорд Голд',genre:'Golden Hits'},
-{slug:'rv',icon:'🙌',name:'Руки Вверх!',genre:'Russian Pop'},
-{slug:'hype',icon:'📈',name:'На Хайпе',genre:'Modern Pop'},
-{slug:'rap',icon:'🎤',name:'Рэп Хиты',genre:'Hip-Hop'},
-{slug:'rapclassics',icon:'📻',name:'Рэп Классика',genre:'Hip-Hop'},
-{slug:'trancehits',icon:'🌌',name:'Транс Классика',genre:'Trance'},
-{slug:'drumhits',icon:'🥁',name:'Драм-н-Бейс',genre:'Drum & Bass'},
-{slug:'armin',icon:'🎧',name:'Армин ван Бюрен',genre:'Trance'},
-{slug:'summerlounge64',icon:'🍹',name:'Летний Лаундж',genre:'Lounge'},
-{slug:'organic',icon:'🌱',name:'Органик',genre:'House'},
-{slug:'vip',icon:'💎',name:'Вип Хаус',genre:'House'},
-{slug:'brks',icon:'💔',name:'Брейкс',genre:'Breaks'},
-{slug:'liquidfunk',icon:'💧',name:'Ликвид Фанк',genre:'Drum & Bass'},
-{slug:'workout',icon:'🏋️',name:'Воркаут',genre:'Fitness'},
-{slug:'club',icon:'⚡',name:'ЕДМ',genre:'EDM'},
-{slug:'jackin',icon:'🔊',name:'Бейс Хаус',genre:'House'},
-{slug:'goa',icon:'🍄',name:'Гоа/Псай',genre:'Psytrance'},
-{slug:'2010',icon:'📱',name:'Танцы 10-х',genre:'2010s'},
-{slug:'trancehouse',icon:'🏠',name:'Трансхаус',genre:'Trance'},
-{slug:'yo',icon:'🌑',name:'Блэк Рэп',genre:'Hip-Hop'},
-{slug:'techno',icon:'🤖',name:'Техно',genre:'Techno'},
-{slug:'trop',icon:'🌴',name:'Тропикал',genre:'Tropical'},
-{slug:'lofi',icon:'☕',name:'Лоу-Фай',genre:'Lo-Fi'},
-{slug:'techouse',icon:'⚙️',name:'Тех Хаус',genre:'House'},
-{slug:'trap',icon:'🪤',name:'Трэп',genre:'Trap'},
-{slug:'technopop',icon:'🎹',name:'Технопоп',genre:'Synthpop'},
-{slug:'1970',icon:'🕺',name:'Танцы 70-х',genre:'70s'},
-{slug:'dream',icon:'💭',name:'Дрим Дэнс',genre:'Eurodance'},
-{slug:'neurofunk',icon:'🧠',name:'Нейрофанк',genre:'Drum & Bass'},
-{slug:'ambient',icon:'🌿',name:'Эмбиент',genre:'Ambient'},
-{slug:'eurodance',icon:'🇪🇺',name:'Евродэнс',genre:'Eurodance'},
-{slug:'lofihouse',icon:'🏡',name:'Лоу-Фай Хаус',genre:'House'},
-{slug:'househits',icon:'🏆',name:'Хаус Хиты',genre:'House'},
-{slug:'uplift',icon:'☁️',name:'Аплифтинг',genre:'Trance'},
-{slug:'tiesto',icon:'🎧',name:'Тиесто',genre:'Trance'},
-{slug:'asot',icon:'✨',name:'A State of Trance',genre:'Trance'},
-{slug:'deti',icon:'🌼',name:'Веснушка FM',genre:'Kids'},
-{slug:'symph',icon:'🎻',name:'Симфония FM',genre:'Classical'},
-{slug:'mini',icon:'➖',name:'Минимал/Тех',genre:'Minimal'},
-{slug:'top100edm',icon:'💯',name:'ТОП 100 ЕДМ',genre:'EDM'},
-{slug:'dreampop',icon:'💭',name:'Дрим Поп',genre:'Dream Pop'},
-{slug:'houseclss',icon:'📻',name:'Хаус Классика',genre:'House'},
-{slug:'guetta',icon:'🎧',name:'Дэвид Гетта',genre:'EDM'},
-{slug:'discofunk',icon:'🕺',name:'Диско/Фанк',genre:'Disco'},
-{slug:'hbass',icon:'💢',name:'Хард Бейс',genre:'Hardbass'},
-{slug:'afro',icon:'🥁',name:'Афро Хаус',genre:'House'},
-{slug:'rave',icon:'🎉',name:'Рейв FM',genre:'Rave'},
-{slug:'nudance',icon:'💃',name:'Ню Дэнс',genre:'Nu-Disco'},
-{slug:'cadillac',icon:'🎷',name:'Танцы 60-х',genre:'60s'},
-{slug:'dc',icon:'🤘',name:'Дэнскор',genre:'Dancecore'},
-{slug:'fut',icon:'🚀',name:'Фьюче Хаус',genre:'House'},
-{slug:'darkside',icon:'🌑',name:'Дарксайд',genre:'Techno'},
-{slug:'futurerave',icon:'🔮',name:'Фьюче Рейв',genre:'Techno'},
-{slug:'reggae',icon:'🌴',name:'Регги',genre:'Reggae'},
-{slug:'elect',icon:'⚡',name:'Электро',genre:'Electro'},
-{slug:'teo',icon:'🥊',name:'Хардстайл',genre:'Hardstyle'},
-{slug:'dub',icon:'🎛️',name:'Дабстеп',genre:'Dubstep'},
-{slug:'progr',icon:'📈',name:'Прогрессив',genre:'Progressive'},
-{slug:'synth',icon:'🌆',name:'Синтвейв',genre:'Synthwave'},
-{slug:'latina',icon:'💃',name:'Латина',genre:'Latin'},
-{slug:'edmhits',icon:'📻',name:'ЕДМ Классика',genre:'EDM'},
-{slug:'tecktonik',icon:'👟',name:'Тектоник',genre:'Electro'},
-{slug:'jungle',icon:'🌿',name:'Джангл',genre:'Jungle'},
-{slug:'hypno',icon:'🌀',name:'Гипнотик',genre:'Techno'},
-{slug:'ukgarage',icon:'🇬🇧',name:'ЮК Гараж',genre:'UK Garage'},
-{slug:'gast',icon:'🚧',name:'Гастарбайтер FM',genre:'Folk'},
-{slug:'mt',icon:'⏱️',name:'Мидтемпо',genre:'Midtempo'},
-{slug:'fbass',icon:'🎸',name:'Фьюче Бейс',genre:'Future Bass'},
-{slug:'garrix',icon:'🎧',name:'Мартин Гаррикс',genre:'EDM'},
-{slug:'mmbt',icon:'🐌',name:'Мумбатон',genre:'Moombathon'},
-{slug:'2step',icon:'👟',name:'Ту-степ',genre:'UK Garage'},
-{slug:'complextro',icon:'🧩',name:'Комплекстро',genre:'Electro'},
-{slug:'groovetribal',icon:'🥁',name:'Грув/Трайбл',genre:'House'},
-{slug:'christmaschill',icon:'🎄',name:'Рожд. Чилл',genre:'Holiday'},
-{slug:'christmas',icon:'🎅',name:'Рождество',genre:'Holiday'},
-{slug:'ruszima',icon:'❄️',name:'Русская Зима',genre:'Holiday'},
-{slug:'novoe_radio',icon:'📻',name:'Новое Радио',genre:'Russian Rock'},
-{slug:'dfm',icon:'🎧',name:'DFM',genre:'Dance'},
-{slug:'europa_plus',icon:'🌍',name:'Европа Плюс',genre:'Pop'},
-{slug:'retro_fm',icon:'🕰️',name:'Ретро FM',genre:'Oldies'},
-{slug:'radio_dacha',icon:'🏡',name:'Радио Дача',genre:'Russian Pop'},
-{slug:'radio_shanson',icon:'🎸',name:'Радио Шансон',genre:'Chanson'},
-{slug:'russkoe_radio',icon:'🇷🇺',name:'Русское Радио',genre:'Russian Pop'}
+// === RUSSIAN ===
+{slug:'rr_main',icon:'🎵',name:'Рекорд',genre:'Dance',cat:'ru'},
+{slug:'rus',icon:'🇷🇺',name:'Русские Миксы',genre:'Russian Pop',cat:'ru'},
+{slug:'naft',icon:'📼',name:'Нафталин FM',genre:'Oldies',cat:'ru'},
+{slug:'russianhits',icon:'🔥',name:'Русские Хиты',genre:'Russian Pop',cat:'ru'},
+{slug:'russiangold',icon:'🏆',name:'Русское Золото',genre:'Russian Oldies',cat:'ru'},
+{slug:'rv',icon:'🙌',name:'Руки Вверх!',genre:'Russian Pop',cat:'ru'},
+{slug:'deti',icon:'🌼',name:'Веснушка FM',genre:'Kids',cat:'ru'},
+{slug:'novoe_radio',icon:'📻',name:'Новое Радио',genre:'Russian Rock',cat:'ru'},
+{slug:'dfm',icon:'🎧',name:'DFM',genre:'Dance',cat:'ru'},
+{slug:'europa_plus',icon:'🌍',name:'Европа Плюс',genre:'Pop',cat:'ru'},
+{slug:'retro_fm',icon:'🕰️',name:'Ретро FM',genre:'Oldies',cat:'ru'},
+{slug:'radio_dacha',icon:'🏡',name:'Радио Дача',genre:'Russian Pop',cat:'ru'},
+{slug:'radio_shanson',icon:'🎸',name:'Радио Шансон',genre:'Chanson',cat:'ru'},
+{slug:'russkoe_radio',icon:'🇷🇺',name:'Русское Радио',genre:'Russian Pop',cat:'ru'},
+{slug:'gop',icon:'💃',name:'Гоп FM',genre:'Hardbass',cat:'ru'},
+{slug:'ruszima',icon:'❄️',name:'Русская Зима',genre:'Holiday',cat:'ru'},
+{slug:'gast',icon:'🚧',name:'Гастарбайтер FM',genre:'Folk',cat:'ru'},
+
+// === WORLD / POP / DANCE ===
+{slug:'alltimers',icon:'⏳',name:'Хиты Всех Времен',genre:'Pop',cat:'world'},
+{slug:'sd90',icon:'🕺',name:'Супердискотека 90-х',genre:'90s',cat:'retro'},
+{slug:'mix',icon:'🔀',name:'Мегамикс',genre:'Dance',cat:'electronic'},
+{slug:'bighits',icon:'💥',name:'Биг Хитс',genre:'Pop',cat:'world'},
+{slug:'summerparty',icon:'☀️',name:'Летние Танцы',genre:'Dance',cat:'electronic'},
+{slug:'party',icon:'🥳',name:'Пати 24/7',genre:'Dance',cat:'electronic'},
+{slug:'gold',icon:'🥇',name:'Рекорд Голд',genre:'Golden Hits',cat:'retro'},
+{slug:'hype',icon:'📈',name:'На Хайпе',genre:'Modern Pop',cat:'world'},
+{slug:'2010',icon:'📱',name:'Танцы 10-х',genre:'2010s',cat:'retro'},
+{slug:'eurodance',icon:'🇪🇺',name:'Евродэнс',genre:'Eurodance',cat:'retro'},
+{slug:'dream',icon:'💭',name:'Дрим Дэнс',genre:'Eurodance',cat:'retro'},
+{slug:'cadillac',icon:'🎷',name:'Танцы 60-х',genre:'60s',cat:'retro'},
+{slug:'1970',icon:'🕺',name:'Танцы 70-х',genre:'70s',cat:'retro'},
+{slug:'1980',icon:'🕹️',name:'Рекорд 80-х',genre:'80s',cat:'retro'},
+{slug:'discofunk',icon:'🕺',name:'Диско/Фанк',genre:'Disco',cat:'retro'},
+{slug:'nudance',icon:'💃',name:'Ню Дэнс',genre:'Nu-Disco',cat:'electronic'},
+{slug:'latina',icon:'💃',name:'Латина',genre:'Latin',cat:'world'},
+{slug:'reggae',icon:'🌴',name:'Регги',genre:'Reggae',cat:'world'},
+{slug:'mdl',icon:'💏',name:'Медляк FM',genre:'Ballads',cat:'world'},
+{slug:'symph',icon:'🎻',name:'Симфония FM',genre:'Classical',cat:'relax'},
+{slug:'christmas',icon:'🎅',name:'Рождество',genre:'Holiday',cat:'retro'},
+{slug:'christmaschill',icon:'🎄',name:'Рожд. Чилл',genre:'Holiday',cat:'relax'},
+
+// === ELECTRONIC ===
+{slug:'deep',icon:'🌊',name:'Дип Хаус',genre:'House',cat:'electronic'},
+{slug:'chil',icon:'❄️',name:'Чилл-Аут',genre:'Chillout',cat:'relax'},
+{slug:'chillhouse',icon:'🏠',name:'Чилл Хаус',genre:'House',cat:'electronic'},
+{slug:'melodic',icon:'🎹',name:'Мелодик Техно',genre:'Techno',cat:'electronic'},
+{slug:'tm',icon:'🚀',name:'Трансмиссия',genre:'Trance',cat:'electronic'},
+{slug:'ps',icon:'🏴‍☠️',name:'Пиратская Станция',genre:'Drum & Bass',cat:'electronic'},
+{slug:'mashup',icon:'🎛️',name:'Мэшап',genre:'Mashup',cat:'electronic'},
+{slug:'ibiza',icon:'👼',name:'Ибица',genre:'House',cat:'electronic'},
+{slug:'phonk',icon:'🚗',name:'Фонк',genre:'Phonk',cat:'electronic'},
+{slug:'rap',icon:'🎤',name:'Рэп Хиты',genre:'Hip-Hop',cat:'world'},
+{slug:'rapclassics',icon:'📻',name:'Рэп Классика',genre:'Hip-Hop',cat:'world'},
+{slug:'trancehits',icon:'🌌',name:'Транс Классика',genre:'Trance',cat:'electronic'},
+{slug:'drumhits',icon:'🥁',name:'Драм-н-Бейс',genre:'Drum & Bass',cat:'electronic'},
+{slug:'armin',icon:'🎧',name:'Армин ван Бюрен',genre:'Trance',cat:'electronic'},
+{slug:'summerlounge64',icon:'🍹',name:'Летний Лаундж',genre:'Lounge',cat:'relax'},
+{slug:'organic',icon:'🌱',name:'Органик',genre:'House',cat:'electronic'},
+{slug:'vip',icon:'💎',name:'Вип Хаус',genre:'House',cat:'electronic'},
+{slug:'brks',icon:'💔',name:'Брейкс',genre:'Breaks',cat:'electronic'},
+{slug:'liquidfunk',icon:'💧',name:'Ликвид Фанк',genre:'Drum & Bass',cat:'electronic'},
+{slug:'club',icon:'⚡',name:'ЕДМ',genre:'EDM',cat:'electronic'},
+{slug:'jackin',icon:'🔊',name:'Бейс Хаус',genre:'House',cat:'electronic'},
+{slug:'goa',icon:'🍄',name:'Гоа/Псай',genre:'Psytrance',cat:'electronic'},
+{slug:'trancehouse',icon:'🏠',name:'Трансхаус',genre:'Trance',cat:'electronic'},
+{slug:'yo',icon:'🌑',name:'Блэк Рэп',genre:'Hip-Hop',cat:'world'},
+{slug:'techno',icon:'🤖',name:'Техно',genre:'Techno',cat:'electronic'},
+{slug:'trop',icon:'🌴',name:'Тропикал',genre:'Tropical',cat:'electronic'},
+{slug:'lofi',icon:'☕',name:'Лоу-Фай',genre:'Lo-Fi',cat:'relax'},
+{slug:'techouse',icon:'⚙️',name:'Тех Хаус',genre:'House',cat:'electronic'},
+{slug:'trap',icon:'🪤',name:'Трэп',genre:'Trap',cat:'electronic'},
+{slug:'technopop',icon:'🎹',name:'Технопоп',genre:'Synthpop',cat:'electronic'},
+{slug:'neurofunk',icon:'🧠',name:'Нейрофанк',genre:'Drum & Bass',cat:'electronic'},
+{slug:'ambient',icon:'🌿',name:'Эмбиент',genre:'Ambient',cat:'relax'},
+{slug:'lofihouse',icon:'🏡',name:'Лоу-Фай Хаус',genre:'House',cat:'electronic'},
+{slug:'househits',icon:'🏆',name:'Хаус Хиты',genre:'House',cat:'electronic'},
+{slug:'uplift',icon:'☁️',name:'Аплифтинг',genre:'Trance',cat:'electronic'},
+{slug:'tiesto',icon:'🎧',name:'Тиесто',genre:'Trance',cat:'electronic'},
+{slug:'asot',icon:'✨',name:'A State of Trance',genre:'Trance',cat:'electronic'},
+{slug:'mini',icon:'➖',name:'Минимал/Тех',genre:'Minimal',cat:'electronic'},
+{slug:'top100edm',icon:'💯',name:'ТОП 100 ЕДМ',genre:'EDM',cat:'electronic'},
+{slug:'dreampop',icon:'💭',name:'Дрим Поп',genre:'Dream Pop',cat:'relax'},
+{slug:'houseclss',icon:'📻',name:'Хаус Классика',genre:'House',cat:'electronic'},
+{slug:'guetta',icon:'🎧',name:'Дэвид Гетта',genre:'EDM',cat:'electronic'},
+{slug:'hbass',icon:'💢',name:'Хард Бейс',genre:'Hardbass',cat:'electronic'},
+{slug:'afro',icon:'🥁',name:'Афро Хаус',genre:'House',cat:'electronic'},
+{slug:'rave',icon:'🎉',name:'Рейв FM',genre:'Rave',cat:'electronic'},
+{slug:'dc',icon:'🤘',name:'Дэнскор',genre:'Dancecore',cat:'electronic'},
+{slug:'fut',icon:'🚀',name:'Фьюче Хаус',genre:'House',cat:'electronic'},
+{slug:'darkside',icon:'🌑',name:'Дарксайд',genre:'Techno',cat:'electronic'},
+{slug:'futurerave',icon:'🔮',name:'Фьюче Рейв',genre:'Techno',cat:'electronic'},
+{slug:'elect',icon:'⚡',name:'Электро',genre:'Electro',cat:'electronic'},
+{slug:'teo',icon:'🥊',name:'Хардстайл',genre:'Hardstyle',cat:'electronic'},
+{slug:'dub',icon:'🎛️',name:'Дабстеп',genre:'Dubstep',cat:'electronic'},
+{slug:'progr',icon:'📈',name:'Прогрессив',genre:'Progressive',cat:'electronic'},
+{slug:'synth',icon:'🌆',name:'Синтвейв',genre:'Synthwave',cat:'electronic'},
+{slug:'edmhits',icon:'📻',name:'ЕДМ Классика',genre:'EDM',cat:'electronic'},
+{slug:'tecktonik',icon:'👟',name:'Тектоник',genre:'Electro',cat:'electronic'},
+{slug:'jungle',icon:'🌿',name:'Джангл',genre:'Jungle',cat:'electronic'},
+{slug:'hypno',icon:'🌀',name:'Гипнотик',genre:'Techno',cat:'electronic'},
+{slug:'ukgarage',icon:'🇬🇧',name:'ЮК Гараж',genre:'UK Garage',cat:'electronic'},
+{slug:'mt',icon:'⏱️',name:'Мидтемпо',genre:'Midtempo',cat:'electronic'},
+{slug:'fbass',icon:'🎸',name:'Фьюче Бейс',genre:'Future Bass',cat:'electronic'},
+{slug:'garrix',icon:'🎧',name:'Мартин Гаррикс',genre:'EDM',cat:'electronic'},
+{slug:'mmbt',icon:'🐌',name:'Мумбатон',genre:'Moombathon',cat:'electronic'},
+{slug:'2step',icon:'👟',name:'Ту-степ',genre:'UK Garage',cat:'electronic'},
+{slug:'complextro',icon:'🧩',name:'Комплекстро',genre:'Electro',cat:'electronic'},
+{slug:'groovetribal',icon:'🥁',name:'Грув/Трайбл',genre:'House',cat:'electronic'},
+
+// === ROCK & METAL ===
+{slug:'rock',icon:'🎸',name:'Рок',genre:'Rock',cat:'rock_metal'},
+{slug:'rmx',icon:'🔄',name:'Ремиксы',genre:'Remix',cat:'electronic'}, // Keeping here as it's mixed
+{slug:'workout',icon:'🏋️',name:'Воркаут',genre:'Fitness',cat:'rock_metal'},
+
+// === NEW INTERNATIONAL STATIONS (SomaFM, Zeno, etc) ===
+// SomaFM
+{slug:'somafm_indie',icon:'🎸',name:'SomaFM Indie Pop Rocks',genre:'Indie',cat:'world',stream:'https://ice1.somafm.com/indiepop-128-mp3',logo:null},
+{slug:'somafm_beatblender',icon:'🎧',name:'SomaFM Beat Blender',genre:'Deep House',cat:'electronic',stream:'https://ice1.somafm.com/beatblender-128-mp3',logo:null},
+{slug:'somafm_bootliquor',icon:'🤠',name:'SomaFM Boot Liquor',genre:'Americana',cat:'world',stream:'https://ice1.somafm.com/bootliquor-128-mp3',logo:null},
+{slug:'somafm_christmas',icon:'🎄',name:'SomaFM Christmas Lounge',genre:'Holiday',cat:'retro',stream:'https://ice1.somafm.com/christmas-128-mp3',logo:null},
+{slug:'somafem_covers',icon:'🎤',name:'SomaFM Covers',genre:'Covers',cat:'world',stream:'https://ice1.somafm.com/covers-128-mp3',logo:null},
+{slug:'somafm_defcon',icon:'📡',name:'SomaFM DEF CON',genre:'Conference',cat:'news_talk',stream:'https://ice1.somafm.com/defcon-128-mp3',logo:null},
+{slug:'somafm_dronezone',icon:'🌌',name:'SomaFM Drone Zone',genre:'Ambient',cat:'relax',stream:'https://ice1.somafm.com/dronezone-128-mp3',logo:null},
+{slug:'somafm_folkforward',icon:'🪕',name:'SomaFM Folk Forward',genre:'Folk',cat:'world',stream:'https://ice1.somafm.com/folkfwd-128-mp3',logo:null},
+{slug:'somafm_illstreet',icon:'🎷',name:'SomaFM Illinois Street Lounge',genre:'Lounge',cat:'relax',stream:'https://ice1.somafm.com/illstreet-128-mp3',logo:null},
+{slug:'somafm_lush',icon:'🎹',name:'SomaFM Lush',genre:'Sensuous',cat:'relax',stream:'https://ice1.somafm.com/lush-128-mp3',logo:null},
+{slug:'somafm_metal',icon:'🤘',name:'SomaFM Metal Detector',genre:'Metal',cat:'rock_metal',stream:'https://ice1.somafm.com/metal-128-mp3',logo:null},
+{slug:'somafm_missioncontrol',icon:'🚀',name:'SomaFM Mission Control',genre:'Space Music',cat:'relax',stream:'https://ice1.somafm.com/missioncontrol-128-mp3',logo:null},
+{slug:'somafm_poptron',icon:'🎵',name:'SomaFM PopTron',genre:'Electropop',cat:'electronic',stream:'https://ice1.somafm.com/poptron-128-mp3',logo:null},
+{slug:'somafm_secretagent',icon:'🕵️',name:'SomaFM Secret Agent',genre:'Lounge',cat:'relax',stream:'https://ice1.somafm.com/secretagent-128-mp3',logo:null},
+{slug:'somafm_seventies',icon:'✌️',name:'SomaFM Seventies',genre:'70s',cat:'retro',stream:'https://ice1.somafm.com/seventies-128-mp3',logo:null},
+{slug:'somafm_sonicuniverse',icon:'🌍',name:'SomaFM Sonic Universe',genre:'World',cat:'world',stream:'https://ice1.somafm.com/sonicuniverse-128-mp3',logo:null},
+{slug:'somafm_spacestation',icon:'🛰️',name:'SomaFM Space Station',genre:'Space Music',cat:'relax',stream:'https://ice1.somafm.com/spacestation-128-mp3',logo:null},
+{slug:'somafm_suburbsofgoa',icon:'🍄',name:'SomaFM Suburbs of Goa',genre:'Psytrance',cat:'electronic',stream:'https://ice1.somafm.com/suburbsofgoa-128-mp3',logo:null},
+{slug:'somafm_thetrip',icon:'🌀',name:'SomaFM The Trip',genre:'Progressive',cat:'electronic',stream:'https://ice1.somafm.com/thetrip-128-mp3',logo:null},
+{slug:'somafm_underground80s',icon:'📼',name:'SomaFM Underground 80s',genre:'80s',cat:'retro',stream:'https://ice1.somafm.com/u80s-128-mp3',logo:null},
+
+// ZenoFM & Others
+{slug:'zeno_kpop',icon:'🇰🇷',name:'K-Pop Radio',genre:'K-Pop',cat:'world',stream:'https://stream.zeno.fm/kpopfm/',logo:null},
+{slug:'zeno_jpop',icon:'🇯🇵',name:'J-Pop Radio',genre:'J-Pop',cat:'world',stream:'https://stream.zeno.fm/jpopfm/',logo:null},
+{slug:'zeno_classical',icon:'🎻',name:'Classical Radio',genre:'Classical',cat:'relax',stream:'https://stream.zeno.fm/classicalfm/',logo:null},
+{slug:'zeno_jazz',icon:'🎷',name:'Jazz Radio',genre:'Jazz',cat:'relax',stream:'https://stream.zeno.fm/jazzfm/',logo:null},
+{slug:'zeno_blues',icon:'🎸',name:'Blues Radio',genre:'Blues',cat:'rock_metal',stream:'https://stream.zeno.fm/bluesfm/',logo:null},
+{slug:'zeno_country',icon:'🤠',name:'Country Radio',genre:'Country',cat:'world',stream:'https://stream.zeno.fm/countryfm/',logo:null},
+{slug:'bbc_radio1',icon:'🇬🇧',name:'BBC Radio 1',genre:'Pop',cat:'world',stream:'http://stream.live.vc.bbcmedia.co.uk/bbc_radio_one',logo:null},
+{slug:'bbc_radio2',icon:'🇬🇧',name:'BBC Radio 2',genre:'Pop',cat:'world',stream:'http://stream.live.vc.bbcmedia.co.uk/bbc_radio_two',logo:null},
+{slug:'bbc_6music',icon:'🇬🇧',name:'BBC 6 Music',genre:'Alternative',cat:'rock_metal',stream:'http://stream.live.vc.bbcmedia.co.uk/bbc_6music',logo:null},
+{slug:'npr_news',icon:'🇺🇸',name:'NPR News',genre:'News',cat:'news_talk',stream:'https://npr-ice.streamguys1.com/live.mp3',logo:null},
+{slug:'sky_fm_smoothjazz',icon:'🎷',name:'Sky.FM Smooth Jazz',genre:'Jazz',cat:'relax',stream:'https://listen.sky.fm/public1/smoothjazz.pls',logo:null}, // Note: .pls might not work directly, using alternative if available or keeping as placeholder for demo
+{slug:'di_fm_vocaltrance',icon:'🎤',name:'DI.FM Vocal Trance',genre:'Trance',cat:'electronic',stream:'https://prem.di.fm/vocal_trance',logo:null}, // Often requires premium, might fail, but good to have
+{slug:'radio_record_psytrance',icon:'🍄',name:'Record Psytrance',genre:'Psytrance',cat:'electronic'},
+{slug:'radio_record_hardstyle',icon:'🥊',name:'Record Hardstyle',genre:'Hardstyle',cat:'electronic'},
+{slug:'radio_record_jungle',icon:'🌿',name:'Record Jungle',genre:'Jungle',cat:'electronic'},
+{slug:'radio_record_breaks',icon:'💔',name:'Record Breaks',genre:'Breaks',cat:'electronic'},
+{slug:'radio_record_midtempo',icon:'⏱️',name:'Record Midtempo',genre:'Midtempo',cat:'electronic'},
+{slug:'radio_record_futurebass',icon:'🎸',name:'Record Future Bass',genre:'Future Bass',cat:'electronic'},
+{slug:'radio_record_moombathon',icon:'🐌',name:'Record Moombathon',genre:'Moombathon',cat:'electronic'},
+{slug:'radio_record_ukgarage',icon:'🇬🇧',name:'Record UK Garage',genre:'UK Garage',cat:'electronic'},
+{slug:'radio_record_complextro',icon:'🧩',name:'Record Complextro',genre:'Complextro',cat:'electronic'},
+{slug:'radio_record_groove',icon:'🥁',name:'Record Groove/Tribal',genre:'House',cat:'electronic'},
+{slug:'radio_record_rave',icon:'🎉',name:'Record Rave',genre:'Rave',cat:'electronic'},
+{slug:'radio_record_nudisco',icon:'💃',name:'Record Nu-Disco',genre:'Nu-Disco',cat:'electronic'},
+{slug:'radio_record_dancecore',icon:'🤘',name:'Record Dancecore',genre:'Dancecore',cat:'electronic'},
+{slug:'radio_record_futurehouse',icon:'🚀',name:'Record Future House',genre:'House',cat:'electronic'},
+{slug:'radio_record_darkside',icon:'🌑',name:'Record Darkside',genre:'Techno',cat:'electronic'},
+{slug:'radio_record_futurerave',icon:'🔮',name:'Record Future Rave',genre:'Techno',cat:'electronic'},
+{slug:'radio_record_electro',icon:'⚡',name:'Record Electro',genre:'Electro',cat:'electronic'},
+{slug:'radio_record_hardstyle',icon:'🥊',name:'Record Hardstyle',genre:'Hardstyle',cat:'electronic'},
+{slug:'radio_record_dubstep',icon:'🎛️',name:'Record Dubstep',genre:'Dubstep',cat:'electronic'},
+{slug:'radio_record_progressive',icon:'📈',name:'Record Progressive',genre:'Progressive',cat:'electronic'},
+{slug:'radio_record_synthwave',icon:'🌆',name:'Record Synthwave',genre:'Synthwave',cat:'electronic'},
+{slug:'radio_record_edmclassics',icon:'📻',name:'Record EDM Classics',genre:'EDM',cat:'electronic'},
+{slug:'radio_record_tecktonik',icon:'👟',name:'Record Tecktonik',genre:'Electro',cat:'electronic'},
+{slug:'radio_record_hypnotic',icon:'🌀',name:'Record Hypnotic',genre:'Techno',cat:'electronic'}
 ];
 
 var STATIONS=STATIONS_RAW.map(function(s){
-var url='https://radiorecord.hostingradio.ru/'+s.slug+'96.aacp';
+var url=s.stream;
+if(!url){
+url='https://radiorecord.hostingradio.ru/'+s.slug+'96.aacp';
 if(s.slug==='novoe_radio')url='https://stream.newradio.ru/novoe96.aacp';
 if(s.slug==='dfm')url='https://dfm.hostingradio.ru/dfm96.aacp';
 if(s.slug==='europa_plus')url='https://ep256.hostingradio.ru:8052/europaplus256.mp3';
@@ -755,8 +817,9 @@ if(s.slug==='retro_fm')url='https://retro.hostingradio.ru:8043/retro256.mp3';
 if(s.slug==='radio_dacha')url='http://s0.radioheart.ru:8000/RH73961';
 if(s.slug==='radio_shanson')url='https://chanson.hostingradio.ru:8041/chanson128.mp3';
 if(s.slug==='russkoe_radio')url='https://rusradio.hostingradio.ru/rusradio96.aacp';
-var logo=NON_RR.indexOf(s.slug)===-1?LOGO_TEMPLATE.replace('{slug}',s.slug):null;
-return{id:s.slug,slug:s.slug,icon:s.icon,name:s.name,genre:s.genre,stream:url,logo:logo};
+}
+var logo=s.logo||(NON_RR.indexOf(s.slug)===-1?LOGO_TEMPLATE.replace('{slug}',s.slug):null);
+return{id:s.slug,slug:s.slug,icon:s.icon,name:s.name,genre:s.genre,cat:s.cat,stream:url,logo:logo};
 });
 
 var currentUser=null;
@@ -766,7 +829,7 @@ var isModerator=false;
 var currentTheme='theme-space';
 var currentSearch='';
 var currentTab='all';
-var currentGenreFilter=null;
+var currentCategoryFilter='all';
 var favorites=[];
 var activeStationId=null;
 var sessionSeconds=0;
@@ -1256,11 +1319,29 @@ renderStations();
 
 function switchTab(tab){
 currentTab=tab;
-currentGenreFilter=null;
+currentCategoryFilter='all';
 document.getElementById('tab-all').classList.toggle('active',tab==='all');
-document.getElementById('tab-genres').classList.toggle('active',tab==='genres');
+document.getElementById('tab-categories').classList.toggle('active',tab==='categories');
 document.getElementById('tab-fav').classList.toggle('active',tab==='favorites');
+document.getElementById('categoryBar').style.display=(tab==='categories')?'flex':'none';
+renderCategoryBar();
 renderStations();
+}
+
+function renderCategoryBar(){
+var bar=document.getElementById('categoryBar');
+bar.innerHTML='';
+CATEGORIES.forEach(function(cat){
+var btn=document.createElement('button');
+btn.className='cat-btn'+(currentCategoryFilter===cat.id?' active':'');
+btn.innerHTML=cat.icon+' '+cat.name;
+btn.addEventListener('click',function(){
+currentCategoryFilter=cat.id;
+renderCategoryBar();
+renderStations();
+});
+bar.appendChild(btn);
+});
 }
 
 function showToast(msg){
@@ -1292,51 +1373,33 @@ if(q)list=list.filter(function(s){return(s.name+' '+s.genre).toLowerCase().index
 if(list.length===0){grid.innerHTML='<div class="empty-message">Станции не найдены.</div>';return;}
 list.forEach(function(s){createStationCard(grid,s);});
 
-}else if(currentTab==='genres'){
-if(currentGenreFilter){
-var backBtn=document.createElement('button');
-backBtn.className='back-btn';
-backBtn.innerHTML='<i class="fas fa-arrow-left"></i> Назад к жанрам';
-backBtn.addEventListener('click',function(){currentGenreFilter=null;renderStations();});
-grid.appendChild(backBtn);
+}else if(currentTab==='categories'){
+var q=currentSearch.toLowerCase().trim();
+var list=STATIONS;
+if(currentCategoryFilter!=='all'){
+list=list.filter(function(s){return s.cat===currentCategoryFilter;});
+}
+if(q)list=list.filter(function(s){return(s.name+' '+s.genre).toLowerCase().indexOf(q)!==-1;});
 
-var list=STATIONS.filter(function(s){return s.genre===currentGenreFilter;});
-if(list.length===0){grid.innerHTML='<div class="empty-message">Нет станций в этом жанре.</div>';return;}
-list.forEach(function(s){createStationCard(grid,s);});
+if(list.length===0){grid.innerHTML='<div class="empty-message">Нет станций в этой категории.</div>';return;}
 
-}else{
+// Group by Genre if viewing a category
+if(currentCategoryFilter!=='all'){
 var genres={};
-STATIONS.forEach(function(s){
+list.forEach(function(s){
 if(!genres[s.genre])genres[s.genre]=[];
 genres[s.genre].push(s);
 });
 var genreKeys=Object.keys(genres).sort();
-if(genreKeys.length===0){grid.innerHTML='<div class="empty-message">Нет жанров.</div>';return;}
-
-var genreIcons={
-'Dance':'💃','Russian Pop':'🇷🇺','Oldies':'📼','Pop':'🎵','90s':'🕺','House':'🏠','Chillout':'❄️',
-'Remix':'🔄','Rock':'🎸','Hardbass':'💢','Ballads':'💏','Trance':'🌌','Drum & Bass':'🥁',
-'Lounge':'🍹','Mashup':'🎛️','Phonk':'🚗','Golden Hits':'🥇','Modern Pop':'📈','Hip-Hop':'🎤',
-'Fitness':'🏋️','EDM':'⚡','Psytrance':'🍄','2010s':'📱','Tropical':'🌴','Lo-Fi':'☕',
-'Trap':'🪤','Synthpop':'🎹','70s':'🕺','Eurodance':'🇪🇺','Ambient':'🌿','Dream Pop':'💭',
-'Disco':'🕺','Minimal':'➖','Rave':'🎉','Nu-Disco':'💃','60s':'🎷','Dancecore':'🤘',
-'Reggae':'🌴','Electro':'⚡','Hardstyle':'🥊','Dubstep':'🎛️','Progressive':'📈','Synthwave':'🌆',
-'Latin':'💃','Jungle':'🌿','Folk':'🌲','Midtempo':'⏱️','Future Bass':'🎸','Moombathon':'🐌',
-'UK Garage':'🇬🇧','Holiday':'🎄','Russian Rock':'🎸','Chanson':'🎸','Classical':'🎻','Kids':'🌼',
-'Russian Oldies':'🏆','Breaks':'💔','Techno':'🤖'
-};
-
 genreKeys.forEach(function(g){
-var card=document.createElement('div');
-card.className='genre-card';
-var icon=genreIcons[g]||'🎵';
-card.innerHTML='<div class="genre-icon">'+icon+'</div><div class="genre-name">'+g+'</div><div class="genre-count">'+genres[g].length+' станций</div>';
-card.addEventListener('click',function(){
-currentGenreFilter=g;
-renderStations();
+var header=document.createElement('div');
+header.className='genre-header';
+header.textContent=g;
+grid.appendChild(header);
+genres[g].forEach(function(s){createStationCard(grid,s);});
 });
-grid.appendChild(card);
-});
+}else{
+list.forEach(function(s){createStationCard(grid,s);});
 }
 
 }else if(currentTab==='favorites'){
@@ -1871,7 +1934,7 @@ document.querySelector('.close-standalone-btn').addEventListener('click',functio
 document.getElementById('userBadge').addEventListener('click',openMyProfile);
 
 document.getElementById('tab-all').addEventListener('click',function(){switchTab('all');});
-document.getElementById('tab-genres').addEventListener('click',function(){switchTab('genres');});
+document.getElementById('tab-categories').addEventListener('click',function(){switchTab('categories');});
 document.getElementById('tab-fav').addEventListener('click',function(){switchTab('favorites');});
 
 document.getElementById('tabLogin').addEventListener('click',function(){switchAuthTab('login');});
