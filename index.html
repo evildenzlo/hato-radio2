@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-/* CSS остался без изменений, так как он корректен */
+/* CSS остался прежним */
 :root, .theme-vintage {--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none;}
 .theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border);}
 .theme-futurism{--bg-main:#09090b;--bg-pattern:linear-gradient(rgba(6,182,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.05) 1px,transparent 1px);--bg-pattern-size:30px 30px;--panel-bg:#18181b;--panel-hover:#27272a;--panel-border:#3f3f46;--accent:#d946ef;--accent-hover:#e879f9;--text-main:#e0f2fe;--text-muted:#71717a;--gold:#06b6d4;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(6,182,212,.4);}
@@ -151,6 +151,8 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .profile-info h3{margin:0 0 6px 0;font-size:20px;color:var(--text-main);border:none;padding:0;}
 .profile-info .profile-email{font-size:13px;color:var(--text-muted);font-family:var(--font-mono);}
 .profile-info .profile-bio{font-size:13px;color:var(--text-muted);margin-top:6px;white-space:pre-wrap;word-break:break-word;}
+.profile-status{font-size:12px;color:var(--accent);margin-top:4px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.profile-status.offline{color:var(--text-muted);}
 
 .profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:20px 0;}
 .profile-stat{background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);padding:12px;text-align:center;}
@@ -199,7 +201,8 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .top-station-row .time{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
 
 .fav-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
-.fav-mini{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-main);border:1px solid var(--panel-border);border-radius:var(--card-radius);}
+.fav-mini{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-main);border:1px solid var(--panel-border);border-radius:var(--card-radius);cursor:pointer;transition:.2s;}
+.fav-mini:hover{border-color:var(--accent);transform:translateX(2px);}
 .fav-mini img{width:24px;height:24px;border-radius:4px;flex-shrink:0;}
 .fav-mini .fav-mini-emoji{font-size:20px;flex-shrink:0;}
 .fav-mini .fav-mini-name{font-size:13px;font-weight:600;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -733,7 +736,10 @@ const UI_TEXT = {
     statPlays: "Запусков",
     statStations: "Станций",
     statFavorites: "Избранных",
-    statAchievements: "Достижений"
+    statAchievements: "Достижений",
+    statusOnline: "В сети",
+    statusOffline: "Был(а) в сети",
+    statusListening: "Слушает"
   },
   en: {
     searchPlaceholder: "Search...",
@@ -822,7 +828,10 @@ const UI_TEXT = {
     statPlays: "Plays",
     statStations: "Stations",
     statFavorites: "Favorites",
-    statAchievements: "Achievements"
+    statAchievements: "Achievements",
+    statusOnline: "Online",
+    statusOffline: "Last seen",
+    statusListening: "Listening to"
   },
   hy: {
     searchPlaceholder: "Որոնում...",
@@ -911,8 +920,29 @@ const UI_TEXT = {
     statPlays: "Միացումներ",
     statStations: "Կայաններ",
     statFavorites: "Սիրելիներ",
-    statAchievements: "Ձեռքբերումներ"
+    statAchievements: "Ձեռքբերումներ",
+    statusOnline: "Առցանց",
+    statusOffline: "Վերջին այցը",
+    statusListening: "Լսում է"
   }
+};
+
+const STATION_NAMES = {
+  ru: {
+    novoe_radio:'Новое Радио',rr_main:'Рекорд',rus:'Русские Миксы',naft:'Нафталин FM',alltimers:'Хиты Всех Времен',sd90:'Супердискотека 90-х',russianhits:'Русские Хиты',deep:'Дип Хаус',chil:'Чилл-Аут',mix:'Мегамикс',rock:'Рок',rmx:'Ремиксы',gop:'Гоп FM',bighits:'Биг Хитс',chillhouse:'Чилл Хаус',melodic:'Мелодик Техно',1980:'Рекорд 80-х',summerparty:'Летние Танцы',tm:'Трансмиссия',russiangold:'Русское Золото',ps:'Пиратская Станция',mashup:'Мэшап',ibiza:'Ибица',mdl:'Медляк FM',party:'Пати 24/7',phonk:'Фонк',gold:'Рекорд Голд',rv:'Руки Вверх!',hype:'На Хайпе',rap:'Рэп Хиты',rapclassics:'Рэп Классика',trancehits:'Транс Классика',drumhits:'Драм-н-Бейс',armin:'Армин ван Бюрен',summerlounge64:'Летний Лаундж',organic:'Органик',vip:'Вип Хаус',brks:'Брейкс',liquidfunk:'Ликвид Фанк',workout:'Воркаут',club:'ЕДМ',jackin:'Бейс Хаус',goa:'Гоа/Псай',2010:'Танцы 10-х',trancehouse:'Трансхаус',yo:'Блэк Рэп',techno:'Техно',trop:'Тропикал',lofi:'Лоу-Фай',techouse:'Тех Хаус',trap:'Трэп',technopop:'Технопоп',1970:'Танцы 70-х',dream:'Дрим Дэнс',neurofunk:'Нейрофанк',ambient:'Эмбиент',eurodance:'Евродэнс',lofihouse:'Лоу-Фай Хаус',househits:'Хаус Хиты',uplift:'Аплифтинг',tiesto:'Тиесто',asot:'A State of Trance',deti:'Веснушка FM',symph:'Симфония FM',mini:'Минимал/Тех',top100edm:'ТОП 100 ЕДМ',dreampop:'Дрим Поп',houseclss:'Хаус Классика',guetta:'Дэвид Гетта',discofunk:'Диско/Фанк',hbass:'Хард Бейс',afro:'Афро Хаус',rave:'Рейв FM',nudance:'Ню Дэнс',cadillac:'Танцы 60-х',dc:'Дэнскор',fut:'Фьюче Хаус',darkside:'Дарксайд',futurerave:'Фьюче Рейв',reggae:'Регги',elect:'Электро',teo:'Хардстайл',dub:'Дабстеп',progr:'Прогрессив',synth:'Синтвейв',latina:'Латина',edmhits:'ЕДМ Классика',tecktonik:'Тектоник',jungle:'Джангл',hypno:'Гипнотик',ukgarage:'ЮК Гараж',gast:'Гастарбайтер FM',mt:'Мидтемпо',fbass:'Фьюче Бейс',garrix:'Мартин Гаррикс',mmbt:'Мумбатон',2step:'Ту-степ',complextro:'Комплекстро',groovetribal:'Грув/Трайбл',christmaschill:'Рожд. Чилл',christmas:'Рождество',ruszima:'Русская Зима',dfm:'DFM',europa_plus:'Европа Плюс',retro_fm:'Ретро FM',radio_dacha:'Радио Дача',radio_shanson:'Радио Шансон',russkoe_radio:'Русское Радио'
+  },
+  en: {
+    novoe_radio:'Novoe Radio',rr_main:'Record',rus:'Russian Mixes',naft:'Naftalin FM',alltimers:'All-Time Hits',sd90:'Super Disco 90s',russianhits:'Russian Hits',deep:'Deep House',chil:'Chill-Out',mix:'Megamix',rock:'Rock',rmx:'Remixes',gop:'Gop FM',bighits:'Big Hits',chillhouse:'Chill House',melodic:'Melodic Techno',1980:'Record 80s',summerparty:'Summer Dances',tm:'Transmission',russiangold:'Russian Gold',ps:'Pirate Station',mashup:'Mashup',ibiza:'Ibiza',mdl:'Slow Jam FM',party:'Party 24/7',phonk:'Phonk',gold:'Record Gold',rv:'Ruki Vverh!',hype:'On Hype',rap:'Rap Hits',rapclassics:'Rap Classics',trancehits:'Trance Classics',drumhits:'Drum & Bass',armin:'Armin van Buuren',summerlounge64:'Summer Lounge',organic:'Organic',vip:'VIP House',brks:'Breaks',liquidfunk:'Liquid Funk',workout:'Workout',club:'EDM',jackin:'Bass House',goa:'Goa/Psy',2010:'Dance 10s',trancehouse:'Trancehouse',yo:'Black Rap',techno:'Techno',trop:'Tropical',lofi:'Lo-Fi',techouse:'Tech House',trap:'Trap',technopop:'Technopop',1970:'Dance 70s',dream:'Dream Dance',neurofunk:'Neurofunk',ambient:'Ambient',eurodance:'Eurodance',lofihouse:'Lo-Fi House',househits:'House Hits',uplift:'Uplifting',tiesto:'Tiesto',asot:'A State of Trance',deti:'Vesnushka FM',symph:'Symphony FM',mini:'Minimal/Tech',top100edm:'TOP 100 EDM',dreampop:'Dream Pop',houseclss:'House Classics',guetta:'David Guetta',discofunk:'Disco/Funk',hbass:'Hard Bass',afro:'Afro House',rave:'Rave FM',nudance:'Nu Dance',cadillac:'Dance 60s',dc:'Dancecore',fut:'Future House',darkside:'Darkside',futurerave:'Future Rave',reggae:'Reggae',elect:'Electro',teo:'Hardstyle',dub:'Dubstep',progr:'Progressive',synth:'Synthwave',latina:'Latina',edmhits:'EDM Classics',tecktonik:'Tecktonik',jungle:'Jungle',hypno:'Hypnotic',ukgarage:'UK Garage',gast:'Gastarbeiter FM',mt:'Midtempo',fbass:'Future Bass',garrix:'Martin Garrix',mmbt:'Moombathon',2step:'2-Step',complextro:'Complextro',groovetribal:'Groove/Tribal',christmaschill:'Xmas Chill',christmas:'Christmas',ruszima:'Russian Winter',dfm:'DFM',europa_plus:'Europa Plus',retro_fm:'Retro FM',radio_dacha:'Radio Dacha',radio_shanson:'Radio Shanson',russkoe_radio:'Russkoe Radio'
+  },
+  hy: {
+    novoe_radio:'Novoe Radio',rr_main:'Record',rus:'Ռուսական Միքսեր',naft:'Naftalin FM',alltimers:'Բոլոր ժամանակների հիթեր',sd90:'Սուպեր դիսկոտեկ 90-ականներ',russianhits:'Ռուսական Հիթեր',deep:'Դիփ Հաուս',chil:'Չիլ-Աութ',mix:'Մեգամիքս',rock:'Ռոք',rmx:'Ռեմիքսներ',gop:'Gop FM',bighits:'Մեծ Հիթեր',chillhouse:'Չիլ Հաուս',melodic:'Մելոդիկ Տեխնո',1980:'Record 80-ականներ',summerparty:'Ամառային Պարեր',tm:'Transmission',russiangold:'Ռուսական Ոսկի',ps:'Pirate Station',mashup:'Մեշափ',ibiza:'Իբիցա',mdl:'Դանդաղ Ջեմս',party:'Փարթի 24/7',phonk:'Ֆոնկ',gold:'Record Gold',rv:'Ruki Vverh!',hype:'Հայփում',rap:'Ռեփ Հիթեր',rapclassics:'Ռեփ Դասական',trancehits:'Տրանս Դասական',drumhits:'Դրամ ն Բեյս',armin:'Armin van Buuren',summerlounge64:'Ամառային Լաունջ',organic:'Օրգանիկ',vip:'VIP Հաուս',brks:'Բրեյքս',liquidfunk:'Լիքվիդ Ֆանկ',workout:'Վորկաութ',club:'EDM',jackin:'Բեյս Հաուս',goa:'Գոա/Փսայ',2010:'Պարեր 10-ականներ',trancehouse:'Տրանսհաուս',yo:'Բլեք Ռեփ',techno:'Տեխնո',trop:'Տրոպիկալ',lofi:'Լոու-Ֆայ',techouse:'Տեխ Հաուս',trap:'Թրեփ',technopop:'Տեխնոպոպ',1970:'Պարեր 70-ականներ',dream:'Դրիմ Դենս',neurofunk:'Նեյրոֆանկ',ambient:'Էմբիենտ',eurodance:'Եվրոդենս',lofihouse:'Լոու-Ֆայ Հաուս',househits:'Հաուս Հիթեր',uplift:'Ապլիֆթինգ',tiesto:'Tiësto',asot:'A State of Trance',deti:'Vesnushka FM',symph:'Սիմֆոնիա FM',mini:'Մինիմալ/Տեխ',top100edm:'ԹՈՓ 100 EDM',dreampop:'Դրիմ Փոփ',houseclss:'Հաուս Դասական',guetta:'David Guetta',discofunk:'Դիսկո/Ֆանկ',hbass:'Հարդ Բեյս',afro:'Աֆրո Հաուս',rave:'Ռեյվ FM',nudance:'Նյու Դենս',cadillac:'Պարեր 60-ականներ',dc:'Դենսկոր',fut:'Ֆյուչեր Հաուս',darkside:'Դարքսայդ',futurerave:'Ֆյուչեր Ռեյվ',reggae:'Ռեգգի',elect:'Էլեկտրո',teo:'Հարդսթայլ',dub:'Դաբսթեփ',progr:'Պրոգրեսիվ',synth:'Սինթվեյվ',latina:'Լատինա',edmhits:'EDM Դասական',tecktonik:'Տեկտոնիկ',jungle:'Ջանգլ',hypno:'Հիպնոտիկ',ukgarage:'UK Garage',gast:'Gastarbeiter FM',mt:'Միդտեմպո',fbass:'Ֆյուչեր Բեյս',garrix:'Martin Garrix',mmbt:'Մումբատոն',2step:'2-Սթեփ',complextro:'Կոմպլեքստրո',groovetribal:'Գրուվ/Տրայբլ',christmaschill:'Ս.Ծ. Չիլլ',christmas:'Սուրբ Ծնունդ',ruszima:'Ռուսական Ձմեռ',dfm:'DFM',europa_plus:'Europa Plus',retro_fm:'Retro FM',radio_dacha:'Radio Dacha',radio_shanson:'Radio Shanson',russkoe_radio:'Russkoe Radio'
+  }
+};
+
+const THEME_NAMES_TRANSLATED = {
+  ru: {vintage:["Винтаж","Дерево"],"80s":["80-е","Неон"],futurism:["Футуризм","Киберпанк"],space:["Космос","Sci-Fi"],light:["Минимализм","Светлый"],steampunk:["Стимпанк","Пар"],neon:["Неон","Яркий"],nature:["Природа","Зелень"],monochrome:["Монохром","Ч/Б"],retrowave:["Ретро","Синтвейв"],aqua:["Аква","Океан"],sakura:["Сакура","Нежность"],cyberpunk:["Киберпанк","Неон"],pastel:["Пастель","Мягкий"],arcade:["Аркада","Пиксели"],terminal:["Терминал","Зелёный"],paper:["Бумага","Книга"],volcano:["Вулкан","Лава"],forest:["Лес","Мох"],gold:["Золото","Роскошь"],arctic:["Арктика","Снег"],desert:["Пустыня","Песок"],mint:["Мята","Свежесть"],lavender:["Лаванда","Нежность"],ocean:["Океан","Глубина"]},
+  en: {vintage:["Vintage","Wood"],"80s":["80s","Neon"],futurism:["Futurism","Cyberpunk"],space:["Space","Sci-Fi"],light:["Minimalism","Light"],steampunk:["Steampunk","Steam"],neon:["Neon","Bright"],nature:["Nature","Greenery"],monochrome:["Monochrome","B/W"],retrowave:["Retro","Synthwave"],aqua:["Aqua","Ocean"],sakura:["Sakura","Tenderness"],cyberpunk:["Cyberpunk","Neon"],pastel:["Pastel","Soft"],arcade:["Arcade","Pixels"],terminal:["Terminal","Green"],paper:["Paper","Book"],volcano:["Volcano","Lava"],forest:["Forest","Moss"],gold:["Gold","Luxury"],arctic:["Arctic","Snow"],desert:["Desert","Sand"],mint:["Mint","Freshness"],lavender:["Lavender","Tenderness"],ocean:["Ocean","Depth"]},
+  hy: {vintage:["Վինտաժ","Փայտ"],"80s":["80-ականներ","Նեոն"],futurism:["Ֆուտուրիզմ","Կիբերպանկ"],space:["Տիեզերք","Sci-Fi"],light:["Մինիմալիզմ","Լույս"],steampunk:["Սթիմպանկ","Գոլորշի"],neon:["Նեոն","Պայծառ"],nature:["Բնություն","Կանաչ"],monochrome:["Մոնոխրոմ","Ս/Ս"],retrowave:["Ռետրո","Սինթվեյվ"],aqua:["Ակվա","Օվկիան"],sakura:["Սակուրա","Նրբություն"],cyberpunk:["Կիբերպանկ","Նեոն"],pastel:["Պաստել","Փափուկ"],arcade:["Արկադ","Պիքսելներ"],terminal:["Տերմինալ","Կանաչ"],paper:["Թուղթ","Գիրք"],volcano:["Հրաբուխ","Լավա"],forest:["Անտառ","Մամուռ"],gold:["Ոսկի","Շքեղություն"],arctic:["Արկտիկա","Ձյուն"],desert:["Անապատ","Ավազ"],mint:["Անանուխ","Թարմություն"],lavender:["Լավանդա","Նրբություն"],ocean:["Օվկիան","Խորություն"]}
 };
 
 const ADMIN_EMAILS = ['evildenzlo@gmail.com'];
@@ -939,7 +969,7 @@ const THEME_DEFS = [
   {id:'theme-mint',key:'mint',colors:['#e8f8f0','#20c997','#3cb371']},{id:'theme-lavender',key:'lavender',colors:['#f3eef8','#9b59b6','#b06ab3']},
   {id:'theme-ocean',key:'ocean',colors:['#e0f2f7','#0077b6','#00a8cc']}
 ];
-const THEME_NAMES = {vintage:["Винтаж","Дерево"],"80s":["80-е","Неон"],futurism:["Футуризм","Киберпанк"],space:["Космос","Sci-Fi"],light:["Минимализм","Светлый"],steampunk:["Стимпанк","Пар"],neon:["Неон","Яркий"],nature:["Природа","Зелень"],monochrome:["Монохром","Ч/Б"],retrowave:["Ретро","Синтвейв"],aqua:["Аква","Океан"],sakura:["Сакура","Нежность"],cyberpunk:["Киберпанк","Неон"],pastel:["Пастель","Мягкий"],arcade:["Аркада","Пиксели"],terminal:["Терминал","Зелёный"],paper:["Бумага","Книга"],volcano:["Вулкан","Лава"],forest:["Лес","Мох"],gold:["Золото","Роскошь"],arctic:["Арктика","Снег"],desert:["Пустыня","Песок"],mint:["Мята","Свежесть"],lavender:["Лаванда","Нежность"],ocean:["Океан","Глубина"]};
+
 const ACH_NAMES = {first_play:["Первое включение","Запустить станцию"],first_theme:["Первый стиль","Сменить тему"],first_favorite:["Первый фаворит","В избранное"],ten_stations:["Меломан","10 станций"],stylish:["Стилист","5 тем"],sound_engineer:["Звукоинженер","Эквалайзер"],eq_gourmet:["Гурман звука","3 пресета"],shared:["Поделиться","Ссылка"],sleep_master:["Снотворец","Таймер сна"],search_master:["Мастер поиска","Поиск"],fifty_stations:["Коллекционер","50 станций"],favorites_10:["Фаворит-коллекционер","10 избранных"],hour_1:["Первый час","1 час прослушивания"],hour_2:["Два часа","2 часа прослушивания"],hour_3:["Три часа","3 часа прослушивания"],hour_5:["Пять часов","5 часов прослушивания"],hour_10:["Марафонец","10 часов"],hour_20:["Двадцать часов","20 часов"],hour_50:["Полтинник","50 часов"],hour_100:["Сотка","100 часов"],hour_250:["Четверть тысячи","250 часов"],hour_500:["Пятьсот","500 часов"],hour_666:["Дьявольские часы","666 часов"],hour_1000:["Тысячник","1000 часов"],theme_collector:["Коллекционер тем","10 тем"],polyglot:["Полиглот","3 языка"],station_hopper:["Непоседа","20 переключений"],all_eq:["Все пресеты","6 EQ"],generous:["Щедрый","3 шара"],days_7:["Неделя с радио","7 дней"],sleep_legend:["Легенда сна","10 таймеров"],share_legend:["Народный","10 шаров"],favorites_25:["Радио-гурман","25 избранных"],theme_master:["Мастер стиля","22 темы"],achievement_hunter:["Охотник","15 ачивок"],days_30:["Месяц с радио","30 дней"],all_stations:["Вселенная","Все станции"],achievement_master:["Мастер","30 ачивок"],completionist:["Легенда","Собрать все достижения"],first_run:["Первый запуск","Открыть радио"],station_master:["Мастер станций","100 станций"],social_butterfly:["Душа компании","5 шаров"],explorer:["Исследователь","Все станции по разу"],dedicated:["Преданный","7 дней подряд"]};
 
 const STATIONS_RAW = [
@@ -956,8 +986,13 @@ const STATIONS = STATIONS_RAW.map(function(s) {
   if (s.slug === 'radio_shanson') url = 'https://chanson.hostingradio.ru:8041/chanson128.mp3';
   if (s.slug === 'russkoe_radio') url = 'https://rusradio.hostingradio.ru/rusradio96.aacp';
   var logo = NON_RR.indexOf(s.slug) === -1 ? LOGO_TEMPLATE.replace('{slug}', s.slug) : null;
-  // Added EN and HY names for stations (using RU as fallback for now, can be expanded)
-  return { id: s.slug, slug: s.slug, icon: s.icon, ru: s.ru, en: s.ru, hy: s.ru, stream: url, logo: logo };
+  
+  // Use translated names
+  var nameRu = STATION_NAMES.ru[s.slug] || s.ru;
+  var nameEn = STATION_NAMES.en[s.slug] || s.ru;
+  var nameHy = STATION_NAMES.hy[s.slug] || s.ru;
+
+  return { id: s.slug, slug: s.slug, icon: s.icon, ru: nameRu, en: nameEn, hy: nameHy, stream: url, logo: logo };
 });
 
 let currentUser = null; let userProfile = null; let isAdmin = false; let isModerator = false;
@@ -1535,7 +1570,7 @@ function renderFavoriteStats(favsArray) {
   if (stations.length === 0) return '<div style="text-align:center;color:var(--text-muted);padding:15px;font-style:italic;">'+t('noFavorites')+'</div>';
   let html = '<div class="fav-mini-grid">';
   stations.slice(0, 30).forEach(s => {
-    html += '<div class="fav-mini">';
+    html += '<div class="fav-mini" onclick="selectStationById(\''+s.id+'\')">';
     if (s.logo) html += '<img src="'+s.logo+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">';
     html += '<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span>';
     html += '<span class="fav-mini-name">'+escapeHtml(s[currentLang]||s.id)+'</span>';
@@ -1545,6 +1580,12 @@ function renderFavoriteStats(favsArray) {
   return html;
 }
 
+// Helper to play station from ID string
+window.selectStationById = function(id) {
+  const s = STATIONS.find(st => st.id === id);
+  if(s) selectStation(s);
+};
+
 async function openMyProfile(){
   if(!currentUser){ openModal('authModal'); return; }
   openModal('profileModal'); const content = document.getElementById('myProfileContent'); content.innerHTML = '<div class="loading">'+t('loading')+'...</div>';
@@ -1553,8 +1594,25 @@ async function openMyProfile(){
   checkAchievements();
   const s = getStats();
   const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (s.unlocked||[]).includes(a.id); const tNames = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+tNames[0]+'</div><div class="ach-desc">'+tNames[1]+'</div></div>'; }).join('');
+  
+  // Status Logic
+  let statusHtml = '';
+  const now = Date.now();
+  const lastSeen = userProfile.lastUpdated || 0;
+  const isOnline = (now - lastSeen) < 300000; // 5 mins
+  
+  if (isOnline && activeStationId && userProfile.id === currentUser.uid) {
+     // If it's me and I'm playing
+     const st = STATIONS.find(x=>x.id===activeStationId);
+     statusHtml = `<div class="profile-status"><span style="color:#2ecc71">●</span> ${t('statusOnline')} • ${t('statusListening')}: ${st ? st[currentLang] : ''}</div>`;
+  } else if (isOnline) {
+     statusHtml = `<div class="profile-status"><span style="color:#2ecc71">●</span> ${t('statusOnline')}</div>`;
+  } else {
+     statusHtml = `<div class="profile-status offline">${t('statusOffline')}: ${new Date(lastSeen).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>`;
+  }
+
   content.innerHTML = 
-    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3><div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>'+(userProfile.bio ? '<div class="profile-bio">'+escapeHtml(userProfile.bio)+'</div>' : '')+'</div></div>'+
+    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3><div class="profile-email">'+escapeHtml(userProfile.email||userProfile.login||'')+'</div>' + statusHtml + (userProfile.bio ? '<div class="profile-bio">'+escapeHtml(userProfile.bio)+'</div>' : '')+'</div></div>'+
     '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(s.totalSeconds||0)+'</div><div class="profile-stat-label">'+t('listenedLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.achievementsCount||0)+'</div><div class="profile-stat-label">'+t('achCountLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+(s.totalPlays||0)+'</div><div class="profile-stat-label">'+t('playsLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+favorites.length+'</div><div class="profile-stat-label">'+t('favCountLabel')+'</div></div></div>'+
     '<button class="btn-primary" onclick="openEditProfile()"><i class="fas fa-pen"></i> '+t('editProfileBtn')+'</button>'+
     '<h3>'+t('topStationsTitle')+'</h3>'+ renderTopStations(userProfile.perStationTime) +
@@ -1568,8 +1626,22 @@ async function openPublicProfile(uid){
   const p = await loadProfile(uid);
   if(!p){ content.innerHTML = '<div class="loading">'+t('profileNotFound')+'</div>'; return; }
   const achHtml = ACHIEVEMENTS.map(a=>{ const unlocked = (p.unlocked||[]).includes(a.id); const tNames = ACH_NAMES[a.id]||['','']; return '<div class="achievement '+(unlocked?'unlocked':'locked')+'"><div class="ach-icon">'+(unlocked?a.icon:'🔒')+'</div><div class="ach-name">'+tNames[0]+'</div><div class="ach-desc">'+tNames[1]+'</div></div>'; }).join('');
+  
+  // Public Status Logic
+  let statusHtml = '';
+  const now = Date.now();
+  const lastSeen = p.lastUpdated || 0;
+  const isOnline = (now - lastSeen) < 300000; 
+  
+  if (isOnline) {
+     // Check if they are listening (we don't have real-time stream info for others easily without extra DB field, but we can assume online is enough or add a 'listeningTo' field later)
+     statusHtml = `<div class="profile-status"><span style="color:#2ecc71">●</span> ${t('statusOnline')}</div>`;
+  } else {
+     statusHtml = `<div class="profile-status offline">${t('statusOffline')}: ${new Date(lastSeen).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>`;
+  }
+
   content.innerHTML = 
-    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+(p.bio ? '<div class="profile-bio">'+escapeHtml(p.bio)+'</div>' : '')+'</div></div>'+
+    '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>' + statusHtml + (p.bio ? '<div class="profile-bio">'+escapeHtml(p.bio)+'</div>' : '')+'</div></div>'+
     '<div class="profile-stats"><div class="profile-stat"><div class="profile-stat-value">'+formatTime(p.totalSeconds||0)+'</div><div class="profile-stat-label">'+t('listenedLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.achievementsCount||0)+'</div><div class="profile-stat-label">'+t('achCountLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.totalPlays||0)+'</div><div class="profile-stat-label">'+t('playsLabel')+'</div></div><div class="profile-stat"><div class="profile-stat-value">'+(p.favoritesCount||0)+'</div><div class="profile-stat-label">'+t('favCountLabel')+'</div></div></div>'+
     '<h3>'+t('topStationsTitle')+'</h3>'+ renderTopStations(p.perStationTime) +
     '<h3>'+t('favStationsTitle')+'</h3>'+ renderFavoriteStats(p.favorites) +
@@ -1711,7 +1783,7 @@ function renderThemeGrid(){
   const grid = document.getElementById('themeGrid'); if(!grid) return; grid.innerHTML='';
   THEME_DEFS.forEach(tDef=>{
     const btn = document.createElement('button'); btn.className = 'theme-btn' + (currentTheme===tDef.id?' active':''); btn.type='button';
-    const names = THEME_NAMES[tDef.key]||['',''];
+    const names = THEME_NAMES_TRANSLATED[currentLang][tDef.key]||THEME_NAMES_TRANSLATED['ru'][tDef.key]||['',''];
     btn.innerHTML = '<div class="color-preview">'+tDef.colors.map(c=>'<span style="background:'+c+'"></span>').join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
     btn.addEventListener('click', ()=>setTheme(tDef.id)); grid.appendChild(btn);
   });
@@ -1816,6 +1888,11 @@ document.addEventListener('click', (e)=>{ if(!e.target.closest('.lang-wrap')) do
 window.setLang = function(lang, ev){
   if(ev) ev.stopPropagation();
   currentLang = lang;
+  
+  // Update Flag Icon
+  const flagMap = { 'ru': '🇷🇺', 'en': '🇬🇧', 'hy': '🇦🇲' };
+  document.getElementById('langBtn').textContent = flagMap[lang] || '🌐';
+
   try { localStorage.setItem('hato_lang', lang); } catch(e){}
   let used = JSON.parse(localStorage.getItem('hato_langs_used')||'[]'); if(!used.includes(lang)){ used.push(lang); localStorage.setItem('hato_langs_used', JSON.stringify(used)); }
   if(userProfile){ userProfile.langsUsed = used; }
