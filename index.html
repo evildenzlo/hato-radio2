@@ -71,7 +71,8 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 @keyframes starPop{0%{transform:scale(.4) rotate(-35deg)}55%{transform:scale(1.35) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
 #bookmarkBtn .bm-hint{position:absolute;top:-6px;right:-6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--panel-bg);animation:pulse 1.6s ease-in-out infinite}
 #bookmarkBtn.bookmarked .bm-hint{display:none}
-#leaderboardBtn .lb-hint{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--gold));border:2px solid var(--panel-bg);color:#fff;font-family:var(--font-mono);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+#leaderboardBtn .lb-hint{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--gold));border:2px solid var(--panel-bg);color:#fff;font-family:var(--font-mono);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+#authBtn .auth-hint{position:absolute;top:-6px;right:-6px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid var(--panel-bg);box-shadow:0 0 8px #2ecc71;animation:pulse 1.7s ease-in-out infinite}
 .vbadge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(56,189,248,.55))}
 .vbadge svg{width:100%;height:100%;display:block}
 .vbadge.lg{width:23px;height:23px}
@@ -92,12 +93,6 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .user-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
 .user-name{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--text-main);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user-role{font-family:var(--font-mono);font-size:9px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-.guest-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,rgba(99,102,241,.16),rgba(251,191,36,.10));border:2px dashed var(--panel-border);border-radius:var(--card-radius);padding:5px 12px 5px 6px;cursor:pointer;transition:.2s}
-.guest-badge:hover{border-color:var(--gold);transform:translateY(-1px)}
-.guest-badge .gb-av{width:30px;height:30px;border-radius:50%;background:var(--panel-hover);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.guest-badge .gb-meta{display:flex;flex-direction:column;min-width:0}
-.guest-badge .gb-nick{font-size:12.5px;font-weight:700;color:var(--text-main);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.guest-badge .gb-cta{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold)}
 .nav-tabs{display:flex;gap:12px;max-width:1400px;margin:0 auto 20px auto;flex-wrap:wrap}
 .tab-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-muted);padding:10px 22px;border-radius:var(--card-radius);font-family:var(--font-title);font-size:15px;font-weight:600;cursor:pointer;transition:.2s;box-shadow:var(--glow)}
 .tab-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -251,6 +246,10 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .lg-actions{position:relative;display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
 .lg-actions button{flex:1;min-width:150px;margin:0}
 .lg-note{position:relative;font-size:11px;color:var(--text-muted);margin-top:10px;text-align:center;font-family:var(--font-mono)}
+.lb-stale{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:11px 14px;border-radius:var(--card-radius);border:1px dashed var(--panel-border);background:var(--bg-main);font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px}
+.lb-stale i{color:var(--gold)}
+.lb-stale span{flex:1;min-width:180px}
+.lb-stale button{width:auto;margin:0;padding:8px 14px;font-size:12.5px}
 .lb-section-title{display:flex;align-items:center;gap:9px;font-family:var(--font-title);font-size:15px;color:var(--gold);margin:20px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--panel-border);flex-wrap:wrap}
 .lb-section-title .cnt{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);border:1px solid var(--panel-border);border-radius:999px;padding:3px 9px;text-transform:uppercase;letter-spacing:.6px}
 .lb-section-title .live{color:#2ecc71;border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.10);display:inline-flex;align-items:center;gap:5px}
@@ -412,10 +411,9 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .header-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
 .search-box{flex:1 1 100%;max-width:100%;height:42px}
 .icon-btn{width:42px;height:42px;font-size:18px}
-.user-badge,.guest-badge{padding:4px 8px 4px 4px}
+.user-badge{padding:4px 8px 4px 4px}
 .user-name{max-width:74px;font-size:12px}
 .user-role{max-width:80px;font-size:8px}
-.guest-badge .gb-nick{max-width:92px;font-size:11.5px}
 .nav-tabs{gap:8px;margin-bottom:15px}
 .tab-btn{flex:1;padding:8px 12px;font-size:13px;text-align:center}
 .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
@@ -488,22 +486,15 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <button class="icon-btn" id="settingsBtn" title="Настройки"><i class="fas fa-sliders-h"></i></button>
     <button class="icon-btn hide-in-standalone" id="fullscreenBtn" title="На весь экран"><i class="fas fa-expand"></i></button>
     <button class="icon-btn close-standalone-btn" title="Закрыть"><i class="fas fa-times"></i></button>
-    <div class="guest-badge" id="guestBadge" title="Ты слушаешь как гость — нажми, чтобы зарегистрироваться">
-      <div class="gb-av" id="guestBadgeAv">🎧</div>
-      <div class="gb-meta">
-        <div class="gb-nick" id="guestBadgeNick">Гость</div>
-        <div class="gb-cta">Войти / регистрация</div>
-      </div>
-    </div>
     <div class="user-badge hidden" id="userBadge">
       <div class="user-avatar" id="userAvatar">?</div>
       <div class="user-meta">
-        <div class="name-line"><span class="user-name" id="userName">Гость</span><span id="userVerified"></span></div>
+        <div class="name-line"><span class="user-name" id="userName">Профиль</span><span id="userVerified"></span></div>
         <div class="user-role" id="userRoleChip">Слушатель</div>
       </div>
     </div>
     <button class="icon-btn hidden" id="logoutBtnHeader" title="Выйти"><i class="fas fa-sign-out-alt"></i></button>
-    <button class="icon-btn hidden" id="authBtn" title="Войти / Регистрация"><i class="fas fa-user"></i></button>
+    <button class="icon-btn" id="authBtn" title="Войти / Регистрация"><i class="fas fa-user"></i><span class="auth-hint"></span></button>
   </div>
 </header>
 
@@ -595,7 +586,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     </form>
     <button type="button" class="btn-secondary" id="forgotPasswordBtn">Забыли пароль?</button>
     <div class="auth-perks">
-      <span>🏆 Достижения</span><span>📊 Место в рейтинге</span><span>🖼️ Свой аватар</span><span>💖 Избранное в облаке</span><span>✓ Галочка</span>
+      <span>🏆 Достижения</span><span>📊 Место в рейтинге</span><span>🖼️ Свой аватар</span><span>💖 Избранное в облаке</span><span>👥 Статус «в сети»</span>
     </div>
     <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-muted);"><div id="authError" style="color:#ff6b6b;min-height:18px;"></div></div>
   </div>
@@ -654,7 +645,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <div class="settings-content" style="max-width:920px;">
     <button class="close-icon" data-close="leaderboardModal"><i class="fas fa-times"></i></button>
     <h2><i class="fas fa-trophy"></i> Рейтинг слушателей</h2>
-    <div id="leaderboardContent" class="loading">Загрузка...</div>
+    <div id="leaderboardContent" class="loading">Загрузка рейтинга...</div>
   </div>
 </div>
 
@@ -777,7 +768,7 @@ window.setStaffPanel(window.HATO_ADMIN_EMAILS.map(function(x){return x.toLowerCa
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updatePassword,updateProfile,sendPasswordResetEmail,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInAnonymously,signOut,updatePassword,updateProfile,sendPasswordResetEmail,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getDatabase,ref,set,get,update,remove,onValue,query,orderByChild,limitToLast}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const firebaseConfig={
 apiKey:"AIzaSyDeAWlU2Xg3ktgUoUIFHBdjPwJHMb1QfXQ",
@@ -798,9 +789,10 @@ window.fbRef=ref;window.fbSet=set;window.fbGet=get;window.fbUpdate=update;window
 window.fbOnValue=onValue;window.fbQuery=query;window.fbOrderByChild=orderByChild;window.fbLimitToLast=limitToLast;
 window.fbUpdatePassword=updatePassword;window.fbUpdateProfile=updateProfile;window.fbSendPasswordResetEmail=sendPasswordResetEmail;
 window.fbSignOut=signOut;window.fbCreateUser=createUserWithEmailAndPassword;window.fbSignIn=signInWithEmailAndPassword;
+window.fbSignInAnon=signInAnonymously;
 onAuthStateChanged(auth,(user)=>{
 window.currentUser=user||null;
-if(typeof window.applyAdminShield==='function'){window.applyAdminShield(user?user.email:'');}
+if(typeof window.applyAdminShield==='function'){window.applyAdminShield(user&&!user.isAnonymous?user.email:'');}
 window.dispatchEvent(new CustomEvent('auth-changed',{detail:user}));
 });
 </script>
@@ -815,6 +807,7 @@ var LOGO_TEMPLATE='https://cdn.radiorecord.ru/stations/{slug}/256.png';
 var NON_RR=['novoe_radio','dfm','europa_plus','retro_fm','radio_dacha','radio_shanson','russkoe_radio'];
 var SHARE_URL='https://sites.google.com/view/kamal-r/радио';
 var BOOKMARK_URL='https://sites.google.com/view/kamal-r/радио';
+var LB_CACHE_KEY='hato_lb_cache_v1';
 
 var AVATAR_MAX_BYTES=8*1024*1024;
 var AVATAR_SIZE=128;
@@ -1057,7 +1050,7 @@ var currentVolume=0.15,isMuted=false,webAudioDisabled=false;
 var sleepTimerEnd=null,sleepInterval=null;
 var leaderboardUnsubscribe=null,myPresenceTimer=null;
 var pageBookmarked=false,deferredInstall=null;
-var lbPlayersCache=[];
+var lbPlayersCache=[],lbSubscribed=false,anonTried=false;
 
 var adminUsersCache={};
 var adminQuery='',adminRoleFilter='all',adminSort='time';
@@ -1091,6 +1084,8 @@ if(!myGuestNick){myGuestNick=makeGuestNick();localStorage.setItem('hato_guest_ni
 if(!myGuestEmoji){myGuestEmoji=pick(GUEST_EMOJI);localStorage.setItem('hato_guest_emoji',myGuestEmoji);}
 var gss=JSON.parse(localStorage.getItem('hato_guest_stats')||'{}');
 guestStats={totalSeconds:gss.totalSeconds||0,perStation:gss.perStation||{},perStationTime:gss.perStationTime||{}};
+var lbc=JSON.parse(localStorage.getItem(LB_CACHE_KEY)||'[]');
+if(Array.isArray(lbc))lbPlayersCache=lbc;
 }catch(e){}
 
 function isImageData(v){return typeof v==='string'&&v.indexOf('data:image/')===0;}
@@ -1488,6 +1483,7 @@ try{await saveProfileField(currentUser.uid,'lastSeen',Date.now());await saveProf
 stopPresenceTimer();
 }
 await window.fbSignOut(window.fbAuth);
+anonTried=false;
 closeModal('editProfileModal');closeModal('profileModal');closeModal('adminModal');
 showToast('👋 Вы вышли');
 }catch(e){showToast('❌ Ошибка выхода: '+e.message);}
@@ -1511,20 +1507,15 @@ userProfile.lastSeen=Date.now();userProfile.lastUpdated=Date.now();userProfile.l
 }
 function stopPresenceTimer(){if(myPresenceTimer){clearInterval(myPresenceTimer);myPresenceTimer=null;}}
 
-function updateGuestBadge(){
-var gb=document.getElementById('guestBadge');
+function updateAuthUi(){
 var ub=document.getElementById('userBadge');
 var lo=document.getElementById('logoutBtnHeader');
 var ab=document.getElementById('authBtn');
 if(currentUser&&userProfile){
-gb.classList.add('hidden');gb.style.display='none';
 ub.classList.remove('hidden');
 lo.classList.remove('hidden');
 ab.classList.add('hidden');
 }else{
-gb.style.display='flex';gb.classList.remove('hidden');
-document.getElementById('guestBadgeAv').textContent=myGuestEmoji;
-document.getElementById('guestBadgeNick').textContent=myGuestNick;
 ub.classList.add('hidden');
 lo.classList.add('hidden');
 ab.classList.remove('hidden');
@@ -1533,7 +1524,7 @@ ab.classList.remove('hidden');
 
 window.addEventListener('auth-changed',async function(e){
 var user=e.detail;
-if(user){
+if(user&&!user.isAnonymous){
 try{window.applyAdminShield(user.email);}catch(_){}
 try{
 currentUser=user;
@@ -1562,18 +1553,12 @@ try{await saveProfileField(user.uid,'favorites',favorites);await saveProfileFiel
 }else if(favorites.length>0){
 try{await saveProfileField(user.uid,'favorites',favorites);await saveProfileField(user.uid,'favoritesCount',favorites.length);}catch(e){}
 }
-updateUserBadge();refreshAvatarUI();updateGuestBadge();
+updateUserBadge();refreshAvatarUI();updateAuthUi();
 window.setStaffPanel(isStaff);
 await absorbGuestStats();
-try{
-if(userProfile.verified&&localStorage.getItem('hato_vseen_'+user.uid)!=='1'){
-showToast('✅ Ваш аккаунт верифицирован!');
-localStorage.setItem('hato_vseen_'+user.uid,'1');
-}
-}catch(_){}
 renderStations();doSync();startPresenceTimer();
 updateLbHint();
-if(document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache);
+if(lbSubscribed&&document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache,false);
 setTimeout(function(){checkAchievements();},500);
 }catch(err){
 console.error('Auth error:',err);
@@ -1586,10 +1571,10 @@ adminSelected={};
 stopPresenceTimer();
 window.setStaffPanel(false);
 closeModal('adminModal');
-updateGuestBadge();
+updateAuthUi();
 renderStations();
 updateLbHint();
-if(document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache);
+if(lbSubscribed&&document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache,false);
 }
 });
 
@@ -1960,10 +1945,34 @@ el.textContent=n>99?'99+':String(n);
 el.title=n+' слушают сейчас';
 }
 
-function openLeaderboard(){
+function cacheLb(players){
+try{
+var slim=players.slice(0,50).map(function(p){
+return{
+id:p.id,nickname:p.nickname||'',login:p.login||'',
+photoURL:isImageData(p.photoURL)?(p.lastEmoji||'🎧'):p.photoURL,
+verified:!!p.verified,role:p.role||'user',
+totalSeconds:p.totalSeconds||0,achievementsCount:p.achievementsCount||0,
+lastSeen:p.lastSeen||0,lastUpdated:p.lastUpdated||0,listeningTo:p.listeningTo||null
+};
+});
+localStorage.setItem(LB_CACHE_KEY,JSON.stringify(slim));
+}catch(e){}
+}
+
+async function openLeaderboard(){
 openModal('leaderboardModal');
 var content=document.getElementById('leaderboardContent');
-content.innerHTML='<div class="loading">Загрузка рейтинга...</div>';
+if(!lbSubscribed)content.innerHTML='<div class="loading">Загрузка рейтинга...</div>';
+if(!currentUser&&window.fbSignInAnon&&!anonTried){
+anonTried=true;
+try{await window.fbSignInAnon(window.fbAuth);}catch(e){}
+}
+subscribeLeaderboard();
+}
+
+function subscribeLeaderboard(){
+var content=document.getElementById('leaderboardContent');
 if(leaderboardUnsubscribe){leaderboardUnsubscribe();leaderboardUnsubscribe=null;}
 try{
 var q=window.fbQuery(window.fbRef(window.fbDb,'players'),window.fbOrderByChild('totalSeconds'),window.fbLimitToLast(50));
@@ -1972,15 +1981,28 @@ var players=[];
 snap.forEach(function(c){var v=c.val();if((v.email||v.login)&&!v.isBanned)players.push(Object.assign({id:c.key},v));});
 players.reverse();
 lbPlayersCache=players;
-renderLeaderboard(players);
+lbSubscribed=true;
+cacheLb(players);
+renderLeaderboard(players,false);
 updateLbHint();
 },function(err){
-lbPlayersCache=[];
+lbSubscribed=false;
+var cached=[];
+try{var c=JSON.parse(localStorage.getItem(LB_CACHE_KEY)||'[]');if(Array.isArray(c))cached=c;}catch(e){}
+if(cached.length){
+lbPlayersCache=cached;
+renderLeaderboard(cached,true);
+}else{
 content.innerHTML=lbGateHtml()+
 '<div class="lb-section-title">🏆 Топ слушателей</div>'+
-'<div class="admin-empty" style="padding:26px 16px"><span class="em">📡</span><p>Рейтинг сейчас недоступен: '+escapeHtml(err.message||'нет соединения')+'</p></div>'+
+'<div class="admin-empty" style="padding:26px 16px"><span class="em">📡</span><p>Живая таблица пока не отдаётся сервером.<br>Войди в аккаунт — и рейтинг загрузится полностью.</p><button class="btn-primary" id="lbErrLogin" style="max-width:250px;margin:0 auto">Войти</button></div>'+
 '<div id="lbGuests"></div>';
-bindLbGate();renderGuestSection();
+bindLbGate();
+var el=document.getElementById('lbErrLogin');
+if(el)el.addEventListener('click',function(){openAuthModal('login');});
+renderGuestSection();
+}
+updateLbHint();
 });
 }catch(e){
 content.innerHTML=lbGateHtml()+'<div id="lbGuests"></div>';
@@ -1998,7 +2020,7 @@ return '<div class="lb-gate">'+
 '<div class="lg-title">Хочешь попасть в этот рейтинг?</div>'+
 '<div class="lg-sub">'+timeTxt+' Войди или зарегистрируйся — и твоё имя встанет в таблицу рядом с остальными.</div>'+
 '</div></div>'+
-'<div class="lg-perks"><span>📊 Своё место в топе</span><span>🏆 43 достижения</span><span>🖼️ Аватар и ник</span><span>💖 Избранное в облаке</span><span>✓ Галочка верификации</span><span>👥 Статус «в сети»</span></div>'+
+'<div class="lg-perks"><span>📊 Своё место в топе</span><span>🏆 43 достижения</span><span>🖼️ Аватар и ник</span><span>💖 Избранное в облаке</span><span>👥 Статус «в сети»</span></div>'+
 '<div class="lg-actions"><button class="btn-secondary" id="lbLoginBtn" style="margin:0">Войти</button><button class="btn-primary" id="lbRegisterBtn" style="margin:0">Зарегистрироваться</button></div>'+
 '<div class="lg-note">10 секунд: только логин и пароль. Накопленные минуты и избранное перенесутся автоматически.</div>'+
 '</div>';
@@ -2010,7 +2032,7 @@ if(l)l.addEventListener('click',function(){openAuthModal('login');});
 if(r)r.addEventListener('click',function(){openAuthModal('register');});
 }
 
-function renderLeaderboard(players){
+function renderLeaderboard(players,stale){
 var content=document.getElementById('leaderboardContent');
 var myUid=currentUser?currentUser.uid:null;
 var rows='';
@@ -2030,10 +2052,13 @@ rows+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'"><span class
 });
 rows='<div class="lb-rows">'+rows+'</div>';
 }
-content.innerHTML=lbGateHtml()+
+var staleNote=stale?'<div class="lb-stale"><i class="fas fa-clock-rotate-left"></i><span>Показана сохранённая копия таблицы. Живые данные подтянутся после входа.</span><button class="btn-secondary" id="lbStaleLogin">Войти</button></div>':'';
+content.innerHTML=lbGateHtml()+staleNote+
 '<div class="lb-section-title">🏆 Топ слушателей <span class="cnt">'+players.length+' в таблице</span></div>'+
 rows+'<div id="lbGuests"></div>';
 bindLbGate();
+var sl=document.getElementById('lbStaleLogin');
+if(sl)sl.addEventListener('click',function(){openAuthModal('login');});
 content.querySelectorAll('.lb-row').forEach(function(row){
 row.addEventListener('click',function(){
 var uid=row.getAttribute('data-uid');
@@ -2067,7 +2092,7 @@ cards+='<div class="guest-card'+(fresh?' flip':'')+'">'+
 });
 var count=guests.length+(currentUser?0:1);
 var foot=currentUser
-?'<div class="guest-foot"><p>Гости слушают то же радио, но без ника в таблице, часов, достижений и галочки. У тебя всё это уже есть — ты в рейтинге выше.</p></div>'
+?'<div class="guest-foot"><p>Гости слушают то же радио, но без ника в таблице, часов и достижений. У тебя всё это уже есть — ты в рейтинге выше.</p></div>'
 :'<div class="guest-foot"><p>У гостей нет профиля, часов и достижений — только случайный ник. <b>Твои <span id="lbGuestTime2">'+formatTime(guestStats.totalSeconds)+'</span> уже ждут аккаунт.</b> Зарегистрируйся — и попадёшь в таблицу наверху.</p><button class="btn-primary" id="lbGuestJoin">Занять место в рейтинге</button></div>';
 box.innerHTML='<div class="lb-section-title">🎧 Гости слушают сейчас <span class="cnt live"><i></i>'+count+' онлайн</span><span class="cnt">без профиля и достижений</span></div>'+
 '<div class="guest-grid">'+cards+'</div>'+foot;
@@ -2143,7 +2168,7 @@ userProfile=fresh;
 if(!userProfile.role)userProfile.role='user';
 recomputePerms();checkAchievements();
 var s=getStats();
-var strip=userProfile.verified?'<div class="verify-strip">'+verifiedBadge(userProfile,'lg')+'<span>Аккаунт верифицирован — галочку выдала администрация проекта.</span></div>':'';
+var strip=userProfile.verified?'<div class="verify-strip">'+verifiedBadge(userProfile,'lg')+'<span>Аккаунт верифицирован — отметку выдала администрация проекта.</span></div>':'';
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(userProfile)+'</div><div class="profile-info">'+
 '<div class="name-line"><h3>'+escapeHtml(userProfile.nickname||userProfile.login||'Без ника')+'</h3>'+verifiedBadge(userProfile,'lg')+'</div>'+
@@ -2158,7 +2183,7 @@ strip+profileStatsHtml(s,favorites.length)+
 '<h3>Достижения</h3><div class="achievements-grid">'+achievementsHtml(s.unlocked)+'</div>';
 document.getElementById('openEditBtn').addEventListener('click',openEditProfile);
 bindStationClicks(content);
-updateUserBadge();updateGuestBadge();
+updateUserBadge();updateAuthUi();
 window.setStaffPanel(isStaff);
 }
 
@@ -2167,6 +2192,10 @@ openModal('publicProfileModal');
 var content=document.getElementById('publicProfileContent');
 content.innerHTML='<div class="loading">Загрузка...</div>';
 var p=await loadProfile(uid);
+if(!p){
+var cached=lbPlayersCache.find(function(x){return x.id===uid;});
+if(cached)p=cached;
+}
 if(!p){
 if(!currentUser){
 content.innerHTML='<div class="lock-box"><span class="em">🔒</span><h4>Профиль виден участникам</h4><p>Гости видят рейтинг и то, что слушают другие. Полные профили, достижения и избранное открываются после входа — это бесплатно и занимает 10 секунд.</p><div class="row"><button class="btn-secondary" id="lockLogin">Войти</button><button class="btn-primary" id="lockRegister">Зарегистрироваться</button></div></div>';
@@ -2179,7 +2208,7 @@ return;
 }
 var strip=p.verified?'<div class="verify-strip">'+verifiedBadge(p,'lg')+'<span>Верифицированный аккаунт — подтверждён администрацией.</span></div>':'';
 var ps={totalSeconds:p.totalSeconds||0,uniqueStations:Object.keys(p.perStation||{}),totalPlays:p.totalPlays||0,activeDays:p.activeDaysCount||0,achievementsCount:p.achievementsCount||0};
-var joinBar=currentUser?'':'<div class="guest-foot" style="margin-top:18px"><p>Это чужой профиль с часами, достижениями и галочкой. <b>У тебя пока ничего этого нет.</b> Зарегистрируйся — и твой профиль будет выглядеть так же.</p><button class="btn-primary" id="pubJoin">Создать свой профиль</button></div>';
+var joinBar=currentUser?'':'<div class="guest-foot" style="margin-top:18px"><p>Это чужой профиль с часами и достижениями. <b>У тебя пока ничего этого нет.</b> Зарегистрируйся — и твой профиль будет выглядеть так же.</p><button class="btn-primary" id="pubJoin">Создать свой профиль</button></div>';
 content.innerHTML=
 '<div class="profile-header"><div class="profile-avatar">'+avatarHTML(p)+'</div><div class="profile-info">'+
 '<div class="name-line"><h3>'+escapeHtml(p.nickname||p.login||'Аноним')+'</h3>'+verifiedBadge(p,'lg')+'</div>'+
@@ -2484,7 +2513,7 @@ userProfile.verified=!!u.verified;
 userProfile.photoURL=u.photoURL;
 userProfile.isBanned=!!u.isBanned;
 recomputePerms();
-updateUserBadge();refreshAvatarUI();updateGuestBadge();
+updateUserBadge();refreshAvatarUI();updateAuthUi();
 window.setStaffPanel(isStaff);
 if(!isStaff)closeModal('adminModal');
 }
@@ -2800,7 +2829,6 @@ document.getElementById('bmInstallBtn').style.display='none';
 });
 
 document.getElementById('authBtn').addEventListener('click',function(){openAuthModal('login');});
-document.getElementById('guestBadge').addEventListener('click',function(){openAuthModal('register');});
 document.getElementById('logoutBtnHeader').addEventListener('click',logout);
 document.getElementById('settingsBtn').addEventListener('click',openSettings);
 document.getElementById('leaderboardBtn').addEventListener('click',openLeaderboard);
@@ -2967,16 +2995,10 @@ guestTimer=setInterval(tickGuests,7000);
 document.getElementById('bpVolumeSlider').value=Math.round(currentVolume*100);
 updateBookmarkBtn();
 renderBookmarkModal();
-updateGuestBadge();
+updateAuthUi();
 updateAuthCarry();
 updateLbHint();
 renderStations();
-
-setTimeout(function(){
-if(!currentUser){
-showToast('👋 Ты слушаешь как гость '+myGuestNick,{label:'Занять место в рейтинге',icon:'fa-trophy',fn:function(){openLeaderboard();}});
-}
-},2600);
 
 })();
 </script>
