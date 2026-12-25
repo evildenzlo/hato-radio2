@@ -99,7 +99,7 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .theme-monochrome .tab-btn.active{color:#000}
 
-/* === ОБНОВЛЁННЫЕ СТИЛИ КАРТОЧЕК И ЛОГОТИПОВ === */
+/* === ОБНОВЛЁННЫЕ СТИЛИ КАРТОЧЕК (БЕЗ ЛИШНИХ РАМОК) === */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;max-width:1400px;margin:0 auto}
 .card{
     background: linear-gradient(145deg, var(--panel-bg), var(--panel-hover));
@@ -139,41 +139,47 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
     border-color: var(--accent);
     box-shadow: 0 0 20px var(--accent);
 }
+
+/* Контейнер иконки/логотипа: прозрачный, без квадратов */
 .card-icon-wrap {
-    width: 80px;
-    height: 80px;
+    width: 64px;
+    height: 64px;
     margin: 0 auto 12px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #21262d, #30363d);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-    border: 2px solid rgba(255,255,255,0.05);
     position: relative;
     z-index: 1;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .card.active .card-icon-wrap {
     transform: scale(1.1);
-    border-color: var(--accent);
-    box-shadow: 0 0 15px var(--accent);
 }
+/* Стили только для картинок-логотипов */
 .card-icon-wrap img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 6px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     transition: transform 0.3s;
 }
 .card:hover .card-icon-wrap img {
-    transform: scale(1.1);
+    transform: scale(1.15);
 }
+/* Стили для эмодзи и иконок (просто текст/вектор, без фона) */
 .card-icon-wrap .emoji {
-    font-size: 40px;
+    font-size: 42px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+.card-icon-wrap iconify-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
     line-height: 1;
 }
+
 .name {
     font-size: 15px;
     font-weight: 600;
@@ -189,6 +195,22 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
     z-index: 1;
 }
 .card.active .name { color: var(--text-main); }
+
+/* Отключение анимаций */
+.no-animations .card, 
+.no-animations .card-icon-wrap, 
+.no-animations .card-icon-wrap img, 
+.no-animations .fav-btn {
+    transition: none !important;
+    transform: none !important;
+}
+.no-animations .card:hover {
+    transform: none !important;
+    box-shadow: var(--glow) !important;
+}
+.no-animations .card::before {
+    display: none;
+}
 /* ========================================== */
 
 .empty-message{grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;font-size:18px;font-style:italic}
@@ -466,7 +488,6 @@ mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52
 .bm-done:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(251,191,36,.45)}
 .bm-installed{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:13px;border-radius:var(--card-radius);border:2px solid #2ecc71;background:rgba(46,204,113,.10);color:#2ecc71;font-weight:700;font-size:14px}
 
-/* === АДАПТИВНОСТЬ ДЛЯ НОВЫХ ЛОГОТИПОВ === */
 @media (max-width:900px){
 .au-card{grid-template-columns:auto auto 1fr}
 .au-actions{grid-column:1/-1;max-width:none;justify-content:flex-start;padding-top:4px;border-top:1px dashed var(--panel-border);margin-top:2px}
@@ -486,10 +507,10 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .tab-btn{flex:1;padding:8px 12px;font-size:13px;text-align:center}
 .grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}
 .card{padding:15px 8px}
-.card-icon-wrap{width:56px;height:56px;margin-bottom:10px;border-radius:12px}
-.card-icon-wrap img{width:56px;height:56px;padding:4px}
-.card-icon-wrap .emoji{font-size:28px}
-.card-icon-wrap iconify-icon{width:56px;height:56px;font-size:56px}
+.card-icon-wrap{width:52px;height:52px;margin-bottom:10px}
+.card-icon-wrap img{width:52px;height:52px;padding:2px}
+.card-icon-wrap .emoji{font-size:32px}
+.card-icon-wrap iconify-icon{width:42px;height:42px;font-size:42px}
 .name{font-size:13px}
 .bottom-player{flex-wrap:wrap;padding:10px 12px 18px 12px;gap:8px;justify-content:center;padding-bottom:calc(18px + env(safe-area-inset-bottom,20px))}
 .bp-info{flex:1 1 100%;text-align:center}
@@ -595,7 +616,6 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
 </div>
 
-<!-- Модальные окна (сокращены для экономии места, они идентичны оригиналу) -->
 <div class="settings-modal" id="confirmModal">
   <div class="settings-content confirm-box">
     <span class="ci" id="confirmIcon">⚠️</span>
@@ -716,6 +736,11 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
   <div class="settings-content" style="max-width:920px;">
     <button class="close-icon" data-close="leaderboardModal"><i class="fas fa-times"></i></button>
     <h2><i class="fas fa-trophy"></i> Рейтинг слушателей</h2>
+    <div id="lbHideMeWrap" style="display:none; margin-bottom: 15px; padding: 12px; background: var(--bg-main); border-radius: var(--card-radius); border: 1px solid var(--panel-border);">
+      <label class="chk" style="font-size: 14px; color: var(--text-main);">
+        <input type="checkbox" id="lbHideMeCheckbox"> Скрыть мою статистику из рейтинга
+      </label>
+    </div>
     <div id="leaderboardContent" class="loading">Загрузка рейтинга...</div>
   </div>
 </div>
@@ -761,6 +786,13 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
     <h2><i class="fas fa-magic"></i> Настройки</h2>
     <h3>Стиль</h3>
     <div class="theme-grid" id="themeGrid"></div>
+    <h3>Отображение</h3>
+    <label class="chk" style="margin-bottom:12px;">
+      <input type="checkbox" id="settingShowLogos" checked> Показывать логотипы станций (вместо иконок)
+    </label>
+    <label class="chk" style="margin-bottom:12px;">
+      <input type="checkbox" id="settingDisableAnimations"> Отключить анимации при наведении
+    </label>
     <h3>Иконки станций</h3>
     <div class="icon-set-grid" id="iconSetGrid"></div>
     <h3>Эквалайзер</h3>
@@ -1256,6 +1288,8 @@ var isMuted=false;
 var currentTheme='theme-space';
 var currentIconSet='default';
 var currentEqPreset='flat';
+var showStationLogos = true;
+var disableHoverAnimations = false;
 var EQ_PRESETS={flat:[0,0,0],bass:[6,2,0],vocal:[-2,4,2],rock:[4,2,4],club:[6,0,3],pop:[-1,3,3]};
 var audioCtx=null,audioSource=null,gainNode=null,eqFilters=[];
 var webAudioDisabled=false;
@@ -1340,18 +1374,22 @@ return 'fa6-solid:'+f;
 return null;
 }
 
-function buildStationIconHTML(station){
-if(currentIconSet==='default'){
-if(station.logo){
-return '<div class="card-icon-wrap"><img src="'+station.logo+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=&quot;emoji&quot;>'+station.icon+'</span>\'"></div>';
+function getIconOrEmojiHTML(station) {
+    var spec = getIconSpec(station, currentIconSet);
+    if (!spec) {
+        return '<div class="card-icon-wrap"><span class="emoji">' + station.icon + '</span></div>';
+    }
+    return '<div class="card-icon-wrap"><iconify-icon icon="' + spec + '" width="48" height="48" data-emoji="' + station.icon + '"></iconify-icon></div>';
 }
-return '<div class="card-icon-wrap"><span class="emoji">'+station.icon+'</span></div>';
-}
-var spec=getIconSpec(station,currentIconSet);
-if(!spec){
-return '<div class="card-icon-wrap"><span class="emoji">'+station.icon+'</span></div>';
-}
-return '<div class="card-icon-wrap"><iconify-icon icon="'+spec+'" width="52" height="52" data-emoji="'+station.icon+'"></iconify-icon></div>';
+
+function buildStationIconHTML(station) {
+    if (!showStationLogos) {
+        return getIconOrEmojiHTML(station);
+    }
+    if (station.logo) {
+        return '<div class="card-icon-wrap"><img src="' + station.logo + '" loading="lazy" onerror="this.style.display=\'none\'; this.parentNode.innerHTML=\'<span class=\\\'emoji\\\'>\' + station.icon + \'</span>\';"></div>';
+    }
+    return getIconOrEmojiHTML(station);
 }
 
 function applyIconifyFallbacks(){
@@ -1465,7 +1503,9 @@ unlocked:[],perStation:{},perStationTime:{},favorites:[],
 registeredAt:Date.now(),lastSeen:Date.now(),lastUpdated:Date.now(),
 theme:currentTheme,
 iconSet:currentIconSet,
-hiddenFromLeaderboard:false
+hiddenFromLeaderboard:false,
+showLogos: showStationLogos,
+disableAnimations: disableHoverAnimations
 };
 try{await window.fbSet(window.fbRef(window.fbDb,'players/'+user.uid),profile);}catch(e){}
 return profile;
@@ -1706,6 +1746,8 @@ sleepUsed:userProfile.sleepUsed||false,
 sleepCount:userProfile.sleepCount||0,
 hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
 iconSet:currentIconSet,
+showLogos: showStationLogos,
+disableAnimations: disableHoverAnimations,
 lastUpdated:Date.now(),lastSeen:Date.now()
 });
 }catch(e){console.warn('Sync error',e);}
@@ -1843,12 +1885,34 @@ async function openLeaderboard(){
 openModal('leaderboardModal');
 var content=document.getElementById('leaderboardContent');
 if(!lbSubscribed)content.innerHTML='<div class="loading">Загрузка рейтинга...</div>';
+
+if(currentUser && userProfile) {
+    document.getElementById('lbHideMeWrap').style.display = 'block';
+    document.getElementById('lbHideMeCheckbox').checked = !!userProfile.hiddenFromLeaderboard;
+} else {
+    document.getElementById('lbHideMeWrap').style.display = 'none';
+}
+
 if(!currentUser&&window.fbSignInAnon&&!anonTried){
 anonTried=true;
 try{await window.fbSignInAnon(window.fbAuth);}catch(e){}
 }
 subscribeLeaderboard();
 }
+
+document.getElementById('lbHideMeCheckbox').addEventListener('change', async function() {
+    if(!currentUser || !userProfile) return;
+    const val = this.checked;
+    try {
+        await saveProfileField(currentUser.uid, 'hiddenFromLeaderboard', val);
+        userProfile.hiddenFromLeaderboard = val;
+        showToast(val ? '👻 Вы скрыты из рейтинга' : '👀 Вы снова видны в рейтинге');
+        subscribeLeaderboard();
+    } catch(e) {
+        this.checked = !val;
+        showToast('❌ Ошибка: ' + e.message);
+    }
+});
 
 function subscribeLeaderboard(){
 var content=document.getElementById('leaderboardContent');
@@ -2559,7 +2623,30 @@ document.getElementById('eqHigh').value=h!==null?h:0;
 updateEqLabels();
 var preset=localStorage.getItem('hato_eq_preset')||'flat';
 document.querySelectorAll('.eq-preset-btn').forEach(function(b){b.classList.toggle('active',b.dataset.preset===preset);});
+
+document.getElementById('settingShowLogos').checked = showStationLogos;
+document.getElementById('settingDisableAnimations').checked = disableHoverAnimations;
 }
+
+document.getElementById('settingShowLogos').addEventListener('change', function() {
+    showStationLogos = this.checked;
+    try { localStorage.setItem('hato_show_logos', showStationLogos); } catch(e){}
+    if(currentUser && userProfile) {
+        userProfile.showLogos = showStationLogos;
+        saveProfileField(currentUser.uid, 'showLogos', showStationLogos).catch(()=>{});
+    }
+    renderStations();
+});
+
+document.getElementById('settingDisableAnimations').addEventListener('change', function() {
+    disableHoverAnimations = this.checked;
+    document.body.classList.toggle('no-animations', disableHoverAnimations);
+    try { localStorage.setItem('hato_disable_animations', disableHoverAnimations); } catch(e){}
+    if(currentUser && userProfile) {
+        userProfile.disableAnimations = disableHoverAnimations;
+        saveProfileField(currentUser.uid, 'disableAnimations', disableHoverAnimations).catch(()=>{});
+    }
+});
 
 function renderThemeGrid(){
 var grid=document.getElementById('themeGrid');if(!grid)return;
@@ -2807,6 +2894,15 @@ if(isMainAdminEmail(user.email)&&roleKey(userProfile)!=='admin'){
 try{await saveProfileField(user.uid,'role','admin');userProfile.role='admin';}catch(_){}
 }
 recomputePerms();
+
+if (userProfile.showLogos !== undefined) {
+    showStationLogos = userProfile.showLogos;
+}
+if (userProfile.disableAnimations !== undefined) {
+    disableHoverAnimations = userProfile.disableAnimations;
+    document.body.classList.toggle('no-animations', disableHoverAnimations);
+}
+
 if(profile.theme&&profile.theme!==currentTheme){
 currentTheme=profile.theme;
 document.body.className=profile.theme;document.documentElement.className=profile.theme;
@@ -3028,6 +3124,8 @@ perStationTime:userProfile.perStationTime||{},
 favorites:favorites,
 hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
 iconSet:currentIconSet,
+showLogos: showStationLogos,
+disableAnimations: disableHoverAnimations,
 lastUpdated:Date.now(),lastSeen:Date.now(),listeningTo:null
 });
 }catch(e){}
@@ -3045,6 +3143,17 @@ if(ics&&ICON_SETS.some(function(s){return s.id===ics;})){currentIconSet=ics;}
 }catch(e){}
 try{var vol=localStorage.getItem('hato_volume');if(vol!==null)currentVolume=parseFloat(vol);}catch(e){}
 try{var mut=localStorage.getItem('hato_muted');if(mut==='true')isMuted=true;}catch(e){}
+try {
+    var sl = localStorage.getItem('hato_show_logos');
+    if (sl !== null) showStationLogos = (sl === 'true');
+} catch(e){}
+try {
+    var da = localStorage.getItem('hato_disable_animations');
+    if (da !== null) {
+        disableHoverAnimations = (da === 'true');
+        if(disableHoverAnimations) document.body.classList.add('no-animations');
+    }
+} catch(e){}
 
 document.getElementById('bpVolumeSlider').value=Math.round(currentVolume*100);
 updateBookmarkBtn();
