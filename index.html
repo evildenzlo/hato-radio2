@@ -6,39 +6,66 @@
 <title>HatoRadio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&family=UnifrakturMaguntia&family=MedievalSharp&family=Pirata+One&family=Fascinate&family=Bungee&family=Monoton&family=Audiowide&family=Rye&family=Rubik+Glitch&family=Italianno&family=Great+Vibes&family=Special+Elite&family=Cutive+Mono&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
-:root,.theme-vintage{--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none}
-.theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border)}
-.theme-futurism{--bg-main:#09090b;--bg-pattern:linear-gradient(rgba(6,182,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.05) 1px,transparent 1px);--bg-pattern-size:30px 30px;--panel-bg:#18181b;--panel-hover:#27272a;--panel-border:#3f3f46;--accent:#d946ef;--accent-hover:#e879f9;--text-main:#e0f2fe;--text-muted:#71717a;--gold:#06b6d4;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(6,182,212,.4)}
-.theme-space{--bg-main:#050814;--bg-pattern:radial-gradient(circle at 15% 50%,rgba(99,102,241,.15),transparent 25%),radial-gradient(circle at 85% 30%,rgba(236,72,153,.15),transparent 25%);--panel-bg:rgba(17,24,39,.8);--panel-hover:rgba(31,41,55,.9);--panel-border:rgba(99,102,241,.3);--accent:#6366f1;--accent-hover:#818cf8;--text-main:#f8fafc;--text-muted:#94a3b8;--gold:#fbbf24;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 20px rgba(99,102,241,.2)}
-.theme-light{--bg-main:#f1f5f9;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#f8fafc;--panel-border:#e2e8f0;--accent:#3b82f6;--accent-hover:#2563eb;--text-main:#0f172a;--text-muted:#64748b;--gold:#f59e0b;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:16px;--glow:0 4px 6px -1px rgba(0,0,0,.1)}
-.theme-steampunk{--bg-main:#2b1d14;--bg-pattern:radial-gradient(circle at 20% 30%,rgba(184,115,51,.2) 0,transparent 40%),radial-gradient(circle at 80% 70%,rgba(139,69,19,.3) 0,transparent 40%);--panel-bg:#3e2723;--panel-hover:#5d4037;--panel-border:#b87333;--accent:#e65100;--accent-hover:#ff6d00;--text-main:#efebe9;--text-muted:#bcaaa4;--gold:#ffb300;--font-title:'Playfair Display',serif;--font-body:'Roboto Mono',monospace;--font-mono:'Courier New',monospace;--card-radius:4px;--glow:0 0 8px rgba(184,115,51,.4),inset 0 0 4px rgba(184,115,51,.2)}
-.theme-neon{--bg-main:#000;--bg-pattern:none;--panel-bg:#111;--panel-hover:#222;--panel-border:#ff00ff;--accent:#00ff00;--accent-hover:#00cc00;--text-main:#fff;--text-muted:#aaa;--gold:#00ffff;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 15px var(--panel-border),0 0 5px var(--accent)}
-.theme-nature{--bg-main:#1b2e1b;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0,rgba(0,0,0,.05) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2d4a2d,#1b2e1b);--panel-bg:#3e5a3e;--panel-hover:#4e6a4e;--panel-border:#6b8e6b;--accent:#8bc34a;--accent-hover:#9ccc65;--text-main:#e8f5e9;--text-muted:#c8e6c9;--gold:#ffd54f;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 10px rgba(139,195,74,.2)}
-.theme-monochrome{--bg-main:#111;--bg-pattern:linear-gradient(0deg,#111,#111);--panel-bg:#222;--panel-hover:#333;--panel-border:#555;--accent:#fff;--accent-hover:#ccc;--text-main:#fff;--text-muted:#888;--gold:#bbb;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:0;--glow:none}
-.theme-retrowave{--bg-main:#0b0914;--bg-pattern:linear-gradient(180deg,#0b0914 0,#1a0b2e 100%);--panel-bg:#140f26;--panel-hover:#1d1536;--panel-border:#f90c8c;--accent:#00ffff;--accent-hover:#00cccc;--text-main:#fff;--text-muted:#b4a6cc;--gold:#ff007f;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 12px rgba(249,12,140,.5)}
-.theme-aqua{--bg-main:#01293b;--bg-pattern:radial-gradient(circle at 50% 0,#026389,#01293b);--panel-bg:rgba(2,57,82,.8);--panel-hover:rgba(4,80,115,.9);--panel-border:#04aed9;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#e0f7fa;--text-muted:#80deea;--gold:#80ffff;--font-title:'Playfair Display',serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:20px;--glow:0 0 15px rgba(0,229,255,.3)}
-.theme-cyberpunk{--bg-main:#0a0e17;--bg-pattern:linear-gradient(rgba(255,0,128,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,255,.05) 1px,transparent 1px);--bg-pattern-size:25px 25px;--panel-bg:#141a24;--panel-hover:#1f2838;--panel-border:#ff0080;--accent:#00ffff;--accent-hover:#00cccc;--text-main:#e0f7ff;--text-muted:#7a8ba0;--gold:#ffcc00;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 12px rgba(255,0,128,.4)}
+:root,.theme-space{--bg-main:#050814;--bg-pattern:radial-gradient(circle at 15% 50%,rgba(99,102,241,.15),transparent 25%),radial-gradient(circle at 85% 30%,rgba(236,72,153,.15),transparent 25%);--panel-bg:rgba(17,24,39,.8);--panel-hover:rgba(31,41,55,.9);--panel-border:rgba(99,102,241,.3);--accent:#6366f1;--accent-hover:#818cf8;--text-main:#f8fafc;--text-muted:#94a3b8;--gold:#fbbf24;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:'Roboto Mono',monospace;--card-radius:12px;--glow:0 0 20px rgba(99,102,241,.2)}
+
 .theme-arcade{--bg-main:#1a0b2e;--bg-pattern:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);--panel-bg:#2a1545;--panel-hover:#3d2060;--panel-border:#ffcc00;--accent:#ff3366;--accent-hover:#ff5588;--text-main:#fff;--text-muted:#b8a0d0;--gold:#ffcc00;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 10px rgba(255,204,0,.3)}
-.theme-terminal{--bg-main:#0c0c0c;--bg-pattern:none;--panel-bg:#1a1a1a;--panel-hover:#252525;--panel-border:#00aa00;--accent:#00ff00;--accent-hover:#33ff33;--text-main:#00ff00;--text-muted:#008800;--gold:#00cc00;--font-title:'Roboto Mono',monospace;--font-body:'Roboto Mono',monospace;--font-mono:'Roboto Mono',monospace;--card-radius:0;--glow:0 0 8px rgba(0,255,0,.4)}
-.theme-volcano{--bg-main:#1a0505;--bg-pattern:radial-gradient(circle at 50% 120%,#ff4500 0,transparent 60%);--panel-bg:#2b0a0a;--panel-hover:#3d1010;--panel-border:#ff4500;--accent:#ff6600;--accent-hover:#ff8833;--text-main:#ffe0d0;--text-muted:#b08070;--gold:#ffaa00;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 15px rgba(255,69,0,.4)}
-.theme-forest{--bg-main:#0d1f0d;--bg-pattern:radial-gradient(circle at 30% 70%,rgba(34,139,34,.1) 0,transparent 50%);--panel-bg:#163016;--panel-hover:#1e401e;--panel-border:#2e7d32;--accent:#66bb6a;--accent-hover:#81c784;--text-main:#e8f5e9;--text-muted:#a5d6a7;--gold:#aed581;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 10px rgba(102,187,106,.2)}
-.theme-gold{--bg-main:#0f0f0f;--bg-pattern:linear-gradient(135deg,rgba(212,175,55,.05),transparent);--panel-bg:#1a1a1a;--panel-hover:#252525;--panel-border:#d4af37;--accent:#ffd700;--accent-hover:#ffed4a;--text-main:#f5f5dc;--text-muted:#b8a870;--gold:#d4af37;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 10px rgba(212,175,55,.3)}
-.theme-midnight{--bg-main:#0a1128;--bg-pattern:radial-gradient(circle at 20% 80%,rgba(91,192,190,.12),transparent 40%),radial-gradient(circle at 80% 20%,rgba(244,211,94,.08),transparent 40%);--panel-bg:#1c2541;--panel-hover:#2a3659;--panel-border:#3a506b;--accent:#5bc0be;--accent-hover:#7ed6d4;--text-main:#e0fbfc;--text-muted:#8aa6b8;--gold:#f4d35e;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 18px rgba(91,192,190,.25)}
-.theme-ember{--bg-main:#1a0a0a;--bg-pattern:radial-gradient(circle at 50% 0,rgba(230,57,70,.18),transparent 60%);--panel-bg:#2d1414;--panel-hover:#3f1f1f;--panel-border:#6b2d2d;--accent:#e63946;--accent-hover:#ff5c6a;--text-main:#f1faee;--text-muted:#c9a9a9;--gold:#f4a261;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 14px rgba(230,57,70,.35)}
-.theme-dusk{--bg-main:#12071f;--bg-pattern:radial-gradient(circle at 30% 70%,rgba(179,136,255,.15),transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,209,102,.08),transparent 40%);--panel-bg:#2a1a3a;--panel-hover:#3b2752;--panel-border:#543b6e;--accent:#b388ff;--accent-hover:#d0b0ff;--text-main:#f3e8ff;--text-muted:#b8a3cc;--gold:#ffd166;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:10px;--glow:0 0 16px rgba(179,136,255,.3)}
-.theme-sand{--bg-main:#f5ebe0;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#fdf6ef;--panel-border:#d5bdaf;--accent:#bc6c25;--accent-hover:#d68c45;--text-main:#3d2b1f;--text-muted:#8a7566;--gold:#dda15e;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 4px 10px rgba(188,108,37,.15)}
-.theme-blush{--bg-main:#fde2e4;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#fff0f2;--panel-border:#e5989b;--accent:#e5989b;--accent-hover:#f4a7aa;--text-main:#5c2e2e;--text-muted:#9c6b6b;--gold:#ffb4a2;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(229,152,155,.2)}
-.theme-sky{--bg-main:#dbeafe;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#eef5ff;--panel-border:#93c5fd;--accent:#3a86ff;--accent-hover:#5a9bff;--text-main:#1e3a5f;--text-muted:#5a7a9a;--gold:#ffbe0b;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 10px rgba(58,134,255,.15)}
-.theme-abyss{--bg-main:#050810;--bg-pattern:radial-gradient(circle at 20% 30%,rgba(0,229,255,.08),transparent 45%),radial-gradient(circle at 80% 70%,rgba(72,149,239,.06),transparent 50%);--panel-bg:#0d1520;--panel-hover:#162231;--panel-border:#1e3a5f;--accent:#00e5ff;--accent-hover:#4df0ff;--text-main:#dff7ff;--text-muted:#7a9eb8;--gold:#48a9ff;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:10px;--glow:0 0 16px rgba(0,229,255,.25)}
-.theme-obsidian{--bg-main:#0a0a0a;--bg-pattern:radial-gradient(circle at 50% 0,rgba(212,175,55,.08),transparent 60%);--panel-bg:#151515;--panel-hover:#1f1f1f;--panel-border:#2e2a1e;--accent:#d4af37;--accent-hover:#f0d050;--text-main:#f5f0e0;--text-muted:#8a8070;--gold:#d4af37;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:6px;--glow:0 0 12px rgba(212,175,55,.28)}
-.theme-crimson{--bg-main:#150303;--bg-pattern:radial-gradient(circle at 30% 40%,rgba(220,38,38,.15),transparent 50%),radial-gradient(circle at 70% 80%,rgba(120,20,20,.12),transparent 50%);--panel-bg:#1f0808;--panel-hover:#2d0f0f;--panel-border:#5c1a1a;--accent:#dc2626;--accent-hover:#ef4444;--text-main:#fee2e2;--text-muted:#c08888;--gold:#fbbf24;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 14px rgba(220,38,38,.35)}
-.theme-slate{--bg-main:#0f1419;--bg-pattern:linear-gradient(rgba(255,140,66,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,140,66,.04) 1px,transparent 1px);--bg-pattern-size:28px 28px;--panel-bg:#1a2229;--panel-hover:#252f39;--panel-border:#3a4a5a;--accent:#ff8c42;--accent-hover:#ffa560;--text-main:#e8eef5;--text-muted:#8a9aad;--gold:#ffd166;--font-title:'Rajdhani',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 12px rgba(255,140,66,.25)}
-.theme-noir{--bg-main:#0a0806;--bg-pattern:radial-gradient(circle at 50% 100%,rgba(160,128,90,.1),transparent 60%);--panel-bg:#161210;--panel-hover:#211c18;--panel-border:#2e2620;--accent:#a08060;--accent-hover:#c0a080;--text-main:#ebe0d0;--text-muted:#8a7a68;--gold:#c9a882;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 10px rgba(160,128,90,.2)}
+
+.theme-medieval{--bg-main:#2d1810;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 10 Q80 30 60 60 Q40 30 60 10 M60 60 Q80 90 60 110 Q40 90 60 60' fill='none' stroke='%238b4513' stroke-width='1.5' opacity='0.2'/%3E%3Ccircle cx='60' cy='60' r='3' fill='%23d4af37' opacity='0.3'/%3E%3C/svg%3E");--panel-bg:#3d2818;--panel-hover:#4d3828;--panel-border:#8b4513;--accent:#d4af37;--accent-hover:#ffd700;--text-main:#f5deb3;--text-muted:#deb887;--gold:#d4af37;--font-title:'UnifrakturMaguntia',cursive;--font-body:'MedievalSharp',cursive;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:0 0 20px rgba(212,175,55,.4)}
+.theme-medieval .card{border:3px double var(--gold)}
+.theme-medieval .card::before{content:'';position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid var(--gold);opacity:.3;pointer-events:none;border-radius:4px}
+
+.theme-cyber-neon{--bg-main:#0a0014;--bg-pattern:linear-gradient(90deg,rgba(255,0,255,.05) 1px,transparent 1px),linear-gradient(rgba(0,255,255,.05) 1px,transparent 1px);--bg-pattern-size:40px 40px;--panel-bg:#1a0028;--panel-hover:#2a003c;--panel-border:#ff00ff;--accent:#00ffff;--accent-hover:#00cccc;--text-main:#ffffff;--text-muted:#ff00ff;--gold:#ffff00;--font-title:'Bungee',cursive;--font-body:'Audiowide',cursive;--font-mono:'Roboto Mono',monospace;--card-radius:0;--glow:0 0 20px #ff00ff,0 0 40px #00ffff}
+.theme-cyber-neon .card{border:2px solid var(--panel-border);box-shadow:0 0 15px var(--panel-border),inset 0 0 20px rgba(255,0,255,.2)}
+.theme-cyber-neon .card:hover{box-shadow:0 0 30px var(--accent),0 0 60px var(--panel-border)}
+
+.theme-gothic{--bg-main:#0a0a0a;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L35 20 L30 15 L25 20 Z M30 60 L35 40 L30 45 L25 40 Z M0 30 L20 35 L15 30 L20 25 Z M60 30 L40 35 L45 30 L40 25 Z' fill='%23800020' opacity='0.15'/%3E%3C/svg%3E");--panel-bg:#1a0a0a;--panel-hover:#2a1010;--panel-border:#800020;--accent:#800020;--accent-hover:#a00030;--text-main:#e0e0e0;--text-muted:#808080;--gold:#c0c0c0;--font-title:'UnifrakturMaguntia',cursive;--font-body:'Cinzel',serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 15px rgba(128,0,32,.4)}
+.theme-gothic .card{clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border:2px solid var(--panel-border)}
+
+.theme-celtic{--bg-main:#1a2e1a;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 Q70 25 50 50 Q30 25 50 10 M50 50 Q70 75 50 90 Q30 75 50 50' fill='none' stroke='%23d4af37' stroke-width='2' opacity='0.25'/%3E%3C/svg%3E");--panel-bg:#2d4a2d;--panel-hover:#3d5a3d;--panel-border:#d4af37;--accent:#228b22;--accent-hover:#32cd32;--text-main:#f5f5dc;--text-muted:#d4af37;--gold:#d4af37;--font-title:'MedievalSharp',cursive;--font-body:'Cinzel',serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:0 0 15px rgba(212,175,55,.3)}
+.theme-celtic .card{border:3px double var(--gold)}
+
+.theme-parchment{--bg-main:#f4e4c1;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d4af37' opacity='0.05'/%3E%3C/svg%3E");--panel-bg:#e8d4a8;--panel-hover:#dcc498;--panel-border:#8b6914;--accent:#8b4513;--accent-hover:#a0522d;--text-main:#2d1810;--text-muted:#5d4830;--gold:#8b6914;--font-title:'MedievalSharp',cursive;--font-body:'Cormorant Garamond',serif;--font-mono:'Courier New',monospace;--card-radius:4px;--glow:0 4px 15px rgba(139,105,20,.3)}
+.theme-parchment .card{border:2px solid var(--gold);box-shadow:inset 0 0 20px rgba(139,69,19,.2),0 4px 10px rgba(0,0,0,.2)}
+
+.theme-grunge{--bg-main:#1a1a1a;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 0 L100 100 M100 0 L0 100' stroke='%23666' stroke-width='1' opacity='0.15'/%3E%3C/svg%3E");--panel-bg:#2d2d2d;--panel-hover:#3d3d3d;--panel-border:#666666;--accent:#ff6b35;--accent-hover:#ff8c5a;--text-main:#e0e0e0;--text-muted:#999999;--gold:#ff6b35;--font-title:'Special Elite',cursive;--font-body:'Cutive Mono',monospace;--font-mono:'Roboto Mono',monospace;--card-radius:0;--glow:0 0 15px rgba(255,107,53,.3)}
+.theme-grunge .card{border:3px dashed var(--panel-border);box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
+
+.theme-pixel{--bg-main:#1a1c2c;--bg-pattern:none;--panel-bg:#262b44;--panel-hover:#333c57;--panel-border:#94b0c2;--accent:#f6757a;--accent-hover:#ff8a8f;--text-main:#ffffff;--text-muted:#94b0c2;--gold:#ffec5e;--font-title:'Press Start 2P',monospace;--font-body:'Press Start 2P',monospace;--font-mono:'Press Start 2P',monospace;--card-radius:0;--glow:0 0 15px rgba(246,117,122,.3)}
+.theme-pixel .card{border:4px solid var(--panel-border);image-rendering:pixelated;box-shadow:4px 4px 0 var(--panel-border)}
+.theme-pixel .card:hover{box-shadow:2px 2px 0 var(--panel-border);transform:translate(2px,2px)}
+
+.theme-nebula{--bg-main:#0a0520;--bg-pattern:radial-gradient(ellipse at 30% 40%,rgba(138,43,226,.3),transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(255,20,147,.2),transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(0,191,255,.2),transparent 50%);--panel-bg:rgba(20,10,40,.85);--panel-hover:rgba(40,20,60,.9);--panel-border:rgba(138,43,226,.4);--accent:#da70d6;--accent-hover:#ee82ee;--text-main:#f0e6ff;--text-muted:#b8a0d0;--gold:#ffd700;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:16px;--glow:0 0 25px rgba(218,112,214,.3)}
+.theme-nebula .card{background:linear-gradient(135deg,rgba(138,43,226,.15),rgba(255,20,147,.1));border:1px solid var(--panel-border);backdrop-filter:blur(15px)}
+
+.theme-quasar{--bg-main:#0a0014;--bg-pattern:radial-gradient(ellipse at 50% 50%,rgba(255,215,0,.2),transparent 40%),linear-gradient(90deg,transparent 48%,rgba(255,215,0,.3) 50%,transparent 52%);--panel-bg:#1a0028;--panel-hover:#2a003c;--panel-border:#ffd700;--accent:#ffd700;--accent-hover:#ffed4a;--text-main:#ffffff;--text-muted:#ffd700;--gold:#ffd700;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 30px rgba(255,215,0,.4)}
+.theme-quasar .card{border:2px solid var(--gold);box-shadow:0 0 25px rgba(255,215,0,.3),inset 0 0 20px rgba(255,215,0,.1)}
+
+.theme-solar-eclipse{--bg-main:#000000;--bg-pattern:radial-gradient(circle at 50% 50%,#000 20%,#ff6b00 25%,#ff8c00 30%,#000 35%);--panel-bg:#1a1a1a;--panel-hover:#2a2a2a;--panel-border:#ff6b00;--accent:#ff8c00;--accent-hover:#ffa500;--text-main:#ffffff;--text-muted:#ff8c00;--gold:#ffd700;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 30px rgba(255,140,0,.5)}
+.theme-solar-eclipse .card{border:2px solid var(--accent);box-shadow:0 0 30px var(--accent),inset 0 0 20px rgba(0,0,0,.8)}
+
+.theme-meteor{--bg-main:#0a0a1f;--bg-pattern:repeating-linear-gradient(135deg,transparent 0,transparent 40px,rgba(255,255,255,.1) 40px,rgba(255,255,255,.1) 41px,transparent 41px,transparent 80px);--panel-bg:#1a1a2e;--panel-hover:#2a2a3e;--panel-border:#ffd700;--accent:#ffd700;--accent-hover:#ffed4a;--text-main:#ffffff;--text-muted:#b0b0d0;--gold:#ffd700;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 20px rgba(255,215,0,.3)}
+.theme-meteor .card{border:1px solid var(--panel-border);background:linear-gradient(135deg,var(--panel-bg),rgba(255,215,0,.05))}
+
+.theme-maya{--bg-main:#1a2e1a;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10 10 L50 10 L50 50 L10 50 Z M20 20 L40 20 L40 40 L20 40 Z' fill='none' stroke='%23228b22' stroke-width='1.5' opacity='0.25'/%3E%3C/svg%3E");--panel-bg:#2d4a2d;--panel-hover:#3d5a3d;--panel-border:#228b22;--accent:#228b22;--accent-hover:#32cd32;--text-main:#f5f5dc;--text-muted:#90ee90;--gold:#d4af37;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:0;--glow:0 0 20px rgba(34,139,34,.3)}
+.theme-maya .card{border:3px double var(--accent);box-shadow:inset 0 0 20px rgba(0,0,0,.4)}
+
+.theme-polynesian{--bg-main:#0a1a2e;--bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z M30 30 L50 30 L50 50 L30 50 Z' fill='none' stroke='%2300ced1' stroke-width='1.5' opacity='0.25'/%3E%3C/svg%3E");--panel-bg:#0f2a3e;--panel-hover:#1a3a4e;--panel-border:#00ced1;--accent:#00ced1;--accent-hover:#20b2aa;--text-main:#e0ffff;--text-muted:#00ced1;--gold:#ffd700;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 20px rgba(0,206,209,.3)}
+.theme-polynesian .card{border:2px solid var(--accent);box-shadow:0 0 20px rgba(0,206,209,.2),inset 0 0 20px rgba(0,206,209,.1)}
+
+.theme-melancholy{--bg-main:#0a0a1a;--bg-pattern:radial-gradient(circle at 50% 50%,rgba(70,130,180,.1),transparent 50%);--panel-bg:#1a1a2e;--panel-hover:#2a2a3e;--panel-border:#4682b4;--accent:#4682b4;--accent-hover:#5f9ea0;--text-main:#e0e0e0;--text-muted:#a0a0a0;--gold:#c0c0c0;--font-title:'Cormorant Garamond',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 20px rgba(70,130,180,.3)}
+.theme-melancholy .card{border:1px solid var(--panel-border);background:linear-gradient(180deg,var(--panel-bg),var(--panel-hover));opacity:.95}
+
+.theme-strength{--bg-main:#1a1a1a;--bg-pattern:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 10px,transparent 10px,transparent 20px);--panel-bg:#2d2d2d;--panel-hover:#3d3d3d;--panel-border:#666666;--accent:#ff6b35;--accent-hover:#ff8c5a;--text-main:#e0e0e0;--text-muted:#999999;--gold:#ff6b35;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(255,107,53,.3)}
+.theme-strength .card{border:4px solid var(--accent);box-shadow:inset 0 0 20px rgba(0,0,0,.5)}
+
+.theme-mystery{--bg-main:#0a0a1a;--bg-pattern:radial-gradient(circle at 50% 50%,rgba(75,0,130,.15),transparent 50%);--panel-bg:#1a1a2e;--panel-hover:#2a2a3e;--panel-border:#4b0082;--accent:#8a2be2;--accent-hover:#9370db;--text-main:#e0e0e0;--text-muted:#a0a0a0;--gold:#ffd700;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 0 25px rgba(138,43,226,.4)}
+.theme-mystery .card{border:2px solid var(--accent);box-shadow:0 0 25px var(--accent),inset 0 0 20px rgba(138,43,226,.2)}
+
 *{margin:0;padding:0;box-sizing:border-box}
 *{scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-main)}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -764,47 +791,33 @@ var ROLE_ORDER=['user','community','moderator','admin'];
 var AVATAR_EMOJIS=['🦊','🐱','👿','🐺','🐻','🐼','🐨','🐯','🦁','🐮','🐜','💋','🐵','👼','♾️','🦅','🦉','🦄','🐝','🦋','🐢','🐍','🦀','💤','🐬','🐳','🦈','🐊','🦒','🐘','🦘','🐎','🦝','🐕','🐈','🦔','🎵','🎶','🎧','🎤','🎸','🎹','🥁','🎺','🎷','🎻','📻','🎮','🎯','🎲','🎨','🎭','💯','🔥','⚡','💎','👑','🏆','🥇','🥈','🥉','🎪','💀','👽','👾','🤖','🎃','😎','🤩','🦸','🧙','🧚','🧛'];
 
 var THEME_DEFS=[
-{id:'theme-vintage',key:'vintage',colors:['#1f140e','#d4a373','#c0392b']},
-{id:'theme-80s',key:'80s',colors:['#1a1a1a','#ff0055','#00e5ff']},
-{id:'theme-futurism',key:'futurism',colors:['#09090b','#06b6d4','#d946ef']},
-{id:'theme-space',key:'space',colors:['#050814','#6366f1','#fbbf24']},
-{id:'theme-light',key:'light',colors:['#f1f5f9','#3b82f6','#ef4444']},
-{id:'theme-steampunk',key:'steampunk',colors:['#2b1d14','#b87333','#e65100']},
-{id:'theme-neon',key:'neon',colors:['#000','#ff00ff','#00ff00']},
-{id:'theme-nature',key:'nature',colors:['#1b2e1b','#8bc34a','#ffd54f']},
-{id:'theme-monochrome',key:'monochrome',colors:['#111','#fff','#888']},
-{id:'theme-retrowave',key:'retrowave',colors:['#0b0914','#f90c8c','#00ffff']},
-{id:'theme-aqua',key:'aqua',colors:['#01293b','#04aed9','#00e5ff']},
-{id:'theme-cyberpunk',key:'cyberpunk',colors:['#0a0e17','#ff0080','#00ffff']},
-{id:'theme-arcade',key:'arcade',colors:['#1a0b2e','#ff3366','#ffcc00']},
-{id:'theme-terminal',key:'terminal',colors:['#0c0c0c','#00ff00','#00aa00']},
-{id:'theme-volcano',key:'volcano',colors:['#1a0505','#ff4500','#ffaa00']},
-{id:'theme-forest',key:'forest',colors:['#0d1f0d','#66bb6a','#aed581']},
-{id:'theme-gold',key:'gold',colors:['#0f0f0f','#d4af37','#ffd700']},
-{id:'theme-midnight',key:'midnight',colors:['#0a1128','#5bc0be','#f4d35e']},
-{id:'theme-ember',key:'ember',colors:['#1a0a0a','#e63946','#f4a261']},
-{id:'theme-dusk',key:'dusk',colors:['#12071f','#b388ff','#ffd166']},
-{id:'theme-sand',key:'sand',colors:['#f5ebe0','#bc6c25','#dda15e']},
-{id:'theme-blush',key:'blush',colors:['#fde2e4','#e5989b','#ffb4a2']},
-{id:'theme-sky',key:'sky',colors:['#dbeafe','#3a86ff','#ffbe0b']},
-{id:'theme-abyss',key:'abyss',colors:['#050810','#00e5ff','#48a9ff']},
-{id:'theme-obsidian',key:'obsidian',colors:['#0a0a0a','#d4af37','#f0d050']},
-{id:'theme-crimson',key:'crimson',colors:['#150303','#dc2626','#fbbf24']},
-{id:'theme-slate',key:'slate',colors:['#0f1419','#ff8c42','#ffd166']},
-{id:'theme-noir',key:'noir',colors:['#0a0806','#a08060','#c9a882']}
+{id:'theme-space',key:'space',name:'Космос',cat:'КСМ',colors:['#050814','#6366f1','#fbbf24']},
+{id:'theme-arcade',key:'arcade',name:'Аркада',cat:'РТ',colors:['#1a0b2e','#ff3366','#ffcc00']},
+{id:'theme-medieval',key:'medieval',name:'Средневековье',cat:'ИСТ',colors:['#2d1810','#d4af37','#d4af37']},
+{id:'theme-cyber-neon',key:'cyber-neon',name:'Кибер-неон',cat:'ФУТ',colors:['#0a0014','#ff00ff','#00ffff']},
+{id:'theme-gothic',key:'gothic',name:'Готика',cat:'СТИ',colors:['#0a0a0a','#800020','#c0c0c0']},
+{id:'theme-celtic',key:'celtic',name:'Кельтские узоры',cat:'МИФ',colors:['#1a2e1a','#228b22','#d4af37']},
+{id:'theme-parchment',key:'parchment',name:'Пергамент',cat:'ИСТ',colors:['#f4e4c1','#8b4513','#8b6914']},
+{id:'theme-grunge',key:'grunge',name:'Гранж',cat:'СТИ',colors:['#1a1a1a','#ff6b35','#ff6b35']},
+{id:'theme-pixel',key:'pixel',name:'Пиксель-арт',cat:'РТ',colors:['#1a1c2c','#f6757a','#ffec5e']},
+{id:'theme-nebula',key:'nebula',name:'Туманность',cat:'КСМ',colors:['#0a0520','#da70d6','#ffd700']},
+{id:'theme-quasar',key:'quasar',name:'Квазар',cat:'КСМ',colors:['#0a0014','#ffd700','#ffd700']},
+{id:'theme-solar-eclipse',key:'solar-eclipse',name:'Солнечное затмение',cat:'КСМ',colors:['#000000','#ff8c00','#ffd700']},
+{id:'theme-meteor',key:'meteor',name:'Метеорный дождь',cat:'КСМ',colors:['#0a0a1f','#ffd700','#ffd700']},
+{id:'theme-maya',key:'maya',name:'Майя',cat:'ИСТ',colors:['#1a2e1a','#228b22','#d4af37']},
+{id:'theme-polynesian',key:'polynesian',name:'Полинезийский',cat:'ЭТН',colors:['#0a1a2e','#00ced1','#ffd700']},
+{id:'theme-melancholy',key:'melancholy',name:'Меланхолия',cat:'НСТ',colors:['#0a0a1a','#4682b4','#c0c0c0']},
+{id:'theme-strength',key:'strength',name:'Сила',cat:'НСТ',colors:['#1a1a1a','#ff6b35','#ff6b35']},
+{id:'theme-mystery',key:'mystery',name:'Тайна',cat:'НСТ',colors:['#0a0a1a','#8a2be2','#ffd700']}
 ];
 
 var THEME_NAMES={
-vintage:["Винтаж","Дерево"],"80s":["80-е","Неон"],futurism:["Футуризм","Киберпанк"],space:["Космос","Sci-Fi"],
-light:["Минимализм","Светлый"],steampunk:["Стимпанк","Пар"],neon:["Неон","Яркий"],nature:["Природа","Зелень"],
-monochrome:["Монохром","Ч/Б"],retrowave:["Ретро","Синтвейв"],aqua:["Аква","Океан"],cyberpunk:["Киберпанк","Неон"],
-arcade:["Аркада","Пиксели"],terminal:["Терминал","Зелёный"],volcano:["Вулкан","Лава"],forest:["Лес","Мох"],
-gold:["Золото","Роскошь"],
-midnight:["Полночь","Глубокий синий"],ember:["Угли","Тёплый красный"],
-dusk:["Сумерки","Фиолетовый"],sand:["Песок","Бежевый"],blush:["Румянец","Нежно-розовый"],
-sky:["Небо","Голубой"],
-abyss:["Бездна","Глубокий синий"],obsidian:["Обсидиан","Золото"],crimson:["Багрянец","Тёмно-красный"],
-slate:["Сланец","Тёмный серо-синий"],noir:["Нуар","Тёплый тёмный"]
+space:["Космос","Sci-Fi"],arcade:["Аркада","Пиксели"],medieval:["Средневековье","Готика"],
+'cyber-neon':["Кибер-неон","Неон"],gothic:["Готика","Тьма"],celtic:["Кельты","Узоры"],
+parchment:["Пергамент","Свиток"],grunge:["Гранж","Рок"],pixel:["Пиксели","8-бит"],
+nebula:["Туманность","Космос"],quasar:["Квазар","Космос"],'solar-eclipse':["Затмение","Солнце"],
+meteor:["Метеоры","Космос"],maya:["Майя","Цивилизация"],polynesian:["Полинезия","Океан"],
+melancholy:["Меланхолия","Грусть"],strength:["Сила","Мощь"],mystery:["Тайна","Загадка"]
 };
 
 var ICON_SETS=[
@@ -833,42 +846,7 @@ var EMOJI_TO_ICON={
 '⚙️':'gear','🪤':'mouse-trap','🧠':'brain','🏡':'house-with-garden','☁️':'cloud',
 '✨':'sparkles','➖':'heavy-minus-sign','💯':'hundred-points','🎉':'party-popper','🤘':'sign-of-the-horns',
 '🔮':'crystal-ball','🥊':'boxing-glove','🌆':'cityscape-at-dusk','👟':'running-shoe','🌀':'cyclone',
-'⏱️':'stopwatch','🐌':'snail','🧩':'puzzle-piece','🔄':'counterclockwise-arrows-button',
-'🌵':'cactus','📊':'bar-chart','🌅':'sunrise','🛋️':'couch-and-lamp','🥂':'clinking-glasses',
-'🌲':'evergreen-tree','🕊️':'dove','🧘':'person-in-lotus-position','🧚':'fairy','🧛':'vampire',
-'🦸':'superhero','🧙':'mage','🤩':'star-struck','🎃':'jack-o-lantern','😎':'smiling-face-with-sunglasses',
-'👽':'alien','👾':'alien-monster','💀':'skull','🎭':'performing-arts','🎲':'game-die','🎯':'direct-hit',
-'🎮':'video-game','🎨':'artist-palette','💝':'heart-with-ribbon','💖':'sparkling-heart','💕':'two-hearts',
-'💗':'growing-heart','💓':'beating-heart','💞':'revolving-hearts','💘':'heart-with-arrow','❤️':'red-heart',
-'🌿':'herb','🍃':'leaf-fluttering-in-wind','🌸':'cherry-blossom','🌺':'hibiscus','🌻':'sunflower',
-'🌷':'tulip','🌹':'rose','💐':'bouquet','🌙':'crescent-moon','☄️':'comet','🌠':'shooting-star',
-'🎇':'firework-sparkler','🎆':'fireworks','✨':'sparkles','💫':'dizzy','☕':'hot-beverage',
-'🍵':'teacup-without-handle','🍷':'wine-glass','🥂':'clinking-glasses','🍻':'clinking-beer-mugs',
-'🛫':'airplane-departure','🛬':'airplane-arrival','✈️':'airplane','🚁':'helicopter','🚢':'passenger-ship',
-'⛵':'sailboat','⛴️':'ferry','🚂':'steam-locomotive','🚄':'high-speed-train','🚇':'metro',
-'🚊':'tram','🚌':'bus','🚐':'minibus','🚙':'sport-utility-vehicle','🚕':'taxi','🏎️':'racing-car',
-'🏍️':'motorcycle','🚲':'bicycle','🛴':'kick-scooter','🛵':'motor-scooter',
-'🏀':'basketball','⚽':'soccer-ball','🏈':'american-football','⚾':'baseball','🎾':'tennis',
-'🏐':'volleyball','🏉':'rugby-football','🎱':'pool-8-ball','🏓':'ping-pong','🏸':'badminton',
-'🥋':'martial-arts-uniform','⛳':'flag-in-hole','🏹':'bow-and-arrow','🎣':'fishing-pole',
-'🤿':'diving-mask','🛹':'skateboard','⛸️':'ice-skate','🎿':'skis','🏂':'snowboarder',
-'🏄':'person-surfing','🏊':'person-swimming','🚴':'person-biking','💪':'flexed-biceps',
-'🤸':'person-cartwheeling','🤺':'person-fencing','🤼':'people-wrestling','🤹':'person-juggling',
-'🐶':'dog-face','🐱':'cat-face','🐭':'mouse-face','🐹':'hamster-face','🐰':'rabbit-face',
-'🦊':'fox','🐻':'bear','🐼':'panda','🐨':'koala','🐯':'tiger-face','🦁':'lion',
-'🐮':'cow-face','🐷':'pig-face','🐸':'frog','🐵':'monkey-face','🐔':'chicken',
-'🐧':'penguin','🐦':'bird','🐤':'baby-chick','🦆':'duck','🦅':'eagle','🦉':'owl',
-'🐺':'wolf','🐗':'boar','🐴':'horse-face','🦄':'unicorn','🐝':'honeybee','🐛':'bug',
-'🦋':'butterfly','🐌':'snail','🐞':'lady-beetle','🐜':'ant','🐢':'turtle','🐍':'snake',
-'🦎':'lizard','🐙':'octopus','🦑':'squid','🦐':'shrimp','🦞':'lobster','🦀':'crab',
-'🐡':'blowfish','🐠':'tropical-fish','🐟':'fish','🐬':'dolphin','🐳':'spouting-whale',
-'🐋':'whale','🦈':'shark','🐊':'crocodile','🐅':'tiger','🐆':'leopard','🦓':'zebra',
-'🦍':'gorilla','🐘':'elephant','🦛':'hippopotamus','🦏':'rhinoceros','🐪':'camel','🦒':'giraffe',
-'🦘':'kangaroo','🐄':'cow','🐎':'horse','🐖':'pig','🐑':'ewe','🐐':'goat','🐕':'dog',
-'🐈':'cat','🐓':'rooster','🦃':'turkey','🦚':'peacock','🦜':'parrot','🦢':'swan','🦩':'flamingo',
-'🐇':'rabbit','🐁':'mouse','🐀':'rat','🦔':'hedgehog','🐾':'paw-prints','🐉':'dragon',
-'🐲':'dragon-face','🐦':'bird','🐧':'penguin','🦇':'bat','🦂':'scorpion','🦟':'mosquito',
-'🦗':'cricket','🪱':'worm','🦖':'t-rex','🦕':'sauropod','🐌':'snail'
+'⏱️':'stopwatch','🐌':'snail','🧩':'puzzle-piece','🔄':'counterclockwise-arrows-button'
 };
 
 var FA_STATION_ICON={
@@ -893,15 +871,7 @@ fut:'rocket',darkside:'moon',futurerave:'eye',elect:'bolt',teo:'hand-fist',
 dub:'sliders',progr:'chart-line',synth:'city',edmhits:'radio',tecktonik:'shoe-prints',
 jungle:'leaf',hypno:'hurricane',ukgarage:'flag',mt:'stopwatch',fbass:'guitar',
 mmbt:'bug','2step':'shoe-prints',complextro:'puzzle-piece',groovetribal:'drum',rock:'guitar',
-rmx:'rotate-left','1fm_trance':'star','1fm_80s90s':'tape','1fm_partyzone90s':'compact-disc',
-'1fm_classical':'music','1fm_chillout':'spa','1fm_deephouse':'house','1fm_loveclassics':'heart',
-'1fm_bossanova':'flag','1fm_blues':'guitar','1fm_smoothjazz':'music','1fm_reggae':'tree',
-'1fm_rockclassics':'hand-back-fist','1fm_top40':'chart-bar','1fm_60s70s':'clock','1fm_70s':'music',
-'1fm_magic80':'gamepad','1fm_ibizachill':'sun','1fm_psytrance':'tree','1fm_bombaybeats':'flag',
-laut_seasalt:'water',laut_lounge:'couch',laut_bestlounge:'champagne-glasses',laut_oldiefm:'radio',
-laut_northcoast:'tree',laut_country:'tractor',smooth_jazz_florida:'tree',
-radioparadise_mellow:'dove',radioparadise_rock:'guitar',radioparadise_global:'globe',
-jazzfm_penki:'music',radioart_acousticblues:'headphones',bluesclub_laut:'fire'
+rmx:'rotate-left'
 };
 
 var ACH_NAMES={
@@ -937,7 +907,7 @@ days_7:["Неделя с радио","7 дней"],
 sleep_legend:["Легенда сна","10 таймеров"],
 share_legend:["Народный","10 шаров"],
 favorites_25:["Радио-гурман","25 избранных"],
-theme_master:["Мастер стиля","22 темы"],
+theme_master:["Мастер стиля","18 тем"],
 achievement_hunter:["Охотник","15 ачивок"],
 days_30:["Месяц с радио","30 дней"],
 all_stations:["Вселенная","Все станции"],
@@ -1056,39 +1026,7 @@ var STATIONS_RAW=[
 {slug:'complextro',icon:'🧩',ru:'Комплекстро',genre:'Электро'},
 {slug:'groovetribal',icon:'🥁',ru:'Грув/Трайбл',genre:'Хаус'},
 {slug:'rock',icon:'🎸',ru:'Рок',genre:'Рок'},
-{slug:'rmx',icon:'🔄',ru:'Ремиксы',genre:'Ремикс'},
-{slug:'1fm_trance',icon:'🌌',ru:'Амстердам Транс 1.FM',genre:'Транс',stream:'https://strm112.1.fm/atr_mobile_mp3'},
-{slug:'1fm_80s90s',icon:'📼',ru:'80-е и 90-е 1.FM',genre:'80-е',stream:'https://strm112.1.fm/80s_90s_mobile_mp3'},
-{slug:'1fm_partyzone90s',icon:'🕺',ru:'Абсолютные 90-е 1.FM',genre:'90-е',stream:'https://strm112.1.fm/partyzone90s_mobile_mp3'},
-{slug:'1fm_classical',icon:'🎻',ru:'Классика 1.FM',genre:'Классика',stream:'https://strm112.1.fm/classical_mobile_mp3'},
-{slug:'1fm_chillout',icon:'🧘',ru:'Чиллаут Лаундж 1.FM',genre:'Чиллаут',stream:'https://strm112.1.fm/chilloutlounge_mobile_mp3'},
-{slug:'1fm_deephouse',icon:'🏠',ru:'Дип Хаус 1.FM',genre:'Хаус',stream:'https://strm112.1.fm/deephouse_mobile_mp3'},
-{slug:'1fm_loveclassics',icon:'💕',ru:'Лав Классикс 1.FM',genre:'Классика',stream:'https://strm112.1.fm/loveclassics_mobile_mp3'},
-{slug:'1fm_bossanova',icon:'🇧🇷',ru:'Босса-Нова 1.FM',genre:'Босса-Нова',stream:'https://strm112.1.fm/bossanova_mobile_mp3'},
-{slug:'1fm_blues',icon:'🎸',ru:'Блюз 1.FM',genre:'Блюз',stream:'https://strm112.1.fm/blues_mobile_mp3'},
-{slug:'1fm_smoothjazz',icon:'🎷',ru:'Смуз-Джаз 1.FM',genre:'Джаз',stream:'https://strm112.1.fm/smoothjazz_mobile_mp3'},
-{slug:'1fm_reggae',icon:'🌴',ru:'Регги 1.FM',genre:'Регги',stream:'https://strm112.1.fm/reggae_mobile_mp3'},
-{slug:'1fm_rockclassics',icon:'🤘',ru:'Рок Классикс 1.FM',genre:'Рок',stream:'https://strm112.1.fm/rockclassics_mobile_mp3'},
-{slug:'1fm_top40',icon:'📊',ru:'Топ 40 1.FM',genre:'Поп',stream:'https://strm112.1.fm/top40_mobile_mp3'},
-{slug:'1fm_60s70s',icon:'🕰️',ru:'60-70-е 1.FM',genre:'Ретро',stream:'https://strm112.1.fm/60s_70s_mobile_mp3'},
-{slug:'1fm_70s',icon:'🕺',ru:'70-е 1.FM',genre:'70-е',stream:'https://strm112.1.fm/70s_mobile_mp3'},
-{slug:'1fm_magic80',icon:'🕹️',ru:'Мэджик 80-х 1.FM',genre:'80-е',stream:'https://strm112.1.fm/magic80_mobile_mp3'},
-{slug:'1fm_ibizachill',icon:'🌅',ru:'Ибица Чилл 1.FM',genre:'Чиллаут',stream:'https://strm112.1.fm/ibizachill_mobile_mp3'},
-{slug:'1fm_psytrance',icon:'🍄',ru:'Псайтранс 1.FM',genre:'Псайтранс',stream:'https://strm112.1.fm/psytrance_mobile_mp3'},
-{slug:'1fm_bombaybeats',icon:'🇮🇳',ru:'Бомбей Битс 1.FM',genre:'Этника',stream:'https://strm112.1.fm/bombaybeats_mobile_mp3'},
-{slug:'laut_seasalt',icon:'🌊',ru:'Си Солт Радио',genre:'Чиллаут',stream:'https://seasaltradio.stream.laut.fm/seasaltradio'},
-{slug:'laut_lounge',icon:'🛋️',ru:'Лаунж',genre:'Лаунж',stream:'https://lounge.stream.laut.fm/lounge'},
-{slug:'laut_bestlounge',icon:'🥂',ru:'Бест Лаунж',genre:'Лаунж',stream:'https://best-lounge.stream.laut.fm/best-lounge'},
-{slug:'laut_oldiefm',icon:'📻',ru:'Олди ФМ',genre:'Ретро',stream:'https://oldiefm.stream.laut.fm/oldiefm'},
-{slug:'laut_northcoast',icon:'🌲',ru:'Норткоуст',genre:'Чиллаут',stream:'https://northcoast.stream.laut.fm/northcoast'},
-{slug:'laut_country',icon:'🌵',ru:'Кантри',genre:'Кантри',stream:'https://country.stream.laut.fm/country'},
-{slug:'smooth_jazz_florida',icon:'🌴',ru:'Смуз-Джаз Флорида',genre:'Джаз',stream:'https://streaming.live365.com/a57422'},
-{slug:'radioparadise_mellow',icon:'🕊️',ru:'Радио Парадайз Меллоу',genre:'Эклектика',stream:'https://stream.radioparadise.com/mellow-320'},
-{slug:'radioparadise_rock',icon:'🎸',ru:'Радио Парадайз Рок',genre:'Рок',stream:'https://stream.radioparadise.com/rock-320'},
-{slug:'radioparadise_global',icon:'🌍',ru:'Радио Парадайз Глобал',genre:'Эклектика',stream:'https://stream.radioparadise.com/world-etc-192'},
-{slug:'jazzfm_penki',icon:'🎶',ru:'Джаз ФМ',genre:'Джаз',stream:'https://wowzaott1.penki.lt/jazzfm/jazzfm.stream/playlist.m3u8'},
-{slug:'radioart_acousticblues',icon:'🎼',ru:'Акустик Блюз',genre:'Блюз',stream:'https://live.radioart.com/fAcoustic_blues.mp3'},
-{slug:'bluesclub_laut',icon:'🔥',ru:'Блюз Клуб',genre:'Блюз',stream:'https://bluesclub.stream.laut.fm/bluesclub'}
+{slug:'rmx',icon:'🔄',ru:'Ремиксы',genre:'Ремикс'}
 ];
 
 var STATIONS=STATIONS_RAW.map(function(s){
@@ -1112,7 +1050,7 @@ var isMuted=false;
 var currentTheme='theme-space';
 var currentIconSet='default';
 var currentEqPreset='flat';
-var showStationLogos=false; // ПО УМОЛЧАНИЮ ЭМОДЗИ
+var showStationLogos=false;
 var disableHoverAnimations=false;
 var EQ_PRESETS={flat:[0,0,0],bass:[6,2,0],vocal:[-2,4,2],rock:[4,2,4],club:[6,0,3],pop:[-1,3,3]};
 var audioCtx=null,audioSource=null,gainNode=null,eqFilters=[];
@@ -1210,19 +1148,7 @@ function buildStationIconHTML(station){
 if(!showStationLogos){
 return getIconOrEmojiHTML(station);
 }
-// Если включены логотипы — пытаемся загрузить
-var logoUrl=getLogoUrl(station.id);
-if(logoUrl){
-return '<div class="card-icon-wrap"><img src="'+logoUrl+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<span class=\\\'emoji\\\'>\' + \''+station.icon+'\' + \'</span>\';"></div>';
-}
 return getIconOrEmojiHTML(station);
-}
-
-function getLogoUrl(slug){
-var EXT={novoe_radio:'newradio.ru',novoe_radio_minsk:'novoeradio.by',dfm:'dfm.ru',europa_plus:'europaplus.ru',retro_fm:'retrofm.ru',radio_shanson:'radioshanson.ru',russkoe_radio:'rusradio.ru'};
-var RR={rr_main:'record',alltimers:'khity-vsekh-vremen',christmas:'christmas-radio',christmaschill:'christmas-chill',ukgarage:'uk-garage'};
-if(EXT[slug])return 'https://www.google.com/s2/favicons?domain='+EXT[slug]+'&sz=128';
-return 'https://www.radiorecord.ru/upload/stations_images/'+(RR[slug]||slug)+'_image600_colored_fill.png';
 }
 
 function applyIconifyFallbacks(){
@@ -1436,7 +1362,7 @@ var ACHIEVEMENTS=[
 {id:'all_stations',icon:'🌐',check:function(s){return(s.uniqueStations||[]).length>=STATIONS.length;}},
 {id:'stylish',icon:'🎨',check:function(s){return(s.themesUsed||[]).length>=5;}},
 {id:'theme_collector',icon:'🖌️',check:function(s){return(s.themesUsed||[]).length>=10;}},
-{id:'theme_master',icon:'🌈',check:function(s){return(s.themesUsed||[]).length>=22;}},
+{id:'theme_master',icon:'🌈',check:function(s){return(s.themesUsed||[]).length>=18;}},
 {id:'sound_engineer',icon:'🎚️',check:function(s){return s.eqUsed||false;}},
 {id:'eq_gourmet',icon:'🎛️',check:function(s){return(s.eqPresetsUsed||[]).length>=3;}},
 {id:'all_eq',icon:'🎚️',check:function(s){return(s.eqPresetsUsed||[]).length>=6;}},
@@ -1796,7 +1722,6 @@ onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в се
 onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в сети</span>';
 }
 }else{
-// ПОКАЗЫВАЕМ ПОСЛЕДНИЙ ВХОД
 var lastSeenText=formatLastSeen(p.lastSeen||p.lastUpdated||0);
 onlineHtml='<span class="lb-status"><span class="mini-dot"></span>был(а) '+escapeHtml(lastSeenText)+'</span>';
 }
@@ -2486,7 +2411,7 @@ THEME_DEFS.forEach(function(td){
 var btn=document.createElement('button');
 btn.className='theme-btn'+(currentTheme===td.id?' active':'');btn.type='button';
 var names=THEME_NAMES[td.key]||['',''];
-btn.innerHTML='<div class="color-preview">'+td.colors.map(function(c){return '<span style="background:'+c+'"></span>';}).join('')+'</div><div style="font-weight:700;">'+names[0]+'</div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
+btn.innerHTML='<div class="color-preview">'+td.colors.map(function(c){return '<span style="background:'+c+'"></span>';}).join('')+'</div><div style="font-weight:700;">'+names[0]+' <span style="font-size:10px;color:var(--text-muted);">['+td.cat+']</span></div><div style="font-size:11px;color:var(--text-muted);">'+names[1]+'</div>';
 btn.addEventListener('click',function(){setTheme(td.id);});
 grid.appendChild(btn);
 });
@@ -2995,4 +2920,3 @@ renderStations();
 </script>
 </body>
 </html>
-```
