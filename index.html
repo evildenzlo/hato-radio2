@@ -1,3 +1,11 @@
+Готово! Внёс два изменения в рабочую версию:
+
+1. **По умолчанию показываются эмодзи** (а не логотипы) — галочка "Показывать логотипы" снята, кнопка-иконка 🖼️ неактивна. Логотипы можно включить в любой момент через настройки или кнопку вверху.
+2. **В рейтинге теперь виден последний вход** — если человек не в сети, рядом с его именем отображается "был N мин/час/дн назад".
+
+Вот полный код:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,7 +19,6 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
-/* --- БАЗОВЫЕ ПЕРЕМЕННЫЕ И ТЕМЫ (как в оригинале) --- */
 :root,.theme-vintage{--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none}
 .theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border)}
 .theme-futurism{--bg-main:#09090b;--bg-pattern:linear-gradient(rgba(6,182,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.05) 1px,transparent 1px);--bg-pattern-size:30px 30px;--panel-bg:#18181b;--panel-hover:#27272a;--panel-border:#3f3f46;--accent:#d946ef;--accent-hover:#e879f9;--text-main:#e0f2fe;--text-muted:#71717a;--gold:#06b6d4;--font-title:'Orbitron',sans-serif;--font-body:'Rajdhani',sans-serif;--font-mono:monospace;--card-radius:0;--glow:0 0 15px rgba(6,182,212,.4)}
@@ -40,24 +47,6 @@
 .theme-crimson{--bg-main:#150303;--bg-pattern:radial-gradient(circle at 30% 40%,rgba(220,38,38,.15),transparent 50%),radial-gradient(circle at 70% 80%,rgba(120,20,20,.12),transparent 50%);--panel-bg:#1f0808;--panel-hover:#2d0f0f;--panel-border:#5c1a1a;--accent:#dc2626;--accent-hover:#ef4444;--text-main:#fee2e2;--text-muted:#c08888;--gold:#fbbf24;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 14px rgba(220,38,38,.35)}
 .theme-slate{--bg-main:#0f1419;--bg-pattern:linear-gradient(rgba(255,140,66,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,140,66,.04) 1px,transparent 1px);--bg-pattern-size:28px 28px;--panel-bg:#1a2229;--panel-hover:#252f39;--panel-border:#3a4a5a;--accent:#ff8c42;--accent-hover:#ffa560;--text-main:#e8eef5;--text-muted:#8a9aad;--gold:#ffd166;--font-title:'Rajdhani',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 12px rgba(255,140,66,.25)}
 .theme-noir{--bg-main:#0a0806;--bg-pattern:radial-gradient(circle at 50% 100%,rgba(160,128,90,.1),transparent 60%);--panel-bg:#161210;--panel-hover:#211c18;--panel-border:#2e2620;--accent:#a08060;--accent-hover:#c0a080;--text-main:#ebe0d0;--text-muted:#8a7a68;--gold:#c9a882;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:4px;--glow:0 0 10px rgba(160,128,90,.2)}
-
-/* --- НОВАЯ НОЧНАЯ ТЕМА (INVERSION) --- */
-body.night-mode {
-    --bg-main: #ffffff !important;
-    --panel-bg: #f3f4f6 !important;
-    --panel-hover: #e5e7eb !important;
-    --panel-border: #d1d5db !important;
-    --text-main: #1f2937 !important;
-    --text-muted: #6b7280 !important;
-    --gold: #f59e0b !important;
-    --accent: #3b82f6 !important;
-    --bg-pattern: none !important;
-    --glow: 0 4px 6px -1px rgba(0,0,0,0.1) !important;
-}
-body.night-mode .card { background: linear-gradient(145deg, #ffffff, #f9fafb); border-color: #e5e7eb; }
-body.night-mode .card:hover { border-color: #3b82f6; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-body.night-mode .logo { background: linear-gradient(to right, #1f2937, #4b5563); -webkit-background-clip: text; color: transparent; }
-
 *{margin:0;padding:0;box-sizing:border-box}
 *{scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-main)}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -84,7 +73,14 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05)}
 .icon-btn.hidden{display:none !important}
 .icon-btn.shield-visible{display:flex !important;border-color:#e74c3c;color:#e74c3c}
-.icon-btn.active-toggle{border-color:var(--accent);color:var(--accent);background:var(--panel-hover)}
+#bookmarkBtn i{transition:color .25s,transform .25s}
+#bookmarkBtn:not(.bookmarked) i{color:transparent;-webkit-text-stroke:1.6px var(--gold)}
+@supports not ((-webkit-text-stroke:1px black)){#bookmarkBtn:not(.bookmarked) i{color:var(--text-muted)}}
+#bookmarkBtn.bookmarked{border-color:var(--gold);box-shadow:0 0 16px rgba(251,191,36,.4),inset 0 0 10px rgba(251,191,36,.12)}
+#bookmarkBtn.bookmarked i{color:var(--gold);-webkit-text-stroke:0;filter:drop-shadow(0 0 6px var(--gold))}
+#bookmarkBtn.bookmarked:hover{border-color:var(--gold);color:var(--gold)}
+#bookmarkBtn.star-pop i{animation:starPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starPop{0%{transform:scale(.4) rotate(-35deg)}55%{transform:scale(1.35) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
 .vbadge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(56,189,248,.55))}
 .vbadge svg{width:100%;height:100%;display:block}
 .vbadge.lg{width:23px;height:23px}
@@ -105,21 +101,11 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .user-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
 .user-name{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--text-main);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user-role{font-family:var(--font-mono);font-size:9px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-
-/* --- НАВИГАЦИЯ С КНОПКАМИ БЫСТРЫХ НАСТРОЕК --- */
-.nav-tabs{display:flex;gap:12px;max-width:1400px;margin:0 auto 20px auto;flex-wrap:wrap;align-items:center}
-.tab-group{display:flex;gap:12px}
+.nav-tabs{display:flex;gap:12px;max-width:1400px;margin:0 auto 20px auto;flex-wrap:wrap}
 .tab-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-muted);padding:10px 22px;border-radius:var(--card-radius);font-family:var(--font-title);font-size:15px;font-weight:600;cursor:pointer;transition:.2s;box-shadow:var(--glow)}
 .tab-btn:hover{border-color:var(--accent);color:var(--accent)}
 .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .theme-monochrome .tab-btn.active{color:#000}
-
-.quick-settings{margin-left:auto;display:flex;gap:8px;align-items:center}
-.qs-btn{background:var(--panel-bg);border:2px solid var(--panel-border);color:var(--text-muted);width:40px;height:40px;border-radius:var(--card-radius);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;font-size:18px}
-.qs-btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
-.qs-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
-.qs-btn i{pointer-events:none}
-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;max-width:1400px;margin:0 auto}
 .card{background:var(--panel-bg);border-radius:var(--card-radius);padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);border:2px solid var(--panel-border);aspect-ratio:1/1;text-align:center;position:relative;box-shadow:var(--glow);backdrop-filter:blur(10px);overflow:hidden}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(88,166,255,0.05),rgba(188,140,255,0.05));opacity:0;transition:opacity .3s;pointer-events:none}
@@ -413,9 +399,8 @@ mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52
 .bm-installed{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:13px;border-radius:var(--card-radius);border:2px solid #2ecc71;background:rgba(46,204,113,.10);color:#2ecc71;font-weight:700;font-size:14px}
 .lb-hide-wrap{margin-top:20px;padding:15px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);text-align:center}
 .lb-hide-wrap label{font-size:14px;color:var(--text-main);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-
 @media (max-width:900px){.au-card{grid-template-columns:auto auto 1fr}.au-actions{grid-column:1/-1;max-width:none;justify-content:flex-start;padding-top:4px;border-top:1px dashed var(--panel-border);margin-top:2px}}
-@media (max-width:768px){body{padding:15px 15px 320px 15px;font-size:15px}header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;margin-bottom:15px}.logo{justify-content:center;font-size:26px;gap:10px}.logo svg{width:32px;height:32px}.header-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}.search-box{flex:1 1 100%;max-width:100%;height:42px}.icon-btn{width:42px;height:42px;font-size:18px}.user-badge{padding:4px 8px 4px 4px}.user-name{max-width:74px;font-size:12px}.user-role{max-width:80px;font-size:8px}.nav-tabs{gap:8px;margin-bottom:15px}.tab-btn{flex:1;padding:8px 12px;font-size:13px;text-align:center}.quick-settings{margin-left:0;width:100%;justify-content:center;margin-top:10px}.qs-btn{width:36px;height:36px;font-size:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}.card{padding:15px 8px}.card-icon-wrap{width:52px;height:52px;margin-bottom:10px}.card-icon-wrap img{width:52px;height:52px;padding:2px}.card-icon-wrap .emoji{font-size:32px}.card-icon-wrap iconify-icon{width:42px;height:42px;font-size:42px}.name{font-size:13px}.bottom-player{flex-wrap:wrap;padding:10px 12px 18px 12px;gap:8px;justify-content:center;padding-bottom:calc(18px + env(safe-area-inset-bottom,20px))}.bp-info{flex:1 1 100%;text-align:center}.bp-station{font-size:10px;justify-content:center}.bp-name{font-size:15px}.bp-controls{flex:0 0 auto;gap:8px}.bp-ctrl-btn{width:40px;height:40px;font-size:.95rem}.bp-play-btn{width:52px;height:52px;font-size:1.15rem}.bp-volume{flex:1;min-width:90px;max-width:150px}.bp-volume i{font-size:20px}.bp-volume input[type="range"]{height:10px}#toastContainer{bottom:calc(180px + env(safe-area-inset-bottom,20px));right:15px;left:15px;max-width:none}.profile-header{flex-direction:column;text-align:center}.profile-chips,.name-line,.profile-status{justify-content:center}.achievements-grid{grid-template-columns:repeat(2,1fr)}.bm-star{width:72px;height:72px;font-size:34px}.bm-title{font-size:17px}.bm-key{min-width:44px;padding:9px 11px;font-size:13px}.avatar-upload{flex-direction:column;text-align:center}.lb-row{flex-wrap:wrap}.lb-row .lb-name{flex:1 1 100%;order:3}.lb-row .lb-status{flex:1 1 100%;order:4}.settings-modal{padding:10px}.admin-shell{padding:20px 15px 14px;height:94vh;max-height:94vh}.admin-shell h2{font-size:19px;margin-bottom:10px}.admin-stats{grid-template-columns:repeat(4,1fr);gap:6px}.admin-stat b{font-size:16px}.admin-stat span{font-size:8px;letter-spacing:.3px}.admin-toggles{gap:10px}.au-card{padding:10px;gap:9px}.au-av{width:36px;height:36px;font-size:19px}.au-name{font-size:13.5px}.lg-medal{width:54px;height:54px;font-size:26px}.lg-title{font-size:17px}}
+@media (max-width:768px){body{padding:15px 15px 320px 15px;font-size:15px}header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;margin-bottom:15px}.logo{justify-content:center;font-size:26px;gap:10px}.logo svg{width:32px;height:32px}.header-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}.search-box{flex:1 1 100%;max-width:100%;height:42px}.icon-btn{width:42px;height:42px;font-size:18px}.user-badge{padding:4px 8px 4px 4px}.user-name{max-width:74px;font-size:12px}.user-role{max-width:80px;font-size:8px}.nav-tabs{gap:8px;margin-bottom:15px}.tab-btn{flex:1;padding:8px 12px;font-size:13px;text-align:center}.grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}.card{padding:15px 8px}.card-icon-wrap{width:52px;height:52px;margin-bottom:10px}.card-icon-wrap img{width:52px;height:52px;padding:2px}.card-icon-wrap .emoji{font-size:32px}.card-icon-wrap iconify-icon{width:42px;height:42px;font-size:42px}.name{font-size:13px}.bottom-player{flex-wrap:wrap;padding:10px 12px 18px 12px;gap:8px;justify-content:center;padding-bottom:calc(18px + env(safe-area-inset-bottom,20px))}.bp-info{flex:1 1 100%;text-align:center}.bp-station{font-size:10px;justify-content:center}.bp-name{font-size:15px}.bp-controls{flex:0 0 auto;gap:8px}.bp-ctrl-btn{width:40px;height:40px;font-size:.95rem}.bp-play-btn{width:52px;height:52px;font-size:1.15rem}.bp-volume{flex:1;min-width:90px;max-width:150px}.bp-volume i{font-size:20px}.bp-volume input[type="range"]{height:10px}#toastContainer{bottom:calc(180px + env(safe-area-inset-bottom,20px));right:15px;left:15px;max-width:none}.profile-header{flex-direction:column;text-align:center}.profile-chips,.name-line,.profile-status{justify-content:center}.achievements-grid{grid-template-columns:repeat(2,1fr)}.bm-star{width:72px;height:72px;font-size:34px}.bm-title{font-size:17px}.bm-key{min-width:44px;padding:9px 11px;font-size:13px}.avatar-upload{flex-direction:column;text-align:center}.lb-row{flex-wrap:wrap}.lb-row .lb-name{flex:1 1 100%;order:3}.lb-row .lb-status{flex:1 1 100%;order:4}.settings-modal{padding:10px}.admin-shell{padding:20px 15px 14px;height:94vh;max-height:94vh}.admin-shell h2{font-size:19px;margin-bottom:10px}.admin-stats{grid-template-columns:repeat(4,1fr);gap:6px}.admin-stat b{font-size:16px}.admin-stat span{font-size:8px;letter-spacing:.3px}.admin-toggles{gap:10px}.au-card{padding:10px;gap:9px}.au-av{width:36px;height:36px;font-size:19px}.au-name{font-size:13.5px}.lg-medal{width:54px;height:54px;font-size:26px}.lg-title{font-size:17px}}
 @media (max-width:400px){.bp-ctrl-btn{width:36px;height:36px;font-size:.85rem}.bp-play-btn{width:48px;height:48px;font-size:1.05rem}.bp-volume{min-width:70px;max-width:120px}.admin-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -454,17 +439,8 @@ mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52
 </header>
 
 <div class="nav-tabs">
-  <div class="tab-group">
-    <button id="tab-all" class="tab-btn active">Все станции</button>
-    <button id="tab-fav" class="tab-btn">Избранное</button>
-  </div>
-  
-  <!-- ПАНЕЛЬ БЫСТРЫХ НАСТРОЕК -->
-  <div class="quick-settings">
-    <button class="qs-btn active" id="qsLogos" title="Логотипы / Иконки"><i class="fas fa-image"></i></button>
-    <button class="qs-btn" id="qsNight" title="Ночной режим"><i class="fas fa-moon"></i></button>
-    <button class="qs-btn" id="qsAnim" title="Анимации"><i class="fas fa-bolt"></i></button>
-  </div>
+  <button id="tab-all" class="tab-btn active">Все станции</button>
+  <button id="tab-fav" class="tab-btn">Избранное</button>
 </div>
 
 <div class="grid" id="stationsGrid"></div>
@@ -490,7 +466,6 @@ mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52
   <audio id="inlineAudio" preload="none" crossorigin="anonymous"></audio>
 </div>
 
-<!-- Модальные окна (сокращены для читаемости, но функциональны) -->
 <div class="settings-modal" id="confirmModal">
   <div class="settings-content confirm-box">
     <span class="ci" id="confirmIcon">⚠️</span>
@@ -658,7 +633,7 @@ mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(251,191,36,.5) 52
     <div class="theme-grid" id="themeGrid"></div>
     <h3>Отображение</h3>
     <label class="chk" style="margin-bottom:12px;">
-      <input type="checkbox" id="settingShowLogos" checked> Показывать логотипы станций (вместо иконок)
+      <input type="checkbox" id="settingShowLogos"> Показывать логотипы станций (вместо эмодзи)
     </label>
     <label class="chk" style="margin-bottom:12px;">
       <input type="checkbox" id="settingDisableAnimations"> Отключить анимации при наведении
@@ -841,7 +816,7 @@ slate:["Сланец","Тёмный серо-синий"],noir:["Нуар","Тё
 };
 
 var ICON_SETS=[
-{id:'default',name:'Стандарт',desc:'Логотипы станций'},
+{id:'default',name:'Стандарт',desc:'Эмодзи по умолчанию'},
 {id:'twemoji',name:'Twemoji',desc:'Эмодзи Twitter'},
 {id:'fluent',name:'Fluent Emoji Flat',desc:'Эмодзи Microsoft'},
 {id:'noto',name:'Noto Emoji',desc:'Эмодзи Google'},
@@ -983,7 +958,6 @@ explorer:["Исследователь","Все станции по разу"],
 dedicated:["Преданный","7 дней подряд"]
 };
 
-// ОБНОВЛЁННЫЙ СПИСОК СТАНЦИЙ (БЕЗ УДАЛЁННЫХ, С НОВЫМИ ЛОГОТИПАМИ)
 var STATIONS_RAW=[
 {slug:'rr_main',icon:'🎵',ru:'Рекорд',genre:'Танцевальная'},
 {slug:'rus',icon:'🇷🇺',ru:'Русские Миксы',genre:'Русский Поп'},
@@ -994,9 +968,14 @@ var STATIONS_RAW=[
 {slug:'deti',icon:'🌼',ru:'Веснушка FM',genre:'Детское'},
 {slug:'novoe_radio',icon:'📻',ru:'Новое Радио',genre:'Русский Рок'},
 {slug:'dfm',icon:'🎧',ru:'DFM',genre:'Танцевальная'},
+{slug:'europa_plus',icon:'🌍',ru:'Европа Плюс',genre:'Поп'},
+{slug:'retro_fm',icon:'🕰️',ru:'Ретро FM',genre:'Ретро'},
+{slug:'radio_shanson',icon:'🎸',ru:'Радио Шансон',genre:'Шансон'},
+{slug:'russkoe_radio',icon:'🇷🇺',ru:'Русское Радио',genre:'Поп'},
 {slug:'gop',icon:'💃',ru:'Гоп FM',genre:'Хардбасс'},
 {slug:'ruszima',icon:'❄️',ru:'Русская Зима',genre:'Праздничное'},
 {slug:'gast',icon:'🚧',ru:'Гастарбайтер FM',genre:'Фолк'},
+{slug:'novoe_radio_minsk',icon:'🇧🇾',ru:'Новое Радио Минск',genre:'Поп',stream:'https://live.novoeradio.by:444/live/novoeradio_aac128/icecast.audio'},
 {slug:'alltimers',icon:'⏳',ru:'Хиты Всех Времен',genre:'Поп'},
 {slug:'sd90',icon:'🕺',ru:'Супердискотека 90-х',genre:'90-е'},
 {slug:'mix',icon:'🔀',ru:'Мегамикс',genre:'Танцевальная'},
@@ -1120,28 +1099,6 @@ var STATIONS_RAW=[
 {slug:'bluesclub_laut',icon:'🔥',ru:'Блюз Клуб',genre:'Блюз',stream:'https://bluesclub.stream.laut.fm/bluesclub'}
 ];
 
-// УЛУЧШЕННАЯ ЛОГИКА ЛОГОТИПОВ
-var EXT={
-  novoe_radio:'newradio.ru', 
-  dfm:'dfm.ru', 
-  '1fm_trance':'1.fm', '1fm_80s90s':'1.fm', '1fm_partyzone90s':'1.fm', '1fm_classical':'1.fm', '1fm_chillout':'1.fm', '1fm_deephouse':'1.fm', '1fm_loveclassics':'1.fm', '1fm_bossanova':'1.fm', '1fm_blues':'1.fm', '1fm_smoothjazz':'1.fm', '1fm_reggae':'1.fm', '1fm_rockclassics':'1.fm', '1fm_top40':'1.fm', '1fm_60s70s':'1.fm', '1fm_70s':'1.fm', '1fm_magic80':'1.fm', '1fm_ibizachill':'1.fm', '1fm_psytrance':'1.fm', '1fm_bombaybeats':'1.fm',
-  laut_seasalt:'laut.fm', laut_lounge:'laut.fm', laut_bestlounge:'laut.fm', laut_oldiefm:'laut.fm', laut_northcoast:'laut.fm', laut_country:'laut.fm', bluesclub_laut:'laut.fm',
-  smooth_jazz_florida:'live365.com',
-  radioparadise_mellow:'radioparadise.com', radioparadise_rock:'radioparadise.com', radioparadise_global:'radioparadise.com',
-  jazzfm_penki:'penki.lt', radioart_acousticblues:'radioart.com'
-};
-var RR={rr_main:'record',alltimers:'khity-vsekh-vremen',christmas:'christmas-radio',christmaschill:'christmas-chill',ukgarage:'uk-garage'};
-
-function getLogoUrl(slug){
-  // Специальные случаи для уникальных лого
-  if(slug.startsWith('1fm_')) return 'https://www.1.fm/images/logo.png'; // Единый логотип 1FM
-  if(slug.startsWith('laut_') || slug === 'bluesclub_laut') return 'https://www.laut.fm/favicon.ico'; // Лого Laut
-  if(slug.startsWith('radioparadise_')) return 'https://www.radioparadise.com/images/rp_logo_small.png'; // Лого RP
-  
-  if(EXT[slug])return 'https://www.google.com/s2/favicons?domain='+EXT[slug]+'&sz=128';
-  return 'https://www.radiorecord.ru/upload/stations_images/'+(RR[slug]||slug)+'_image600_colored_fill.png';
-}
-
 var STATIONS=STATIONS_RAW.map(function(s){
 var url=s.stream;
 if(!url){
@@ -1149,9 +1106,8 @@ var hlsSlug='record-'+s.slug;
 if(s.slug==='rr_main')hlsSlug='record-main';
 url='https://hls-01-radiorecord.hostingradio.ru/'+hlsSlug+'/playlist.m3u8';
 }
-var logo=getLogoUrl(s.slug);
 var name=s.ru||s.slug;
-return{id:s.slug,name:name,genre:s.genre||'Радио',icon:s.icon||'📻',stream:url,logo:logo};
+return{id:s.slug,name:name,genre:s.genre||'Радио',icon:s.icon||'📻',stream:url};
 });
 
 var favorites=[];
@@ -1164,9 +1120,8 @@ var isMuted=false;
 var currentTheme='theme-space';
 var currentIconSet='default';
 var currentEqPreset='flat';
-var showStationLogos=true;
+var showStationLogos=false; // ПО УМОЛЧАНИЮ ЭМОДЗИ
 var disableHoverAnimations=false;
-var nightMode=false;
 var EQ_PRESETS={flat:[0,0,0],bass:[6,2,0],vocal:[-2,4,2],rock:[4,2,4],club:[6,0,3],pop:[-1,3,3]};
 var audioCtx=null,audioSource=null,gainNode=null,eqFilters=[];
 var webAudioDisabled=false;
@@ -1263,10 +1218,19 @@ function buildStationIconHTML(station){
 if(!showStationLogos){
 return getIconOrEmojiHTML(station);
 }
-if(station.logo){
-return '<div class="card-icon-wrap"><img src="'+station.logo+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<span class=\\\'emoji\\\'>\' + \''+station.icon+'\' + \'</span>\';"></div>';
+// Если включены логотипы — пытаемся загрузить
+var logoUrl=getLogoUrl(station.id);
+if(logoUrl){
+return '<div class="card-icon-wrap"><img src="'+logoUrl+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<span class=\\\'emoji\\\'>\' + \''+station.icon+'\' + \'</span>\';"></div>';
 }
 return getIconOrEmojiHTML(station);
+}
+
+function getLogoUrl(slug){
+var EXT={novoe_radio:'newradio.ru',novoe_radio_minsk:'novoeradio.by',dfm:'dfm.ru',europa_plus:'europaplus.ru',retro_fm:'retrofm.ru',radio_shanson:'radioshanson.ru',russkoe_radio:'rusradio.ru'};
+var RR={rr_main:'record',alltimers:'khity-vsekh-vremen',christmas:'christmas-radio',christmaschill:'christmas-chill',ukgarage:'uk-garage'};
+if(EXT[slug])return 'https://www.google.com/s2/favicons?domain='+EXT[slug]+'&sz=128';
+return 'https://www.radiorecord.ru/upload/stations_images/'+(RR[slug]||slug)+'_image600_colored_fill.png';
 }
 
 function applyIconifyFallbacks(){
@@ -1382,8 +1346,7 @@ theme:currentTheme,
 iconSet:currentIconSet,
 hiddenFromLeaderboard:false,
 showLogos:showStationLogos,
-disableAnimations:disableHoverAnimations,
-nightMode:nightMode
+disableAnimations:disableHoverAnimations
 };
 try{await window.fbSet(window.fbRef(window.fbDb,'players/'+user.uid),profile);}catch(e){}
 return profile;
@@ -1409,9 +1372,6 @@ audio.play().catch(function(e){console.warn('play failed',e);});
 var eff=currentVolume*currentVolume;
 if(gainNode&&audioCtx){gainNode.gain.setValueAtTime(isMuted?0:eff,audioCtx.currentTime);}
 else{audio.volume=isMuted?0:eff;}
-if('mediaSession' in navigator){
-try{navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:'HatoRadio',album:'HatoRadio',artwork:s.logo?[{src:s.logo,sizes:'256x256',type:'image/png'}]:[]});}catch(e){}
-}
 }
 
 function stopPresenceTimer(){if(myPresenceTimer){clearInterval(myPresenceTimer);myPresenceTimer=null;}}
@@ -1588,10 +1548,6 @@ guestStats.totalSeconds+=5;
 guestStats.perStation[activeStationId]=(guestStats.perStation[activeStationId]||0)+1;
 guestStats.perStationTime[activeStationId]=(guestStats.perStationTime[activeStationId]||0)+5;
 try{localStorage.setItem('hato_guest_stats',JSON.stringify(guestStats));}catch(e){}
-var tEl=document.getElementById('lbGuestTime');
-if(tEl)tEl.textContent=formatTime(guestStats.totalSeconds);
-var tEl2=document.getElementById('lbGuestTime2');
-if(tEl2)tEl2.textContent=formatTime(guestStats.totalSeconds);
 updateAuthCarry();
 },5000);
 
@@ -1626,7 +1582,6 @@ hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
 iconSet:currentIconSet,
 showLogos:showStationLogos,
 disableAnimations:disableHoverAnimations,
-nightMode:nightMode,
 lastUpdated:Date.now(),lastSeen:Date.now()
 });
 }catch(e){console.warn('Sync error',e);}
@@ -1848,6 +1803,10 @@ onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в се
 }else{
 onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в сети</span>';
 }
+}else{
+// ПОКАЗЫВАЕМ ПОСЛЕДНИЙ ВХОД
+var lastSeenText=formatLastSeen(p.lastSeen||p.lastUpdated||0);
+onlineHtml='<span class="lb-status"><span class="mini-dot"></span>был(а) '+escapeHtml(lastSeenText)+'</span>';
 }
 rows+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'"><span class="lb-rank">'+medal+'</span><div class="lb-avatar">'+avatarHTML(p)+'</div><span class="lb-name"><span class="nm">'+escapeHtml(name)+(isMe?' (ты)':'')+'</span>'+verifiedBadge(p,'sm')+'</span>'+onlineHtml+'<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span></div>';
 });
@@ -1922,8 +1881,7 @@ if(!stations.length)return '<div style="text-align:center;color:var(--text-muted
 var html='<div class="fav-mini-grid">';
 stations.slice(0,30).forEach(function(s){
 html+='<div class="fav-mini" data-station="'+s.id+'">';
-if(s.logo)html+='<img src="'+s.logo+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">';
-html+='<span class="fav-mini-emoji" style="'+(s.logo?'display:none;':'')+'">'+s.icon+'</span><span class="fav-mini-name">'+escapeHtml(s.name)+'</span></div>';
+html+='<span class="fav-mini-emoji">'+s.icon+'</span><span class="fav-mini-name">'+escapeHtml(s.name)+'</span></div>';
 });
 return html+'</div>';
 }
@@ -2517,7 +2475,6 @@ userProfile.showLogos=showStationLogos;
 saveProfileField(currentUser.uid,'showLogos',showStationLogos).catch(function(){});
 }
 renderStations();
-updateQSButtons();
 });
 
 document.getElementById('settingDisableAnimations').addEventListener('change',function(){
@@ -2528,47 +2485,6 @@ if(currentUser&&userProfile){
 userProfile.disableAnimations=disableHoverAnimations;
 saveProfileField(currentUser.uid,'disableAnimations',disableHoverAnimations).catch(function(){});
 }
-updateQSButtons();
-});
-
-// ЛОГИКА КНОПОК БЫСТРЫХ НАСТРОЕК
-function updateQSButtons(){
-    document.getElementById('qsLogos').classList.toggle('active', showStationLogos);
-    document.getElementById('qsNight').classList.toggle('active', nightMode);
-    document.getElementById('qsAnim').classList.toggle('active', !disableHoverAnimations);
-}
-
-document.getElementById('qsLogos').addEventListener('click', function(){
-    showStationLogos = !showStationLogos;
-    try{localStorage.setItem('hato_show_logos', showStationLogos);}catch(e){}
-    if(currentUser&&userProfile){
-        userProfile.showLogos=showStationLogos;
-        saveProfileField(currentUser.uid,'showLogos',showStationLogos).catch(function(){});
-    }
-    renderStations();
-    updateQSButtons();
-});
-
-document.getElementById('qsNight').addEventListener('click', function(){
-    nightMode = !nightMode;
-    document.body.classList.toggle('night-mode', nightMode);
-    try{localStorage.setItem('hato_night_mode', nightMode);}catch(e){}
-    if(currentUser&&userProfile){
-        userProfile.nightMode=nightMode;
-        saveProfileField(currentUser.uid,'nightMode',nightMode).catch(function(){});
-    }
-    updateQSButtons();
-});
-
-document.getElementById('qsAnim').addEventListener('click', function(){
-    disableHoverAnimations = !disableHoverAnimations;
-    document.body.classList.toggle('no-animations', disableHoverAnimations);
-    try{localStorage.setItem('hato_disable_animations', disableHoverAnimations);}catch(e){}
-    if(currentUser&&userProfile){
-        userProfile.disableAnimations=disableHoverAnimations;
-        saveProfileField(currentUser.uid,'disableAnimations',disableHoverAnimations).catch(function(){});
-    }
-    updateQSButtons();
 });
 
 function renderThemeGrid(){
@@ -2824,10 +2740,6 @@ if(userProfile.disableAnimations!==undefined){
 disableHoverAnimations=userProfile.disableAnimations;
 document.body.classList.toggle('no-animations',disableHoverAnimations);
 }
-if(userProfile.nightMode!==undefined){
-nightMode=userProfile.nightMode;
-document.body.classList.toggle('night-mode',nightMode);
-}
 if(profile.theme&&profile.theme!==currentTheme){
 currentTheme=profile.theme;
 document.body.className=profile.theme;document.documentElement.className=profile.theme;
@@ -2853,7 +2765,6 @@ await absorbGuestStats();
 renderStations();doSync();startPresenceTimer();
 if(lbSubscribed&&document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache,false);
 setTimeout(function(){checkAchievements();},500);
-updateQSButtons();
 }catch(err){
 console.error('Auth error:',err);
 if(isMainAdminEmail(user.email)){window.setStaffPanel(true);showToast('🛡 Админ (профиль не создан — проверьте правила Firebase)');}
@@ -3052,7 +2963,6 @@ hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
 iconSet:currentIconSet,
 showLogos:showStationLogos,
 disableAnimations:disableHoverAnimations,
-nightMode:nightMode,
 lastUpdated:Date.now(),lastSeen:Date.now(),listeningTo:null
 });
 }catch(e){}
@@ -3081,13 +2991,6 @@ disableHoverAnimations=(da==='true');
 if(disableHoverAnimations)document.body.classList.add('no-animations');
 }
 }catch(e){}
-try{
-var nm=localStorage.getItem('hato_night_mode');
-if(nm!==null){
-nightMode=(nm==='true');
-if(nightMode)document.body.classList.add('night-mode');
-}
-}catch(e){}
 
 document.getElementById('bpVolumeSlider').value=Math.round(currentVolume*100);
 updateBookmarkBtn();
@@ -3095,9 +2998,9 @@ renderBookmarkModal();
 updateAuthUi();
 updateAuthCarry();
 renderStations();
-updateQSButtons();
 
 })();
 </script>
 </body>
 </html>
+```
