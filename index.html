@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&family=Inter:wght@400;600;800&family=Press+Start+2P&family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
 :root,.theme-vintage{--bg-main:#1f140e;--bg-pattern:repeating-linear-gradient(45deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 2px,transparent 2px,transparent 4px),linear-gradient(145deg,#2a180b,#140a05);--panel-bg:#2c1f14;--panel-hover:#3d2616;--panel-border:#5a3f2b;--accent:#c0392b;--accent-hover:#e74c3c;--text-main:#f5ede4;--text-muted:#b8a695;--gold:#d4a373;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',Georgia,serif;--font-mono:'Courier New',monospace;--card-radius:8px;--glow:none}
 .theme-80s{--bg-main:#1a1a1a;--bg-pattern:linear-gradient(45deg,#1a1a1a 25%,transparent 25%,transparent 75%,#1a1a1a 75%,#1a1a1a),linear-gradient(45deg,#1a1a1a 25%,#222 25%,#222 75%,#1a1a1a 75%,#1a1a1a);--bg-pattern-size:20px 20px;--panel-bg:#2d2d2d;--panel-hover:#3f3f3f;--panel-border:#ff0055;--accent:#00e5ff;--accent-hover:#00b0cc;--text-main:#fff;--text-muted:#ffcc00;--gold:#ff0055;--font-title:'Press Start 2P',monospace;--font-body:'Montserrat',sans-serif;--font-mono:'Courier New',monospace;--card-radius:0;--glow:0 0 10px var(--panel-border),inset 0 0 5px var(--panel-border)}
@@ -33,7 +34,6 @@
 .theme-sand{--bg-main:#f5ebe0;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#fdf6ef;--panel-border:#d5bdaf;--accent:#bc6c25;--accent-hover:#d68c45;--text-main:#3d2b1f;--text-muted:#8a7566;--gold:#dda15e;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:12px;--glow:0 4px 10px rgba(188,108,37,.15)}
 .theme-blush{--bg-main:#fde2e4;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#fff0f2;--panel-border:#e5989b;--accent:#e5989b;--accent-hover:#f4a7aa;--text-main:#5c2e2e;--text-muted:#9c6b6b;--gold:#ffb4a2;--font-title:'Playfair Display',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 12px rgba(229,152,155,.2)}
 .theme-sky{--bg-main:#dbeafe;--bg-pattern:none;--panel-bg:#fff;--panel-hover:#eef5ff;--panel-border:#93c5fd;--accent:#3a86ff;--accent-hover:#5a9bff;--text-main:#1e3a5f;--text-muted:#5a7a9a;--gold:#ffbe0b;--font-title:'Inter',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:14px;--glow:0 4px 10px rgba(58,134,255,.15)}
-/* Новые тёмные темы */
 .theme-abyss{--bg-main:#050810;--bg-pattern:radial-gradient(circle at 20% 30%,rgba(0,229,255,.08),transparent 45%),radial-gradient(circle at 80% 70%,rgba(72,149,239,.06),transparent 50%);--panel-bg:#0d1520;--panel-hover:#162231;--panel-border:#1e3a5f;--accent:#00e5ff;--accent-hover:#4df0ff;--text-main:#dff7ff;--text-muted:#7a9eb8;--gold:#48a9ff;--font-title:'Orbitron',sans-serif;--font-body:'Inter',sans-serif;--font-mono:monospace;--card-radius:10px;--glow:0 0 16px rgba(0,229,255,.25)}
 .theme-obsidian{--bg-main:#0a0a0a;--bg-pattern:radial-gradient(circle at 50% 0,rgba(212,175,55,.08),transparent 60%);--panel-bg:#151515;--panel-hover:#1f1f1f;--panel-border:#2e2a1e;--accent:#d4af37;--accent-hover:#f0d050;--text-main:#f5f0e0;--text-muted:#8a8070;--gold:#d4af37;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:6px;--glow:0 0 12px rgba(212,175,55,.28)}
 .theme-crimson{--bg-main:#150303;--bg-pattern:radial-gradient(circle at 30% 40%,rgba(220,38,38,.15),transparent 50%),radial-gradient(circle at 70% 80%,rgba(120,20,20,.12),transparent 50%);--panel-bg:#1f0808;--panel-hover:#2d0f0f;--panel-border:#5c1a1a;--accent:#dc2626;--accent-hover:#ef4444;--text-main:#fee2e2;--text-muted:#c08888;--gold:#fbbf24;--font-title:'Cinzel',serif;--font-body:'Cormorant Garamond',serif;--font-mono:monospace;--card-radius:8px;--glow:0 0 14px rgba(220,38,38,.35)}
@@ -105,6 +105,7 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .card-icon-wrap{font-size:36px;margin-bottom:15px;transition:.2s;pointer-events:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;position:relative}
 .card-icon-wrap img{width:52px;height:52px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 .card-icon-wrap .emoji{font-size:36px;line-height:1}
+.card-icon-wrap iconify-icon{width:52px;height:52px;font-size:52px;line-height:1}
 .card.active .card-icon-wrap{transform:scale(1.1)}
 .name{font-size:15px;font-weight:600;line-height:1.3;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;font-family:var(--font-body)}
 .card.active .name{color:var(--text-main)}
@@ -198,7 +199,6 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .theme-btn.active{border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
 .theme-btn .color-preview{width:100%;height:18px;border-radius:3px;display:flex;overflow:hidden;border:1px solid rgba(0,0,0,.2)}
 .theme-btn .color-preview span{flex:1;height:100%}
-/* Иконки станций */
 .icon-set-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .icon-set-btn{background:var(--bg-main);border:2px solid var(--panel-border);color:var(--text-main);padding:12px 10px;border-radius:var(--card-radius);cursor:pointer;font-family:var(--font-body);font-size:13px;text-align:center;display:flex;flex-direction:column;gap:8px;transition:.2s;align-items:center}
 .icon-set-btn:hover{border-color:var(--gold)}
@@ -259,7 +259,6 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .lb-stale span{flex:1;min-width:180px}
 .lb-stale button{width:auto;margin:0;padding:8px 14px;font-size:12.5px}
 .lb-section-title{display:flex;align-items:center;gap:9px;font-family:var(--font-title);font-size:15px;color:var(--gold);margin:20px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--panel-border);flex-wrap:wrap}
-.lb-section-title .cnt{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);border:1px solid var(--panel-border);border-radius:999px;padding:3px 9px;text-transform:uppercase;letter-spacing:.6px}
 .lb-rows{display:flex;flex-direction:column;gap:8px}
 .lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-main);border:2px solid var(--panel-border);border-radius:var(--card-radius);transition:.2s;cursor:pointer}
 .lb-row:hover{border-color:var(--gold);transform:translateX(3px)}
@@ -267,6 +266,10 @@ header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px
 .lb-row .lb-rank{font-weight:800;color:var(--gold);min-width:44px;font-family:var(--font-title);font-size:14px}
 .lb-row .lb-name{flex:1;font-weight:600;color:var(--text-main);display:flex;align-items:center;gap:6px;min-width:0}
 .lb-row .lb-name span.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row .lb-status{font-size:11px;color:var(--text-muted);font-family:var(--font-mono);white-space:nowrap;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.lb-row .lb-status.online{color:#2ecc71}
+.lb-row .lb-status .mini-dot{width:8px;height:8px;border-radius:50%;background:#888;flex-shrink:0}
+.lb-row .lb-status.online .mini-dot{background:#2ecc71;box-shadow:0 0 6px #2ecc71}
 .lb-row .lb-time{font-family:var(--font-mono);font-size:15px;color:var(--text-main);white-space:nowrap;font-weight:700}
 .lb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;background:var(--accent);color:#fff;flex-shrink:0;overflow:hidden;line-height:1}
 .lb-avatar img{width:100%;height:100%;object-fit:cover}
@@ -402,6 +405,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .card-icon-wrap{width:42px;height:42px;margin-bottom:10px}
 .card-icon-wrap img{width:42px;height:42px}
 .card-icon-wrap .emoji{font-size:30px}
+.card-icon-wrap iconify-icon{width:42px;height:42px;font-size:42px}
 .name{font-size:13px}
 .bottom-player{flex-wrap:wrap;padding:10px 12px 18px 12px;gap:8px;justify-content:center;padding-bottom:calc(18px + env(safe-area-inset-bottom,20px))}
 .bp-info{flex:1 1 100%;text-align:center}
@@ -423,6 +427,7 @@ header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:15px;ma
 .avatar-upload{flex-direction:column;text-align:center}
 .lb-row{flex-wrap:wrap}
 .lb-row .lb-name{flex:1 1 100%;order:3}
+.lb-row .lb-status{flex:1 1 100%;order:4}
 .settings-modal{padding:10px}
 .admin-shell{padding:20px 15px 14px;height:94vh;max-height:94vh}
 .admin-shell h2{font-size:19px;margin-bottom:10px}
@@ -850,12 +855,105 @@ abyss:["Бездна","Глубокий синий"],obsidian:["Обсидиан
 slate:["Сланец","Тёмный серо-синий"],noir:["Нуар","Тёплый тёмный"]
 };
 
+/* === НАБОРЫ ИКОНОК === */
 var ICON_SETS=[
 {id:'default',name:'Стандарт',desc:'Логотипы станций'},
-{id:'glyph',name:'Глифы',desc:'Цветные иконки по жанрам'},
-{id:'emoji',name:'Эмодзи',desc:'Эмодзи в цветных кружках'},
-{id:'neon',name:'Неон',desc:'Светящиеся иконки'}
+{id:'twemoji',name:'Twemoji',desc:'Эмодзи Twitter'},
+{id:'fluent',name:'Fluent Emoji Flat',desc:'Эмодзи Microsoft'},
+{id:'noto',name:'Noto Emoji',desc:'Эмодзи Google'},
+{id:'fa6-solid',name:'Font Awesome Solid',desc:'Жирные иконки Font Awesome'}
 ];
+
+/* === КАРТА ЭМОДЗИ → ИМЯ ИКОНКИ (для эмодзи-наборов) === */
+var EMOJI_TO_ICON={
+'🎵':'musical-note','🎶':'musical-notes','🎼':'musical-score','🎧':'headphone','🎤':'microphone',
+'🎸':'guitar','🎹':'musical-keyboard','🥁':'drum','🎺':'trumpet','🎷':'saxophone','🎻':'violin',
+'📻':'radio','🔊':'speaker-high-volume',
+'🇷🇺':'flag-russia','🇧🇾':'flag-belarus','🇪🇺':'flag-european-union','🇬🇧':'flag-united-kingdom',
+'🇧🇷':'flag-brazil','🇮🇳':'flag-india',
+'📼':'videocassette','🔥':'fire','🏆':'trophy','🙌':'raising-hands','🌼':'blossom',
+'🌍':'globe-showing-europe-africa','🕰️':'mantelpiece-clock','💃':'woman-dancing','❄️':'snowflake',
+'🚧':'construction','⏳':'hourglass-not-done','🕺':'man-dancing','🔀':'shuffle-tracks-button',
+'💥':'collision','☀️':'sun','🥳':'partying-face','🥇':'1st-place-medal','📈':'chart-increasing',
+'📱':'mobile-phone','💭':'thought-balloon','🕹️':'joystick','🌴':'palm-tree','💏':'kiss',
+'🎅':'santa-claus','🎄':'christmas-tree','🌊':'water-wave','🏠':'house','🚀':'rocket',
+'🏴':'pirate-flag','🎛️':'control-knobs','👼':'baby-angel','🚗':'automobile','🌌':'milky-way',
+'🌱':'seedling','💎':'gem-stone','💔':'broken-heart','💧':'droplet','🏋️':'person-lifting-weights',
+'⚡':'high-voltage','🍄':'mushroom','🌑':'new-moon','🤖':'robot','☕':'hot-beverage',
+'⚙️':'gear','🪤':'mouse-trap','🧠':'brain','🏡':'house-with-garden','☁️':'cloud',
+'✨':'sparkles','➖':'heavy-minus-sign','💯':'hundred-points','🎉':'party-popper','🤘':'sign-of-the-horns',
+'🔮':'crystal-ball','🥊':'boxing-glove','🌆':'cityscape-at-dusk','👟':'running-shoe','🌀':'cyclone',
+'⏱️':'stopwatch','🐌':'snail','🧩':'puzzle-piece','🔄':'counterclockwise-arrows-button',
+'🌵':'cactus','📊':'bar-chart','🌅':'sunrise','🛋️':'couch-and-lamp','🥂':'clinking-glasses',
+'🌲':'evergreen-tree','🕊️':'dove','🧘':'person-in-lotus-position','🧚':'fairy','🧛':'vampire',
+'🦸':'superhero','🧙':'mage','🤩':'star-struck','🎃':'jack-o-lantern','😎':'smiling-face-with-sunglasses',
+'👽':'alien','👾':'alien-monster','💀':'skull','🎭':'performing-arts','🎲':'game-die','🎯':'direct-hit',
+'🎮':'video-game','🎨':'artist-palette','💝':'heart-with-ribbon','💖':'sparkling-heart','💕':'two-hearts',
+'💗':'growing-heart','💓':'beating-heart','💞':'revolving-hearts','💘':'heart-with-arrow','❤️':'red-heart',
+'🌿':'herb','🍃':'leaf-fluttering-in-wind','🌸':'cherry-blossom','🌺':'hibiscus','🌻':'sunflower',
+'🌷':'tulip','🌹':'rose','💐':'bouquet','🌙':'crescent-moon','☄️':'comet','🌠':'shooting-star',
+'🎇':'firework-sparkler','🎆':'fireworks','✨':'sparkles','💫':'dizzy','☕':'hot-beverage',
+'🍵':'teacup-without-handle','🍷':'wine-glass','🥂':'clinking-glasses','🍻':'clinking-beer-mugs',
+'🛫':'airplane-departure','🛬':'airplane-arrival','✈️':'airplane','🚁':'helicopter','🚢':'passenger-ship',
+'⛵':'sailboat','⛴️':'ferry','🚂':'steam-locomotive','🚄':'high-speed-train','🚇':'metro',
+'🚊':'tram','🚌':'bus','🚐':'minibus','🚙':'sport-utility-vehicle','🚕':'taxi','🏎️':'racing-car',
+'🏍️':'motorcycle','🚲':'bicycle','🛴':'kick-scooter','🛵':'motor-scooter',
+'🏀':'basketball','⚽':'soccer-ball','🏈':'american-football','⚾':'baseball','🎾':'tennis',
+'🏐':'volleyball','🏉':'rugby-football','🎱':'pool-8-ball','🏓':'ping-pong','🏸':'badminton',
+'🥋':'martial-arts-uniform','⛳':'flag-in-hole','🏹':'bow-and-arrow','🎣':'fishing-pole',
+'🤿':'diving-mask','🛹':'skateboard','⛸️':'ice-skate','🎿':'skis','🏂':'snowboarder',
+'🏄':'person-surfing','🏊':'person-swimming','🚴':'person-biking','💪':'flexed-biceps',
+'🤸':'person-cartwheeling','🤺':'person-fencing','🤼':'people-wrestling','🤹':'person-juggling',
+'🐶':'dog-face','🐱':'cat-face','🐭':'mouse-face','🐹':'hamster-face','🐰':'rabbit-face',
+'🦊':'fox','🐻':'bear','🐼':'panda','🐨':'koala','🐯':'tiger-face','🦁':'lion',
+'🐮':'cow-face','🐷':'pig-face','🐸':'frog','🐵':'monkey-face','🐔':'chicken',
+'🐧':'penguin','🐦':'bird','🐤':'baby-chick','🦆':'duck','🦅':'eagle','🦉':'owl',
+'🐺':'wolf','🐗':'boar','🐴':'horse-face','🦄':'unicorn','🐝':'honeybee','🐛':'bug',
+'🦋':'butterfly','🐌':'snail','🐞':'lady-beetle','🐜':'ant','🐢':'turtle','🐍':'snake',
+'🦎':'lizard','🐙':'octopus','🦑':'squid','🦐':'shrimp','🦞':'lobster','🦀':'crab',
+'🐡':'blowfish','🐠':'tropical-fish','🐟':'fish','🐬':'dolphin','🐳':'spouting-whale',
+'🐋':'whale','🦈':'shark','🐊':'crocodile','🐅':'tiger','🐆':'leopard','🦓':'zebra',
+'🦍':'gorilla','🐘':'elephant','🦛':'hippopotamus','🦏':'rhinoceros','🐪':'camel','🦒':'giraffe',
+'🦘':'kangaroo','🐄':'cow','🐎':'horse','🐖':'pig','🐑':'ewe','🐐':'goat','🐕':'dog',
+'🐈':'cat','🐓':'rooster','🦃':'turkey','🦚':'peacock','🦜':'parrot','🦢':'swan','🦩':'flamingo',
+'🐇':'rabbit','🐁':'mouse','🐀':'rat','🦔':'hedgehog','🐾':'paw-prints','🐉':'dragon',
+'🐲':'dragon-face','🐦':'bird','🐧':'penguin','🦇':'bat','🦂':'scorpion','🦟':'mosquito',
+'🦗':'cricket','🪱':'worm','🦖':'t-rex','🦕':'sauropod','🐌':'snail'
+};
+
+/* === КАРТА СТАНЦИЯ → FA-ИКОНКА (без соседних дублей) === */
+var FA_STATION_ICON={
+rr_main:'music',rus:'flag',naft:'tape',russianhits:'fire',russiangold:'trophy',
+rv:'hands',deti:'fan',novoe_radio:'radio',dfm:'headphones',europa_plus:'globe',
+retro_fm:'clock',radio_shanson:'guitar',russkoe_radio:'flag',gop:'music',ruszima:'snowflake',
+gast:'helmet-safety',novoe_radio_minsk:'flag',alltimers:'hourglass-start',sd90:'music',mix:'shuffle',
+bighits:'burst',summerparty:'sun',party:'champagne-glasses',gold:'medal',hype:'chart-line',
+'2010':'mobile-screen',eurodance:'flag',dream:'comment-dots',cadillac:'guitar','1970':'music',
+'1980':'gamepad',discofunk:'compact-disc',nudance:'music',latina:'compact-disc',reggae:'tree',
+mdl:'kiss',symph:'music',christmas:'gift',christmaschill:'tree',deep:'water',
+chil:'snowflake',chillhouse:'house',melodic:'music',tm:'rocket',ps:'flag',
+mashup:'sliders',ibiza:'baby',phonk:'car',rap:'microphone',rapclassics:'radio',
+trancehits:'star',drumhits:'drum',armin:'headphones',organic:'seedling',vip:'gem',
+brks:'heart-crack',liquidfunk:'droplet',workout:'dumbbell',club:'bolt',jackin:'volume-high',
+goa:'tree',trancehouse:'house',yo:'moon',techno:'robot',trop:'tree',
+lofi:'mug-hot',techouse:'gear',trap:'computer-mouse',technopop:'music',neurofunk:'brain',
+ambient:'leaf',lofihouse:'house',househits:'trophy',uplift:'cloud',tiesto:'headphones',
+asot:'wand-magic-sparkles',mini:'minus',top100edm:'hundred-points',dreampop:'comment-dots',houseclss:'radio',
+guetta:'headphones',hbass:'burst',afro:'drum',rave:'champagne-glasses',dc:'hand-back-fist',
+fut:'rocket',darkside:'moon',futurerave:'eye',elect:'bolt',teo:'hand-fist',
+dub:'sliders',progr:'chart-line',synth:'city',edmhits:'radio',tecktonik:'shoe-prints',
+jungle:'leaf',hypno:'hurricane',ukgarage:'flag',mt:'stopwatch',fbass:'guitar',
+mmbt:'bug','2step':'shoe-prints',complextro:'puzzle-piece',groovetribal:'drum',rock:'guitar',
+rmx:'rotate-left','1fm_trance':'star','1fm_80s90s':'tape','1fm_partyzone90s':'compact-disc',
+'1fm_classical':'music','1fm_chillout':'spa','1fm_deephouse':'house','1fm_loveclassics':'heart',
+'1fm_bossanova':'flag','1fm_blues':'guitar','1fm_smoothjazz':'music','1fm_reggae':'tree',
+'1fm_rockclassics':'hand-back-fist','1fm_top40':'chart-bar','1fm_60s70s':'clock','1fm_70s':'music',
+'1fm_magic80':'gamepad','1fm_ibizachill':'sun','1fm_psytrance':'tree','1fm_bombaybeats':'flag',
+laut_seasalt:'water',laut_lounge:'couch',laut_bestlounge:'champagne-glasses',laut_oldiefm:'radio',
+laut_northcoast:'tree',laut_country:'tractor',smooth_jazz_florida:'tree',
+radioparadise_mellow:'dove',radioparadise_rock:'guitar',radioparadise_global:'globe',
+jazzfm_penki:'music',radioart_acousticblues:'headphones',bluesclub_laut:'fire'
+};
 
 var ACH_NAMES={
 first_play:["Первое включение","Запустить станцию"],
@@ -936,7 +1034,7 @@ var STATIONS_RAW=[
 {slug:'1970',icon:'🕺',ru:'Танцы 70-х',genre:'70-е'},
 {slug:'1980',icon:'🕹️',ru:'Рекорд 80-х',genre:'80-е'},
 {slug:'discofunk',icon:'🕺',ru:'Диско/Фанк',genre:'Диско'},
-{slug:'nudance',icon:'💃',ru:'Ню Дэнс',genre:'Ну-Диско'},
+{slug:'nudance',icon:'🎶',ru:'Ню Дэнс',genre:'Ну-Диско'},
 {slug:'latina',icon:'💃',ru:'Латина',genre:'Латина'},
 {slug:'reggae',icon:'🌴',ru:'Регги',genre:'Регги'},
 {slug:'mdl',icon:'💏',ru:'Медляк FM',genre:'Лирика'},
@@ -948,7 +1046,7 @@ var STATIONS_RAW=[
 {slug:'chillhouse',icon:'🏠',ru:'Чилл Хаус',genre:'Хаус'},
 {slug:'melodic',icon:'🎹',ru:'Мелодик Техно',genre:'Техно'},
 {slug:'tm',icon:'🚀',ru:'Трансмиссия',genre:'Транс'},
-{slug:'ps',icon:'🏴‍☠️',ru:'Пиратская Станция',genre:'Драм-н-Бейс'},
+{slug:'ps',icon:'🏴',ru:'Пиратская Станция',genre:'Драм-н-Бейс'},
 {slug:'mashup',icon:'🎛️',ru:'Мэшап',genre:'Мэшап'},
 {slug:'ibiza',icon:'👼',ru:'Ибица',genre:'Хаус'},
 {slug:'phonk',icon:'🚗',ru:'Фонк',genre:'Фонк'},
@@ -1139,114 +1237,113 @@ return m+'м '+(sec%60)+'с';
 }
 
 /* === ИКОНКИ СТАНЦИЙ === */
-function genreIconSet(genre, set) {
-var g = String(genre||'').toLowerCase();
-var cat = 'default';
-if(/рок|rock|метал|metal|панк|punk/.test(g)) cat='rock';
-else if(/рэп|хип|hip|трэп|trap|rap/.test(g)) cat='rap';
-else if(/джаз|блюз|jazz|blues|босса|bossanova/.test(g)) cat='jazz';
-else if(/ретро|80-|90-|70-|60-|диско|disco|винтаж/.test(g)) cat='retro';
-else if(/классик|classic|симфо|опер/.test(g)) cat='classical';
-else if(/чилл|chill|lofi|лоу-фай|эмбиент|ambient|лаунж|lounge|сон|релакс/.test(g)) cat='chill';
-else if(/регги|reggae/.test(g)) cat='reggae';
-else if(/кантри|country|фолк|folk|шансон/.test(g)) cat='country';
-else if(/детск|child/.test(g)) cat='kids';
-else if(/фитнес|workout|спорт/.test(g)) cat='workout';
-else if(/транс|trance|псай|psy/.test(g)) cat='trance';
-else if(/дабстеп|dubstep|бейс|bass|драм-н-бейс|dnb/.test(g)) cat='bass';
-else if(/танц|dance|хаус|house|техно|techno|edm|электро|электр|рейв|rave|хтк|hardstyle|хардстайл/.test(g)) cat='dance';
-else if(/поп|pop|хит/.test(g)) cat='pop';
+var iconifyFallbackTimer=null;
 
-if (set === 'glyph') {
-var G = {
-rock: ['fa-guitar','#e74c3c'],
-rap: ['fa-microphone','#9b59b6'],
-jazz: ['fa-music','#f1c40f'],
-retro: ['fa-record-vinyl','#e67e22'],
-classical: ['fa-music','#e91e63'],
-chill: ['fa-moon','#5bc0be'],
-reggae: ['fa-umbrella-beach','#2ecc71'],
-country: ['fa-tree','#8b7355'],
-kids: ['fa-child','#ff69b4'],
-workout: ['fa-heart-pulse','#e63946'],
-trance: ['fa-sun','#f39c12'],
-bass: ['fa-fire','#ff4500'],
-dance: ['fa-headphones','#3498db'],
-pop: ['fa-star','#f39c12']
-};
-var d = G[cat] || ['fa-radio','var(--accent)'];
-return '<i class="fas '+d[0]+'" style="color:'+d[1]+';font-size:32px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));"></i>';
+function getIconSpec(station,set){
+if(set==='twemoji'){
+var n=EMOJI_TO_ICON[station.icon];
+return n?'twemoji:'+n:null;
 }
-if (set === 'emoji') {
-var E = {
-rock: ['🤘','#3a1a1a'],
-rap: ['🎤','#2a1a3a'],
-jazz: ['🎷','#3a3010'],
-retro: ['📼','#3a2410'],
-classical: ['🎻','#3a1a2a'],
-chill: ['🌙','#0f2a3a'],
-reggae: ['🌴','#103a1a'],
-country: ['🤠','#3a2a1a'],
-kids: ['🧸','#3a1a2a'],
-workout: ['💪','#3a0a0a'],
-trance: ['🌈','#3a2a0a'],
-bass: ['🔥','#3a1500'],
-dance: ['🔊','#0a2a3a'],
-pop: ['⭐','#3a2a0a']
-};
-var e = E[cat] || ['🎵','#222'];
-return '<div style="width:52px;height:52px;border-radius:50%;background:'+e[1]+';display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid var(--panel-border);box-shadow:inset 0 2px 6px rgba(0,0,0,.3);">'+e[0]+'</div>';
+if(set==='fluent'){
+var n=EMOJI_TO_ICON[station.icon];
+return n?'fluent-emoji-flat:'+n:null;
 }
-if (set === 'neon') {
-var N = {
-rock: ['fa-guitar','#ff3366'],
-rap: ['fa-microphone','#b388ff'],
-jazz: ['fa-music','#ffd166'],
-retro: ['fa-record-vinyl','#ff8c42'],
-classical: ['fa-music','#ff66b2'],
-chill: ['fa-moon','#5bc0be'],
-reggae: ['fa-umbrella-beach','#2ecc71'],
-country: ['fa-tree','#a89060'],
-kids: ['fa-child','#ff69b4'],
-workout: ['fa-heart-pulse','#ff3366'],
-trance: ['fa-sun','#ffd166'],
-bass: ['fa-fire','#ff4500'],
-dance: ['fa-headphones','#00e5ff'],
-pop: ['fa-star','#ffd700']
-};
-var n = N[cat] || ['fa-radio','#00e5ff'];
-return '<i class="fas '+n[0]+'" style="color:'+n[1]+';font-size:32px;text-shadow:0 0 10px '+n[1]+',0 0 20px '+n[1]+',0 0 30px '+n[1]+';"></i>';
+if(set==='noto'){
+var n=EMOJI_TO_ICON[station.icon];
+return n?'noto:'+n:null;
 }
-return '';
+if(set==='fa6-solid'){
+var f=FA_STATION_ICON[station.id]||'music';
+return 'fa6-solid:'+f;
+}
+return null;
 }
 
-function renderIconSetGrid() {
-var grid = document.getElementById('iconSetGrid');
-if (!grid) return;
-grid.innerHTML = '';
-ICON_SETS.forEach(function(set) {
-var btn = document.createElement('button');
-btn.className = 'icon-set-btn' + (currentIconSet === set.id ? ' active' : '');
-btn.type = 'button';
+function buildStationIconHTML(station){
+if(currentIconSet==='default'){
+if(station.logo){
+return '<div class="card-icon-wrap"><img src="'+station.logo+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=&quot;emoji&quot;>'+station.icon+'</span>\'"></div>';
+}
+return '<div class="card-icon-wrap"><span class="emoji">'+station.icon+'</span></div>';
+}
+var spec=getIconSpec(station,currentIconSet);
+if(!spec){
+return '<div class="card-icon-wrap"><span class="emoji">'+station.icon+'</span></div>';
+}
+return '<div class="card-icon-wrap"><iconify-icon icon="'+spec+'" width="52" height="52" data-emoji="'+station.icon+'"></iconify-icon></div>';
+}
+
+function applyIconifyFallbacks(){
+document.querySelectorAll('iconify-icon[data-emoji]').forEach(function(el){
+if(el.classList.contains('iconify-checked'))return;
+el.classList.add('iconify-checked');
+el.addEventListener('error',function(){
+if(el.parentNode){
+var emoji=el.getAttribute('data-emoji');
+var span=document.createElement('span');
+span.className='emoji';
+span.style.fontSize='36px';
+span.textContent=emoji;
+el.parentNode.replaceChild(span,el);
+}
+});
+});
+}
+
+function scheduleIconifyCheck(){
+if(iconifyFallbackTimer)clearTimeout(iconifyFallbackTimer);
+iconifyFallbackTimer=setTimeout(function(){
+document.querySelectorAll('iconify-icon[data-emoji]').forEach(function(el){
+if(!el.parentNode)return;
+if(el.shadowRoot&&el.shadowRoot.querySelector('svg')){
+var svg=el.shadowRoot.querySelector('svg');
+if(svg.children.length>0)return;
+}
+if(el.parentNode){
+var emoji=el.getAttribute('data-emoji');
+var span=document.createElement('span');
+span.className='emoji';
+span.style.fontSize='36px';
+span.textContent=emoji;
+el.parentNode.replaceChild(span,el);
+}
+});
+},3000);
+}
+
+function renderIconSetGrid(){
+var grid=document.getElementById('iconSetGrid');
+if(!grid)return;
+grid.innerHTML='';
+ICON_SETS.forEach(function(set){
+var btn=document.createElement('button');
+btn.className='icon-set-btn'+(currentIconSet===set.id?' active':'');
+btn.type='button';
 var preview;
-if (set.id === 'default') {
-preview = '<i class="fas fa-compact-disc" style="font-size:30px;color:var(--gold);"></i>';
-} else {
-preview = genreIconSet('Танцевальная', set.id);
+if(set.id==='default'){
+preview='<span style="font-size:30px">📻</span>';
+}else if(set.id==='twemoji'){
+preview='<iconify-icon icon="twemoji:musical-note" width="32" height="32"></iconify-icon>';
+}else if(set.id==='fluent'){
+preview='<iconify-icon icon="fluent-emoji-flat:musical-note" width="32" height="32"></iconify-icon>';
+}else if(set.id==='noto'){
+preview='<iconify-icon icon="noto:musical-note" width="32" height="32"></iconify-icon>';
+}else if(set.id==='fa6-solid'){
+preview='<iconify-icon icon="fa6-solid:music" width="32" height="32"></iconify-icon>';
 }
-btn.innerHTML = '<div class="icon-preview">' + preview + '</div><div class="is-name">' + set.name + '</div><div class="is-desc">' + set.desc + '</div>';
-btn.addEventListener('click', function(){ setIconSet(set.id); });
+btn.innerHTML='<div class="icon-preview">'+preview+'</div><div class="is-name">'+set.name+'</div><div class="is-desc">'+set.desc+'</div>';
+btn.addEventListener('click',function(){setIconSet(set.id);});
 grid.appendChild(btn);
 });
 }
 
-function setIconSet(id) {
-if (!ICON_SETS.find(function(s){return s.id === id;})) return;
-currentIconSet = id;
-try { localStorage.setItem('hato_icon_set', id); } catch(e){}
-if (currentUser && userProfile) {
-userProfile.iconSet = id;
-saveProfileField(currentUser.uid, 'iconSet', id).catch(function(){});
+function setIconSet(id){
+if(!ICON_SETS.some(function(s){return s.id===id;}))return;
+currentIconSet=id;
+try{localStorage.setItem('hato_icon_set',id);}catch(e){}
+if(currentUser&&userProfile){
+userProfile.iconSet=id;
+saveProfileField(currentUser.uid,'iconSet',id).catch(function(){});
 }
 renderStations();
 renderIconSetGrid();
@@ -1527,6 +1624,7 @@ shareCount:userProfile.shareCount||0,
 sleepUsed:userProfile.sleepUsed||false,
 sleepCount:userProfile.sleepCount||0,
 hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
+iconSet:currentIconSet,
 lastUpdated:Date.now(),lastSeen:Date.now()
 });
 }catch(e){console.warn('Sync error',e);}
@@ -1576,6 +1674,8 @@ grid.innerHTML='<div class="empty-message">'+(currentTab==='favorites'?'Нет �
 return;
 }
 list.forEach(function(s){createStationCard(grid,s);});
+applyIconifyFallbacks();
+scheduleIconifyCheck();
 }
 
 function createStationCard(parent,s){
@@ -1583,14 +1683,7 @@ var card=document.createElement('div');
 card.className='card'+(activeStationId===s.id?' active':'');
 card.dataset.id=s.id;
 var isFav=favorites.indexOf(s.id)!==-1;
-var iconHTML;
-if (currentIconSet === 'default') {
-iconHTML = s.logo
-? '<div class="card-icon-wrap"><img src="'+s.logo+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=&quot;emoji&quot;>'+s.icon+'</span>\'"></div>'
-: '<div class="card-icon-wrap"><span class="emoji">'+s.icon+'</span></div>';
-} else {
-iconHTML = '<div class="card-icon-wrap">' + genreIconSet(s.genre, currentIconSet) + '</div>';
-}
+var iconHTML=buildStationIconHTML(s);
 card.innerHTML='<button class="fav-btn '+(isFav?'active':'')+'">'+(isFav?'❤️':'🤍')+'</button>'+iconHTML+'<div class="name">'+escapeHtml(s.name)+'</div><div style="font-size:10px;color:var(--text-muted);margin-top:4px;">'+escapeHtml(s.genre)+'</div>';
 card.addEventListener('click',function(){selectStation(s);});
 card.querySelector('.fav-btn').addEventListener('click',function(ev){toggleFavorite(s.id,ev);});
@@ -1650,12 +1743,6 @@ var s=stationById(id);
 if(s)selectStation(s);
 };
 
-function totalListeners(){
-var onlineRegistered=lbPlayersCache.filter(function(p){return isOnlineUser(p);}).length;
-return onlineRegistered+(currentUser?0:1);
-}
-function updateLbHint(){}
-
 function cacheLb(players){
 try{
 var slim=players.slice(0,50).map(function(p){
@@ -1695,7 +1782,6 @@ lbPlayersCache=players;
 lbSubscribed=true;
 cacheLb(players);
 renderLeaderboard(players,false);
-updateLbHint();
 },function(err){
 lbSubscribed=false;
 var cached=[];
@@ -1711,7 +1797,6 @@ bindLbGate();
 var el=document.getElementById('lbErrLogin');
 if(el)el.addEventListener('click',function(){openAuthModal('login');});
 }
-updateLbHint();
 });
 }catch(e){
 content.innerHTML=lbGateHtml();
@@ -1754,7 +1839,15 @@ var rank=i+1;
 var medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank+'.';
 var isMe=p.id===myUid;
 var name=p.nickname||p.login||'Аноним';
-rows+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'"><span class="lb-rank">'+medal+'</span><div class="lb-avatar">'+avatarHTML(p)+'</div><span class="lb-name"><span class="nm">'+escapeHtml(name)+(isMe?' (ты)':'')+'</span>'+verifiedBadge(p,'sm')+'</span><span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span></div>';
+var onlineHtml='';
+if(isOnlineUser(p)){
+if(p.listeningTo){
+onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в сети · '+escapeHtml(p.listeningTo)+'</span>';
+}else{
+onlineHtml='<span class="lb-status online"><span class="mini-dot"></span>в сети</span>';
+}
+}
+rows+='<div class="lb-row'+(isMe?' is-me':'')+'" data-uid="'+p.id+'"><span class="lb-rank">'+medal+'</span><div class="lb-avatar">'+avatarHTML(p)+'</div><span class="lb-name"><span class="nm">'+escapeHtml(name)+(isMe?' (ты)':'')+'</span>'+verifiedBadge(p,'sm')+'</span>'+onlineHtml+'<span class="lb-time">'+formatTime(p.totalSeconds||0)+'</span></div>';
 });
 rows='<div class="lb-rows">'+rows+'</div>';
 }
@@ -2596,7 +2689,7 @@ errEl.textContent=e.code==='auth/user-not-found'?'Пользователь не 
 async function logout(){
 try{await window.fbSignOut(window.fbAuth);}catch(e){}
 currentUser=null;userProfile=null;
-recomputePerms();updateAuthUi();renderStations();updateLbHint();
+recomputePerms();updateAuthUi();renderStations();
 showToast('👋 Вы вышли из аккаунта');
 closeModal('profileModal');closeModal('editProfileModal');
 }
@@ -2639,7 +2732,7 @@ document.body.className=profile.theme;document.documentElement.className=profile
 try{localStorage.setItem('hato_theme',profile.theme);}catch(e){}
 document.querySelectorAll('.theme-btn').forEach(function(b){b.classList.remove('active');});
 }
-if(profile.iconSet&&profile.iconSet!==currentIconSet){
+if(profile.iconSet&&ICON_SETS.some(function(s){return s.id===profile.iconSet;})){
 currentIconSet=profile.iconSet;
 try{localStorage.setItem('hato_icon_set',profile.iconSet);}catch(e){}
 }
@@ -2656,7 +2749,6 @@ updateUserBadge();refreshAvatarUI();updateAuthUi();
 window.setStaffPanel(isStaff);
 await absorbGuestStats();
 renderStations();doSync();startPresenceTimer();
-updateLbHint();
 if(lbSubscribed&&document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache,false);
 setTimeout(function(){checkAchievements();},500);
 }catch(err){
@@ -2672,7 +2764,6 @@ window.setStaffPanel(false);
 closeModal('adminModal');
 updateAuthUi();
 renderStations();
-updateLbHint();
 if(lbSubscribed&&document.getElementById('leaderboardModal').classList.contains('active'))renderLeaderboard(lbPlayersCache,false);
 }
 });
@@ -2855,6 +2946,7 @@ perStation:userProfile.perStation||{},
 perStationTime:userProfile.perStationTime||{},
 favorites:favorites,
 hiddenFromLeaderboard:userProfile.hiddenFromLeaderboard||false,
+iconSet:currentIconSet,
 lastUpdated:Date.now(),lastSeen:Date.now(),listeningTo:null
 });
 }catch(e){}
@@ -2866,7 +2958,10 @@ try{localStorage.setItem('hato_guest_stats',JSON.stringify(guestStats));}catch(e
 try{var saved=localStorage.getItem('hato_guest_stats');if(saved)guestStats=JSON.parse(saved);}catch(e){}
 try{var fav=localStorage.getItem('hato_favorites');if(fav)favorites=JSON.parse(fav);}catch(e){}
 try{var th=localStorage.getItem('hato_theme');if(th){currentTheme=th;document.body.className=th;document.documentElement.className=th;}}catch(e){}
-try{var ics=localStorage.getItem('hato_icon_set');if(ics){currentIconSet=ics;}}catch(e){}
+try{
+var ics=localStorage.getItem('hato_icon_set');
+if(ics&&ICON_SETS.some(function(s){return s.id===ics;})){currentIconSet=ics;}
+}catch(e){}
 try{var vol=localStorage.getItem('hato_volume');if(vol!==null)currentVolume=parseFloat(vol);}catch(e){}
 try{var mut=localStorage.getItem('hato_muted');if(mut==='true')isMuted=true;}catch(e){}
 
@@ -2875,7 +2970,6 @@ updateBookmarkBtn();
 renderBookmarkModal();
 updateAuthUi();
 updateAuthCarry();
-updateLbHint();
 renderStations();
 
 })();
